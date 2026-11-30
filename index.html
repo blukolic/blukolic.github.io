@@ -3,60 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burr Puzzles — Support &amp; Privacy Policy</title>
+  <title>Burr Puzzles — 3D Wooden Interlocking Logic</title>
+  <meta name="description" content="Handcrafted 3D wooden interlocking burr puzzles, endless procedural polycubes, and interactive 3D joinery inspection for iPhone and iPad." />
   <style>
     :root {
-      --bg: #11161b;
-      --card: #1a222a;
-      --border: #2a3642;
+      --bg: #0e1318;
+      --card: #161e26;
+      --border: #26323f;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #f59e0b;
+      --accent-soft: #fbbf24;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, #182634 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
-      padding: 32px 16px;
+      padding: 36px 16px 48px;
     }
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .app-icon {
+      width: 116px;
+      height: 116px;
+      border-radius: 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+    .hero-sub {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      color: #cbd5e1;
+      font-size: 16px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4);
+      text-decoration: none;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+    .feature-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+    .feature-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin: 0;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      margin-bottom: 20px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      color: var(--accent);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 18px;
     }
     h2 {
       margin: 0 0 12px;
       font-size: 20px;
-      color: #fbbf24;
+      color: var(--accent-soft);
     }
-    p, li { color: #d1d5db; }
-    a { color: var(--accent); text-decoration: none; }
+    p, li { color: #cbd5e1; }
+    a { color: var(--accent-soft); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -67,40 +140,60 @@
 </head>
 <body>
   <div class="container">
-    <div class="card">
-      <div class="badge">iOS 3D Mechanical Logic Game</div>
+    <section class="hero">
+      <img src="app-icon.png" alt="Burr Puzzles App Icon" class="app-icon" />
+      <div><span class="badge">Free for iPhone &amp; iPad</span></div>
       <h1>Burr Puzzles</h1>
-      <p>
-        Handcrafted 3D wooden interlocking burr puzzles, tactile joinery inspection,
-        and endless procedural spatial challenges for iPhone and iPad.
+      <p class="hero-sub">
+        Handcrafted 3D wooden interlocking joinery, tactile spatial logic, and endless procedural polycube challenges—playable 100% offline.
       </p>
-    </div>
+      <a class="cta-btn" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener">
+        <span></span>
+        <span>Download on the App Store</span>
+      </a>
+    </section>
 
-    <div class="card" id="support">
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🎲</div>
+        <h3 class="feature-title">Endless 3D Generator</h3>
+        <p class="feature-desc">Create unlimited verified 3D wooden burr puzzles on demand across Small, Medium, Large, and Random tiers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🪵</div>
+        <h3 class="feature-title">13 Curated Classics</h3>
+        <p class="feature-desc">From guided beginner tutorials to the 6-Piece Burr, Altekruse Cross, Valentine Heart, and Celestial Sphere.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 class="feature-title">3D Joinery Inspector</h3>
+        <p class="feature-desc">Pull any solved puzzle apart in smooth exploded 3D view and snap every wooden joint back together.</p>
+      </div>
+    </section>
+
+    <section class="card" id="support">
       <h2>Support &amp; Contact</h2>
       <p>
-        Need help with a puzzle, restoring your Ad-Free VIP purchase, or reporting an issue?
-        Reach out anytime and we will get back to you promptly:
+        Need help with a puzzle, restoring your Ad-Free VIP purchase, or sharing feedback? Reach out anytime:
       </p>
       <ul>
         <li><strong>Email:</strong> <a href="mailto:brahimlukolic@gmail.com">brahimlukolic@gmail.com</a></li>
         <li><strong>Restore VIP Purchases:</strong> Open <em>Settings</em> inside the app and tap <em>Restore Purchases</em>.</li>
       </ul>
-    </div>
+    </section>
 
-    <div class="card" id="privacy">
+    <section class="card" id="privacy">
       <h2>Privacy Policy</h2>
       <p><strong>Effective Date:</strong> November 2026</p>
       <p>
-        <strong>Burr Puzzles</strong> respects your privacy. All puzzle progress, solve times,
-        and preferences are stored locally on your device.
+        <strong>Burr Puzzles</strong> respects your privacy. All puzzle progress, solve times, and preferences are stored locally on your device.
       </p>
       <ul>
         <li><strong>No Account Required:</strong> We do not collect names, emails, or personal profiles inside the app.</li>
-        <li><strong>Advertising (Google AdMob):</strong> The free version uses Google Mobile Ads configured for family-safe general audiences. You may choose whether to allow App Tracking Transparency (ATT) in iOS Settings, or upgrade to Ad-Free VIP to remove all ads permanently.</li>
+        <li><strong>Advertising (Google AdMob):</strong> The free version uses Google Mobile Ads configured for general audiences. You may choose whether to allow App Tracking Transparency (ATT) in iOS Settings, or upgrade to Ad-Free VIP ($1.99 one-time) to remove all ads permanently.</li>
         <li><strong>In-App Purchases (Apple StoreKit):</strong> All purchases and restorations are processed securely by Apple. We never see or store your payment information.</li>
       </ul>
-    </div>
+    </section>
 
     <footer>
       &copy; 2026 Brahim Lukolic &bull; Burr Puzzles
