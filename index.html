@@ -4,11 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Burr Puzzles — 3D Wooden Interlocking Logic</title>
-  <meta name="description" content="Play the 3D wooden burr teaser right in your browser, then unlock Daily Burr Challenges, Endless 3D puzzles, and 13+ handcrafted burrs free on iPhone and iPad." />
+  <meta name="description" content="Play the 3D wooden burr teaser right in your browser, then unlock Daily Burr Challenges, Endless 3D puzzles, and 16+ handcrafted burrs free on iPhone and iPad." />
+  <link rel="canonical" href="https://blukolic.github.io/" />
+  <meta name="theme-color" content="#0c1015" />
+  <meta name="apple-itunes-app" content="app-id=6834480783" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪵</text></svg>" />
+  <meta property="og:site_name" content="Burr Puzzles" />
   <meta property="og:title" content="Burr Puzzles — 3D Wooden Interlocking Logic" />
   <meta property="og:description" content="Twist, align, and snap 3D wooden polycubes into interlocking burr sculptures. Free on iOS." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blukolic.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Burr Puzzles — 3D Wooden Interlocking Logic" />
+  <meta name="twitter:description" content="Play the 3D wooden burr teaser right in your browser, then unlock Daily Burr Challenges &amp; Endless 3D puzzles free on iOS." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Burr Puzzles",
+    "description": "Tactile 3D wooden interlocking burr puzzles with Daily Challenges, Endless 3D generator, and 3D Joinery Inspector.",
+    "operatingSystem": "iOS",
+    "applicationCategory": "GameApplication",
+    "genre": "Puzzle",
+    "url": "https://blukolic.github.io/",
+    "downloadUrl": "https://apps.apple.com/app/id6834480783",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #0c1015;
@@ -81,8 +107,10 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      min-height: 46px;
+      padding: 12px 24px;
       border-radius: 14px;
       background: linear-gradient(135deg, #e5a968, #d9822b);
       color: #111827;
@@ -91,13 +119,16 @@
       text-decoration: none;
       box-shadow: 0 8px 24px rgba(229, 169, 104, 0.3);
       transition: transform 0.15s ease;
+      touch-action: manipulation;
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
+      min-height: 46px;
+      padding: 12px 20px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -105,6 +136,18 @@
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
+      touch-action: manipulation;
+    }
+    .apple-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
     }
 
     /* Interactive 3D Teaser */
@@ -180,7 +223,33 @@
       gap: 10px;
       margin-top: 14px;
     }
+    .teaser-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      font-size: 11.5px;
+      color: rgba(243, 244, 246, 0.72);
+      background: rgba(12, 16, 21, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .teaser-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+      color: var(--muted);
+    }
     .t-btn {
+      min-height: 44px;
       padding: 10px 16px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -189,6 +258,7 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .t-btn:active { transform: scale(0.96); }
     .t-btn.snap {
@@ -196,9 +266,19 @@
       border-color: rgba(46, 204, 113, 0.6);
       color: #6ee7b7;
     }
+    .t-btn.snap.ready {
+      box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.45), 0 0 18px rgba(46, 204, 113, 0.35);
+      animation: pulse-snap 1.5s infinite;
+    }
+    @keyframes pulse-snap {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
     .t-btn.snap:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      animation: none;
+      box-shadow: none;
     }
 
     .grid {
@@ -223,6 +303,23 @@
       font-size: 14px;
       color: var(--muted);
     }
+    .bottom-cta {
+      background: linear-gradient(160deg, rgba(28, 37, 48, 0.9), rgba(21, 28, 36, 0.95));
+      border: 1px solid rgba(229, 169, 104, 0.28);
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .bottom-cta h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .bottom-cta p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
     .legal-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -241,12 +338,26 @@
       text-align: center;
       margin-top: 26px;
       font-size: 13px;
-      color: #6b7280;
+      color: var(--muted);
+    }
+    @media (max-width: 540px) {
+      body { padding: 14px 12px 40px; }
+      .hero { padding: 24px 16px; border-radius: 20px; }
+      .teaser-card { padding: 16px; border-radius: 20px; }
+      #teaser-canvas-wrap { height: 270px; }
+      .teaser-controls { gap: 8px; }
+      .t-btn { flex: 1 1 calc(50% - 8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary, .t-btn, .t-btn.snap.ready {
+        transition: none;
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <section class="hero">
       <div class="badge-row">
         <span class="pill">🔥 Daily Burr Challenge</span>
@@ -258,8 +369,9 @@
         Twist, align, and lock handcrafted 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless procedural puzzles. Free for iPhone &amp; iPad.
       </p>
       <div class="cta-row">
-        <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener">
-           Download Free on the App Store
+        <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
+          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+          Download Free on the App Store
         </a>
         <a class="btn-secondary" href="#playable-teaser">
           🧩 Try 3D Mini Burr Below
@@ -267,34 +379,36 @@
       </div>
     </section>
 
-    <section id="playable-teaser" class="teaser-card">
+    <section id="playable-teaser" class="teaser-card" aria-labelledby="teaser-heading">
       <div class="teaser-header">
-        <h2>🪵 Playable 3D Demo — 2×2 Mini Burr</h2>
-        <span id="teaser-status" class="teaser-status">Rotate the piece until it matches the cyan outline</span>
+        <h2 id="teaser-heading">🪵 Playable 3D Demo — 2×2 Mini Burr</h2>
+        <span id="teaser-status" class="teaser-status" aria-live="polite">Rotate the piece until it matches the cyan outline</span>
       </div>
-      <div id="teaser-canvas-wrap">
+      <div id="teaser-canvas-wrap" role="region" aria-label="Interactive 3D wooden mini burr puzzle. Drag to orbit, or use the Turn, Flip, Roll, and Snap buttons below.">
+        <span id="teaser-hint" class="teaser-hint" aria-hidden="true">Drag to orbit • Keys: Arrows / R / Space</span>
         <div id="teaser-win" class="teaser-overlay-win">
           <h3>⭐⭐⭐ Mini Burr Assembled!</h3>
           <p>
-            That wooden snap is just the beginning. Unlock 13+ classic mechanical burrs, Daily Challenges with streaks, 3D Joinery Inspector, and Infinite Endless Mode free on iOS.
+            That wooden snap is just the beginning. Unlock 16+ classic mechanical burrs, Daily Challenges with streaks, 3D Joinery Inspector, and Infinite Endless Mode free on iOS.
           </p>
           <div class="cta-row">
-            <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener">
-               Get Burr Puzzles Free
+            <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
+              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+              Get Burr Puzzles Free
             </a>
             <button id="btn-teaser-reset" class="t-btn" type="button">↻ Replay Demo</button>
           </div>
         </div>
       </div>
       <div class="teaser-controls">
-        <button id="btn-t-turn" class="t-btn" type="button">⟳ Turn</button>
-        <button id="btn-t-flip" class="t-btn" type="button">⤹ Flip</button>
-        <button id="btn-t-roll" class="t-btn" type="button">⤸ Roll</button>
-        <button id="btn-t-place" class="t-btn snap" type="button" disabled>✓ Snap Piece</button>
+        <button id="btn-t-turn" class="t-btn" type="button" aria-label="Turn piece 90 degrees horizontally">⟳ Turn</button>
+        <button id="btn-t-flip" class="t-btn" type="button" aria-label="Flip piece 90 degrees vertically">⤹ Flip</button>
+        <button id="btn-t-roll" class="t-btn" type="button" aria-label="Roll piece 90 degrees sideways">⤸ Roll</button>
+        <button id="btn-t-place" class="t-btn snap" type="button" disabled aria-label="Snap aligned piece into place">✓ Snap Piece</button>
       </div>
     </section>
 
-    <section class="grid">
+    <section class="grid" aria-label="Game Features">
       <div class="feature-card">
         <h3>🔥 Daily Burr &amp; Streaks</h3>
         <p>Every day brings a shared procedural 3D burr puzzle. Solve with 0 hints to earn ⭐⭐⭐ and build your Craftsman Rank.</p>
@@ -309,6 +423,15 @@
       </div>
     </section>
 
+    <section class="bottom-cta">
+      <h2>Ready for the Full Workshop?</h2>
+      <p>16+ classic burrs, Daily Challenges, 100% offline play, and tactile hardwood audio on iPhone &amp; iPad.</p>
+      <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
+        <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+        Download Free on the App Store
+      </a>
+    </section>
+
     <section id="privacy" class="legal-card">
       <h2>Privacy Policy &amp; Support</h2>
       <p>
@@ -316,13 +439,13 @@
         The free version displays ads via Google AdMob, and offers an optional one-time Ad-Free VIP upgrade through Apple In-App Purchase.
       </p>
       <p>
-        Support &amp; feedback: <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener">Burr Puzzles on the App Store</a> •
+        Support &amp; feedback: <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Burr Puzzles on the App Store</a> •
         <a href="/app-ads.txt">app-ads.txt</a>
       </p>
     </section>
 
     <footer>© 2026 Burr Puzzles • Handcrafted 3D Mechanical Logic</footer>
-  </div>
+  </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
@@ -331,7 +454,30 @@
       const statusEl = document.getElementById('teaser-status');
       const placeBtn = document.getElementById('btn-t-place');
       const winEl = document.getElementById('teaser-win');
-      if (!wrap || typeof THREE === 'undefined') return;
+      const hintEl = document.getElementById('teaser-hint');
+      if (!wrap) return;
+
+      function showTeaserFallback(msg) {
+        if (hintEl) hintEl.style.display = 'none';
+        statusEl.textContent = '3D preview unavailable';
+        const fb = document.createElement('div');
+        fb.className = 'teaser-fallback';
+        fb.innerHTML = '<p>' + msg + '</p><a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Download Burr Puzzles Free on iOS</a>';
+        wrap.insertBefore(fb, winEl);
+      }
+
+      if (typeof THREE === 'undefined') {
+        showTeaserFallback('3D WebGL library could not load in this browser.');
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      } catch (e) {
+        showTeaserFallback('WebGL is disabled or unavailable on this device.');
+        return;
+      }
 
       // Web Audio wooden clack
       let audioCtx = null;
@@ -356,9 +502,8 @@
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
       camera.position.set(4.5, 4.2, 5.2);
-      camera.lookAt(0, 0.2, 0);
+      camera.lookAt(0, 0.35, 0);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
       wrap.insertBefore(renderer.domElement, winEl);
@@ -431,11 +576,12 @@
         const n = norm(pieceCoords);
         n.forEach(([x, y, z]) => {
           const m = new THREE.Mesh(boxGeo, pieceMat);
-          m.position.set(x - 0.5, y + 1.1, z - 0.5);
+          m.position.set(x - 0.5, y + 0.95, z - 0.5);
           pieceGroup.add(m);
         });
         const matched = isMatch();
         placeBtn.disabled = !matched;
+        placeBtn.classList.toggle('ready', matched);
         statusEl.textContent = matched
           ? '✨ Aligned! Tap "✓ Snap Piece"!'
           : 'Rotate Golden Teak to match the cyan outline';
@@ -458,6 +604,8 @@
         isSolved = true;
         outlineGroup.visible = false;
         placeBtn.disabled = true;
+        placeBtn.classList.remove('ready');
+        if (hintEl) hintEl.style.display = 'none';
         playClack(195);
         pieceMat.emissive.setHex(0xe5a968);
         pieceMat.emissiveIntensity = 0.45;
@@ -473,6 +621,7 @@
         isSolved = false;
         outlineGroup.visible = true;
         winEl.classList.remove('visible');
+        if (hintEl) hintEl.style.display = '';
         pieceCoords = initialPieceCoords.map(c => [...c]);
         renderPiece();
       }
@@ -483,6 +632,23 @@
       placeBtn.addEventListener('click', snapPiece);
       document.getElementById('btn-teaser-reset').addEventListener('click', resetDemo);
 
+      // Keyboard controls when teaser is in focus / on page
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          rotatePiece('Y');
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          rotatePiece('X');
+        } else if (e.key === 'r' || e.key === 'R') {
+          rotatePiece('Z');
+        } else if ((e.key === 'Enter' || e.key === ' ') && !placeBtn.disabled && document.activeElement === document.body) {
+          e.preventDefault();
+          snapPiece();
+        }
+      });
+
       // Orbit drag on canvas
       let dragging = false, prevX = 0, prevY = 0, theta = 0.72, phi = 0.92;
       function updateCam() {
@@ -492,11 +658,20 @@
           r * Math.cos(phi),
           r * Math.sin(phi) * Math.cos(theta)
         );
-        camera.lookAt(0, 0.3, 0);
+        camera.lookAt(0, 0.35, 0);
       }
-      wrap.addEventListener('pointerdown', (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
-      window.addEventListener('pointerup', () => { dragging = false; });
-      window.addEventListener('pointermove', (e) => {
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        dragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        if (wrap.setPointerCapture) {
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+      wrap.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointercancel', () => { dragging = false; });
+      wrap.addEventListener('pointermove', (e) => {
         if (!dragging) return;
         theta -= (e.clientX - prevX) * 0.01;
         phi = Math.max(0.35, Math.min(2.2, phi - (e.clientY - prevY) * 0.01));
@@ -504,17 +679,26 @@
         updateCam();
       });
 
+      function handleResize() {
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+
       resetDemo();
       updateCam();
       (function loop() {
         requestAnimationFrame(loop);
         renderer.render(scene, camera);
       })();
-      window.addEventListener('resize', () => {
-        camera.aspect = wrap.clientWidth / wrap.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      });
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(handleResize).observe(wrap);
+      } else {
+        window.addEventListener('resize', handleResize);
+      }
     })();
   </script>
 </body>
