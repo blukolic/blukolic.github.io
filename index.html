@@ -576,7 +576,7 @@
         const n = norm(pieceCoords);
         n.forEach(([x, y, z]) => {
           const m = new THREE.Mesh(boxGeo, pieceMat);
-          m.position.set(x - 0.5, y + 0.95, z - 0.5);
+          m.position.set(x - 0.5, y + 1.85, z - 0.5);
           pieceGroup.add(m);
         });
         const matched = isMatch();
@@ -652,13 +652,13 @@
       // Orbit drag on canvas
       let dragging = false, prevX = 0, prevY = 0, theta = 0.72, phi = 0.92;
       function updateCam() {
-        const r = 7.4;
+        const r = 8.4;
         camera.position.set(
           r * Math.sin(phi) * Math.sin(theta),
           r * Math.cos(phi),
           r * Math.sin(phi) * Math.cos(theta)
         );
-        camera.lookAt(0, 0.35, 0);
+        camera.lookAt(0, 0.7, 0);
       }
       wrap.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button, a')) return;
