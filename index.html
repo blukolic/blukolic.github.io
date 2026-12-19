@@ -3,37 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Burr Puzzles — 3D Wooden Interlocking Logic</title>
-  <meta name="description" content="Play the 3D wooden burr teaser right in your browser, then unlock Daily Burr Challenges, Endless 3D puzzles, and 16+ handcrafted burrs free on iPhone and iPad." />
+  <title>Three to Crown &amp; Burr Puzzles — Tactile iOS Puzzle Games</title>
+  <meta name="description" content="Play Three to Crown (merge-chain gem puzzle) and Burr Puzzles (3D wooden interlocking logic) free on iPhone and iPad. Try both interactive demos right in your browser!" />
   <link rel="canonical" href="https://blukolic.github.io/" />
   <meta name="theme-color" content="#0c1015" />
-  <meta name="apple-itunes-app" content="app-id=6834480783" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪵</text></svg>" />
-  <meta property="og:site_name" content="Burr Puzzles" />
-  <meta property="og:title" content="Burr Puzzles — 3D Wooden Interlocking Logic" />
-  <meta property="og:description" content="Twist, align, and snap 3D wooden polycubes into interlocking burr sculptures. Free on iOS." />
+  <meta name="apple-itunes-app" content="app-id=6841042262" />
+  <link rel="icon" href="threetocrown-icon.png" />
+  <meta property="og:site_name" content="Brahim Lukolic Games" />
+  <meta property="og:title" content="Three to Crown &amp; Burr Puzzles — Free iOS Puzzle Games" />
+  <meta property="og:description" content="Spark glowing merge chains in Three to Crown or snap 3D wooden polycubes in Burr Puzzles. Free on iPhone &amp; iPad." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blukolic.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Burr Puzzles — 3D Wooden Interlocking Logic" />
-  <meta name="twitter:description" content="Play the 3D wooden burr teaser right in your browser, then unlock Daily Burr Challenges &amp; Endless 3D puzzles free on iOS." />
+  <meta name="twitter:title" content="Three to Crown &amp; Burr Puzzles — Free iOS Puzzle Games" />
+  <meta name="twitter:description" content="Try playable browser demos for Three to Crown and Burr Puzzles, free on iPhone &amp; iPad." />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Burr Puzzles",
-    "description": "Tactile 3D wooden interlocking burr puzzles with Daily Challenges, Endless 3D generator, and 3D Joinery Inspector.",
-    "operatingSystem": "iOS",
-    "applicationCategory": "GameApplication",
-    "genre": "Puzzle",
-    "url": "https://blukolic.github.io/",
-    "downloadUrl": "https://apps.apple.com/app/id6834480783",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Three to Crown",
+      "description": "Tactile merge-chain gem puzzle with 64 handcrafted forges, Daily Forge streaks, Endless Crown Rush, Game Center leaderboards, and unlockable Star Themes.",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "genre": "Puzzle",
+      "url": "https://blukolic.github.io/#three-to-crown",
+      "downloadUrl": "https://apps.apple.com/app/id6841042262",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Burr Puzzles",
+      "description": "Tactile 3D wooden interlocking burr puzzles with Daily Challenges, Endless 3D generator, and 3D Joinery Inspector.",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "genre": "Puzzle",
+      "url": "https://blukolic.github.io/#burr-puzzles",
+      "downloadUrl": "https://apps.apple.com/app/id6834480783",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     }
-  }
+  ]
   </script>
   <style>
     :root {
@@ -340,6 +358,124 @@
       font-size: 13px;
       color: var(--muted);
     }
+    .hero h2.burr-heading {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .nav-pill:hover {
+      border-color: rgba(244, 196, 82, 0.55);
+      background: rgba(244, 196, 82, 0.12);
+    }
+    .hero-crown {
+      background: linear-gradient(160deg, rgba(38, 30, 24, 0.96), rgba(20, 17, 15, 0.98));
+      border: 1px solid rgba(244, 196, 82, 0.36);
+    }
+    .app-icon-hero {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 196, 82, 0.35);
+      margin-bottom: 12px;
+    }
+    .crown-demo {
+      margin: 22px auto 0;
+      max-width: 340px;
+      background: #14110f;
+      border: 1px solid rgba(244, 196, 82, 0.28);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .crown-demo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .crown-demo-status {
+      color: var(--accent-bright);
+      text-align: right;
+    }
+    .crown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 240px;
+      margin: 0 auto 12px;
+    }
+    .cg-cell {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      background: #1d1714;
+      border: 1px solid #332a24;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #14110f;
+      font-family: inherit;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+    .cg-cell.t1 { background: linear-gradient(145deg, #fbbf24, #d97706); }
+    .cg-cell.t2 { background: linear-gradient(145deg, #5eead4, #0d9488); }
+    .cg-cell.t3 { background: linear-gradient(145deg, #fda4af, #e11d48); color: #fff5f7; }
+    .cg-cell.t4 { background: linear-gradient(145deg, #c4b5fd, #7c3aed); color: #f5f3ff; }
+    .cg-cell.t5 {
+      background: linear-gradient(145deg, #fef08a, #eab308);
+      box-shadow: 0 0 22px rgba(244, 196, 82, 0.75);
+      transform: scale(1.08);
+    }
+    .cg-cell.target-slot {
+      cursor: pointer;
+      border: 2px dashed #f4c452;
+      background: rgba(244, 196, 82, 0.12);
+      color: #ffd166;
+      font-size: 16px;
+      animation: pulse-snap 1.5s infinite;
+    }
+    .cg-cell.pop { transform: scale(1.16); }
+    .crown-demo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      align-items: center;
+    }
+    .crown-demo-actions .t-btn[hidden] { display: none; }
+    .crown-demo-tip {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 34px 0 28px;
+    }
     @media (max-width: 540px) {
       body { padding: 14px 12px 40px; }
       .hero { padding: 24px 16px; border-radius: 20px; }
@@ -349,7 +485,7 @@
       .t-btn { flex: 1 1 calc(50% - 8px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary, .t-btn, .t-btn.snap.ready {
+      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill {
         transition: none;
         animation: none;
       }
@@ -358,13 +494,71 @@
 </head>
 <body>
   <main class="container">
-    <section class="hero">
+    <nav class="studio-nav" aria-label="Games and Support">
+      <a class="nav-pill" href="#three-to-crown">★ Three to Crown</a>
+      <a class="nav-pill" href="#burr-puzzles">🪵 Burr Puzzles</a>
+      <a class="nav-pill" href="#privacy">🔒 Privacy &amp; Support</a>
+    </nav>
+
+    <section id="three-to-crown" class="hero hero-crown">
+      <img class="app-icon-hero" src="threetocrown-icon.png" alt="Three to Crown app icon" width="78" height="78" />
+      <div class="badge-row">
+        <span class="pill">★ New on App Store</span>
+        <span class="pill">🔥 Daily Forge Streaks</span>
+        <span class="pill">♾️ Endless Crown Rush</span>
+        <span class="pill">📶 100% Offline</span>
+      </div>
+      <h1>Three to Crown</h1>
+      <p class="subtitle">
+        Drop numbered gems, connect 3+ matching tiles, and spark dazzling chain merges all the way to the ★ Crown. Features 64 handcrafted forges, Endless Crown Rush with Game Center leaderboards, and unlockable Star Themes — free on iPhone &amp; iPad.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">
+          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+          Download Free on the App Store
+        </a>
+        <a class="btn-secondary" href="#crown-teaser">
+          ✦ Try 1-Tap Chain Demo
+        </a>
+      </div>
+
+      <div id="crown-teaser" class="crown-demo" role="region" aria-label="Interactive Three to Crown chain-merge demo">
+        <div class="crown-demo-head">
+          <span>3×3 Chain Merge Demo</span>
+          <span id="crown-demo-status" class="crown-demo-status" aria-live="polite">Tap +1 in the center</span>
+        </div>
+        <div id="crown-grid" class="crown-grid"></div>
+        <div class="crown-demo-actions">
+          <span id="crown-demo-tip" class="crown-demo-tip">Watch 1 → 2 → 3 → 4 → ★ cascade</span>
+          <button id="btn-crown-reset" class="t-btn" type="button" hidden>↻ Replay Chain</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Three to Crown Features">
+      <div class="feature-card">
+        <h3>⚡ 4+ Mega Merges</h3>
+        <p>Merge 4 or more matching gems at once for a MEGA ×2! score burst and a free Undo, plus rare Wild Gems (✦) that bridge any tier.</p>
+      </div>
+      <div class="feature-card">
+        <h3>👑 64 Forges &amp; Endless Rush</h3>
+        <p>Progress through Easy, Medium, Hard, and Extreme boards with Locked Slots, then chase high scores on Game Center in Crown Rush.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🎨 Star Themes &amp; Large Print</h3>
+        <p>Earn ★ stars to unlock Midnight Kiln, Jade Temple, Ocean Glass, and Rose Quartz, with High-Contrast Large Print and independent Haptics.</p>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <section id="burr-puzzles" class="hero">
       <div class="badge-row">
         <span class="pill">🔥 Daily Burr Challenge</span>
         <span class="pill">🎲 Infinite Endless 3D</span>
         <span class="pill">🪵 Tactile Wood Joinery</span>
       </div>
-      <h1>Burr Puzzles</h1>
+      <h2 class="burr-heading">Burr Puzzles</h2>
       <p class="subtitle">
         Twist, align, and lock handcrafted 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless procedural puzzles. Free for iPhone &amp; iPad.
       </p>
@@ -435,16 +629,20 @@
     <section id="privacy" class="legal-card">
       <h2>Privacy Policy &amp; Support</h2>
       <p>
-        Burr Puzzles stores your puzzle progress, streaks, star ratings, and audio/haptic preferences locally on your device.
-        The free version displays ads via Google AdMob, and offers an optional one-time Ad-Free VIP upgrade through Apple In-App Purchase.
+        <strong>Three to Crown</strong> and <strong>Burr Puzzles</strong> store your puzzle progress, streaks, star ratings, unlocked themes, and audio/haptic/accessibility preferences locally on your device.
+        The free versions display ads via Google AdMob (with Google UMP consent and Apple ATT permissions) and offer optional one-time Ad-Free VIP upgrades through Apple In-App Purchase.
+        Three to Crown also supports optional Apple Game Center leaderboards and strictly opt-in local daily streak notifications.
       </p>
       <p>
-        Support &amp; feedback: <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Burr Puzzles on the App Store</a> •
+        Support &amp; links:
+        <a href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">Three to Crown on the App Store</a> •
+        <a href="/threetocrown-privacy.html">Three to Crown Privacy Policy</a> •
+        <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Burr Puzzles on the App Store</a> •
         <a href="/app-ads.txt">app-ads.txt</a>
       </p>
     </section>
 
-    <footer>© 2026 Burr Puzzles • Handcrafted 3D Mechanical Logic</footer>
+    <footer>© 2026 Brahim Lukolic • Three to Crown &amp; Burr Puzzles</footer>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -699,6 +897,116 @@
       } else {
         window.addEventListener('resize', handleResize);
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      const gridEl = document.getElementById('crown-grid');
+      const statusEl = document.getElementById('crown-demo-status');
+      const tipEl = document.getElementById('crown-demo-tip');
+      const resetBtn = document.getElementById('btn-crown-reset');
+      if (!gridEl || !statusEl || !resetBtn) return;
+
+      const INITIAL_BOARD = [
+        1, 1, 3,
+        2, 0, 3,
+        2, 4, 4,
+      ];
+      const CASCADE_STEPS = [
+        { clear: [0, 1], tier: 2, label: 'Chain ×1 → 2!', freq: 523.25 },
+        { clear: [3, 6], tier: 3, label: 'Chain ×2 → 3!', freq: 659.25 },
+        { clear: [2, 5], tier: 4, label: 'Chain ×3 → 4!', freq: 783.99 },
+        { clear: [7, 8], tier: 5, label: '★ Crown Forged! 4× Chain Reaction', freq: 1046.5 },
+      ];
+      const TIER_LABELS = { 1: '1', 2: '2', 3: '3', 4: '4', 5: '★' };
+
+      let board = INITIAL_BOARD.slice();
+      let timers = [];
+      let playing = false;
+      let audioCtx = null;
+
+      function playChime(freq) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } catch (e) {}
+      }
+
+      function clearTimers() {
+        while (timers.length) clearTimeout(timers.pop());
+      }
+
+      function render(popIndex = -1) {
+        gridEl.innerHTML = '';
+        board.forEach((val, idx) => {
+          const isCenter = idx === 4;
+          const el = isCenter && val === 0 ? document.createElement('button') : document.createElement('div');
+          el.className = 'cg-cell';
+          if (val > 0) {
+            el.classList.add('t' + val);
+            if (idx === popIndex) el.classList.add('pop');
+            el.textContent = TIER_LABELS[val];
+          } else if (isCenter) {
+            el.type = 'button';
+            el.classList.add('target-slot');
+            el.textContent = '+1';
+            el.setAttribute('aria-label', 'Drop a 1 gem into the center to start the chain reaction');
+            el.addEventListener('click', startCascade);
+          }
+          gridEl.appendChild(el);
+        });
+      }
+
+      function startCascade() {
+        if (playing) return;
+        playing = true;
+        clearTimers();
+        board[4] = 1;
+        statusEl.textContent = 'Merging...';
+        if (tipEl) tipEl.hidden = true;
+        render(4);
+        playChime(440);
+
+        CASCADE_STEPS.forEach((step, i) => {
+          const id = setTimeout(() => {
+            step.clear.forEach((ci) => { board[ci] = 0; });
+            board[4] = step.tier;
+            statusEl.textContent = step.label;
+            render(4);
+            playChime(step.freq);
+            if (i === CASCADE_STEPS.length - 1) {
+              playing = false;
+              resetBtn.hidden = false;
+              playChime(1318.51);
+            }
+          }, (i + 1) * 320);
+          timers.push(id);
+        });
+      }
+
+      function resetCrownDemo() {
+        clearTimers();
+        playing = false;
+        board = INITIAL_BOARD.slice();
+        statusEl.textContent = 'Tap +1 in the center';
+        resetBtn.hidden = true;
+        if (tipEl) tipEl.hidden = false;
+        render();
+      }
+
+      resetBtn.addEventListener('click', resetCrownDemo);
+      resetCrownDemo();
     })();
   </script>
 </body>
