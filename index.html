@@ -497,112 +497,202 @@
       border: 1px solid rgba(0, 240, 255, 0.42);
       box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(255, 209, 102, 0.22);
     }
+    .hero-asteroid .app-icon-hero {
+      background: #05070e;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 240, 255, 0.42), 0 0 18px rgba(255, 209, 102, 0.18);
+    }
     .pill-cyan {
       background: rgba(0, 240, 255, 0.12);
       border-color: rgba(0, 240, 255, 0.42);
       color: #67f8ff;
     }
-    .asteroid-emblem {
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #0b0e1a;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 240, 255, 0.42), 0 0 18px rgba(255, 209, 102, 0.22);
-      margin-bottom: 12px;
-    }
-    .asteroid-emblem svg {
-      display: block;
-      width: 78px;
-      height: 78px;
-    }
     .asteroid-demo {
       margin: 22px auto 0;
-      max-width: 340px;
-      background: #0b0e1a;
-      border: 1px solid rgba(0, 240, 255, 0.34);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.06);
+      max-width: 420px;
+      background: #05070e;
+      border: 2px solid #29adff;
+      border-radius: 14px;
+      padding: 12px;
+      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(41, 173, 255, 0.1);
     }
-    .asteroid-demo-head {
-      display: flex;
-      justify-content: space-between;
+    .ap-hud {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 700;
+      margin-bottom: 10px;
+      padding: 8px;
+      background: #0b0e1a;
+      border: 2px solid #1d2b53;
+      border-radius: 8px;
     }
-    .asteroid-demo-status {
-      color: var(--cyan);
-      text-align: right;
+    .ap-fever-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
     }
-    .orbit-stage {
-      position: relative;
-      width: 200px;
-      height: 200px;
-      margin: 0 auto 14px;
+    .ap-fever-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #c2c3c7;
+    }
+    .ap-fever-label.active {
+      color: #ffec27;
+      text-shadow: 0 0 8px rgba(255, 236, 39, 0.7);
+    }
+    .ap-fever-bar {
+      display: flex;
+      gap: 3px;
+    }
+    .ap-fever-seg {
+      width: 11px;
+      height: 9px;
+      background: #1d2b53;
+      border: 1px solid #3c4b75;
+    }
+    .ap-fever-seg.lit {
+      background: #00e436;
+      border-color: #80ff72;
+      box-shadow: 0 0 6px rgba(0, 228, 54, 0.65);
+    }
+    .ap-fever-seg.fever {
+      background: #ffec27;
+      border-color: #fff1e8;
+      box-shadow: 0 0 8px rgba(255, 236, 39, 0.85);
+    }
+    .ap-score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+    .ap-score-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #83769c;
+      letter-spacing: 0.08em;
+    }
+    .ap-score {
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff1e8;
+      letter-spacing: 0.06em;
+    }
+    .ap-score.fever {
+      color: #ffec27;
+      text-shadow: 0 0 10px rgba(255, 236, 39, 0.65);
+    }
+    .ap-swap-btn {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      min-height: 36px;
+      background: #1d2b53;
+      border: 2px solid #29adff;
+      border-radius: 6px;
+      color: #fff1e8;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .ap-swap-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .ap-next-badge {
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 2px dashed rgba(0, 240, 255, 0.42);
-      background: radial-gradient(circle at center, rgba(255, 209, 102, 0.16) 0%, rgba(16, 22, 46, 0.55) 48%, rgba(11, 14, 26, 0.9) 100%);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), inset 0 0 20px rgba(0, 240, 255, 0.08);
-    }
-    .orbit-sun {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 44px;
-      height: 44px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff3b0, #ffbe0b 55%, #fb5607 100%);
-      box-shadow: 0 0 22px rgba(255, 190, 11, 0.78), 0 0 42px rgba(251, 86, 7, 0.45);
-      border: 2px solid rgba(255, 243, 176, 0.85);
-    }
-    .orbit-orb {
-      position: absolute;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(1);
       display: grid;
       place-items: center;
+      font-size: 11px;
       font-weight: 900;
-      font-size: 14px;
-      color: #0b0e1a;
-      border: 2px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), top 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease, opacity 0.22s ease, box-shadow 0.24s ease;
+      color: #05070e;
+      background: #29adff;
+      border: 2px solid #05070e;
     }
-    .orbit-orb.orb-2 { background: linear-gradient(145deg, #53f3ff, #00b4d8); }
-    .orbit-orb.orb-4 { background: linear-gradient(145deg, #80ff72, #2ec4b6); }
-    .orbit-orb.orb-8 { background: linear-gradient(145deg, #ff7eb6, #ff006e); color: #fff5fa; }
-    .orbit-orb.orb-16 {
-      background: linear-gradient(145deg, #fff3b0, #ffbe0b);
-      color: #111827;
-      box-shadow: 0 0 22px rgba(255, 209, 102, 0.85);
+    .ap-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1;
+      margin: 0 auto 10px;
+      border: 2px solid #1d2b53;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #05070e;
     }
-    .orbit-orb.merging { transform: translate(-50%, -50%) scale(1.22); }
-    .orbit-orb.supernova {
-      transform: translate(-50%, -50%) scale(1.3);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.9), 0 0 44px rgba(255, 209, 102, 0.85);
+    #asteroid-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
     }
-    .asteroid-demo-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      min-height: 44px;
-      align-items: center;
+    .ap-hint {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      transform: translateX(-50%);
+      background: rgba(5, 7, 14, 0.85);
+      border: 1px solid rgba(41, 173, 255, 0.55);
+      color: #29adff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
     }
-    .asteroid-demo-actions .t-btn[hidden] { display: none; }
-    .btn-asteroid-fire {
-      background: rgba(0, 240, 255, 0.16);
-      border-color: rgba(0, 240, 255, 0.55);
-      color: #67f8ff;
+    .ap-hint[hidden] { display: none; }
+    .ap-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+    .ap-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: 2px solid transparent;
+    }
+    .ap-btn:active:not(:disabled) { transform: translateY(1px); }
+    .ap-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .ap-btn-pulse {
+      background: #29adff;
+      border-color: #83e6ff;
+      color: #05070e;
+    }
+    .ap-btn-wild {
+      background: #ffec27;
+      border-color: #fff1e8;
+      color: #05070e;
+    }
+    .ap-btn-wild.armed {
+      box-shadow: 0 0 12px rgba(255, 236, 39, 0.8);
+    }
+    .ap-btn-reset {
+      background: #1d2b53;
+      border-color: #5f574f;
+      color: #fff1e8;
     }
     @media (max-width: 540px) {
       body { padding: 14px 12px 40px; }
@@ -613,7 +703,7 @@
       .t-btn { flex: 1 1 calc(50% - 8px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill, .orbit-orb {
+      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill {
         transition: none;
         animation: none;
       }
@@ -630,24 +720,7 @@
     </nav>
 
     <section id="asteroid-pop" class="hero hero-asteroid">
-      <div class="asteroid-emblem">
-        <svg viewBox="0 0 16 16" width="78" height="78" shape-rendering="crispEdges" role="img" aria-label="Asteroid Pop pixel sun and orbiting orbs emblem">
-          <rect width="16" height="16" fill="#0b0e1a" />
-          <rect x="2" y="2" width="1" height="1" fill="#94a3b8" />
-          <rect x="13" y="4" width="1" height="1" fill="#ffffff" />
-          <rect x="3" y="13" width="1" height="1" fill="#94a3b8" />
-          <rect x="6" y="5" width="4" height="6" fill="#fb5607" />
-          <rect x="5" y="6" width="6" height="4" fill="#fb5607" />
-          <rect x="6" y="6" width="4" height="4" fill="#ffbe0b" />
-          <rect x="7" y="7" width="2" height="2" fill="#fff3b0" />
-          <rect x="11" y="2" width="2" height="2" fill="#00f0ff" />
-          <rect x="11" y="2" width="1" height="1" fill="#ccfaff" />
-          <rect x="11" y="11" width="2" height="2" fill="#ff006e" />
-          <rect x="11" y="11" width="1" height="1" fill="#ff8fab" />
-          <rect x="2" y="7" width="2" height="2" fill="#2ec4b6" />
-          <rect x="2" y="7" width="1" height="1" fill="#80ff72" />
-        </svg>
-      </div>
+      <img class="app-icon-hero" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop app icon" width="78" height="78" />
       <div class="badge-row">
         <span class="pill pill-cyan">★ New on App Store</span>
         <span class="pill pill-cyan">☄️ 360° Gravity Merge</span>
@@ -664,21 +737,35 @@
           Download Free on the App Store
         </a>
         <a class="btn-secondary" href="#asteroid-demo">
-          ☄️ Try Orbit Merge Demo
+          ☄️ Play 360° Gravity Demo
         </a>
       </div>
 
-      <div id="asteroid-demo" class="asteroid-demo" role="region" aria-label="Interactive Asteroid Pop orbit merge demo">
-        <div class="asteroid-demo-head">
-          <span>360° Orbit Merge Demo</span>
-          <span id="asteroid-demo-status" class="asteroid-demo-status" aria-live="polite">Tap "Fire 2 Orb" to chain merge</span>
+      <div id="asteroid-demo" class="asteroid-demo" role="region" aria-label="Interactive Asteroid Pop 360 degree gravity merge demo">
+        <div class="ap-hud">
+          <div class="ap-fever-box">
+            <span id="ap-fever-label" class="ap-fever-label">FEVER</span>
+            <div id="ap-fever-bar" class="ap-fever-bar" aria-label="Fever charge meter">
+              <span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span>
+            </div>
+          </div>
+          <div class="ap-score-box">
+            <span class="ap-score-tag">SCORE</span>
+            <span id="ap-score" class="ap-score" aria-live="polite">000000</span>
+          </div>
+          <button id="btn-ap-swap" class="ap-swap-btn" type="button" aria-label="Swap current orb with next orb">
+            <span>NEXT ⇄</span>
+            <span id="ap-next-badge" class="ap-next-badge">4</span>
+          </button>
         </div>
-        <div id="asteroid-stage" class="orbit-stage">
-          <div class="orbit-sun" aria-hidden="true"></div>
+        <div class="ap-canvas-wrap">
+          <canvas id="asteroid-canvas" width="340" height="340" aria-label="360 degree orbital gravity canvas. Drag or tap the ring to aim and release to fire."></canvas>
+          <div id="ap-hint" class="ap-hint">DRAG RING TO AIM • RELEASE TO FIRE</div>
         </div>
-        <div class="asteroid-demo-actions">
-          <button id="btn-asteroid-fire" class="t-btn btn-asteroid-fire" type="button">☄️ Fire 2 Orb</button>
-          <button id="btn-asteroid-reset" class="t-btn" type="button" hidden>↻ Replay Orbit</button>
+        <div class="ap-controls">
+          <button id="btn-ap-pulse" class="ap-btn ap-btn-pulse" type="button">PULSE x1</button>
+          <button id="btn-ap-wild" class="ap-btn ap-btn-wild" type="button">WILD x1</button>
+          <button id="btn-ap-reset" class="ap-btn ap-btn-reset" type="button">↻ RESET</button>
         </div>
       </div>
     </section>
@@ -1210,35 +1297,89 @@
   </script>
   <script>
     (function () {
-      const stage = document.getElementById('asteroid-stage');
-      const statusEl = document.getElementById('asteroid-demo-status');
-      const fireBtn = document.getElementById('btn-asteroid-fire');
-      const resetBtn = document.getElementById('btn-asteroid-reset');
-      if (!stage || !statusEl || !fireBtn || !resetBtn) return;
+      const canvas = document.getElementById('asteroid-canvas');
+      const scoreEl = document.getElementById('ap-score');
+      const feverLabel = document.getElementById('ap-fever-label');
+      const feverSegs = Array.from(document.querySelectorAll('#ap-fever-bar .ap-fever-seg'));
+      const swapBtn = document.getElementById('btn-ap-swap');
+      const nextBadge = document.getElementById('ap-next-badge');
+      const pulseBtn = document.getElementById('btn-ap-pulse');
+      const wildBtn = document.getElementById('btn-ap-wild');
+      const resetBtn = document.getElementById('btn-ap-reset');
+      const hintEl = document.getElementById('ap-hint');
+      if (!canvas || !scoreEl || !swapBtn || !pulseBtn || !wildBtn || !resetBtn) return;
 
-      const POS = {
-        top: { x: 100, y: 26 },
-        right: { x: 164, y: 137 },
-        left: { x: 36, y: 137 },
-        launch: { x: 100, y: 186 },
-        midTopRight: { x: 148, y: 60 },
+      const ctx = canvas.getContext('2d');
+      const SIZE = 340;
+      const CX = SIZE / 2;
+      const CY = SIZE / 2;
+      const SUN_R = 28;
+      const DANGER_R = 112;
+      const LAUNCH_R = 138;
+      const ARENA_R = 160;
+      const GRAVITY = 420;
+
+      const TIERS = {
+        2:    { r: 14, color: '#00e436', text: '#05070e' },
+        4:    { r: 16, color: '#29adff', text: '#05070e' },
+        8:    { r: 18, color: '#83769c', text: '#fff1e8' },
+        16:   { r: 21, color: '#ff004d', text: '#fff1e8' },
+        32:   { r: 24, color: '#ffa300', text: '#05070e' },
+        64:   { r: 27, color: '#ffec27', text: '#05070e' },
+        128:  { r: 30, color: '#ff77a8', text: '#05070e' },
+        256:  { r: 33, color: '#00e436', text: '#05070e' },
+        512:  { r: 36, color: '#29adff', text: '#05070e' },
+        1024: { r: 39, color: '#ffa300', text: '#05070e' },
+        2048: { r: 42, color: '#ffec27', text: '#05070e' },
       };
 
-      let timers = [];
-      let playing = false;
+      function tierStyle(t) {
+        return TIERS[t] || TIERS[2048];
+      }
+
+      const stars = [];
+      for (let i = 0; i < 42; i++) {
+        stars.push({
+          x: Math.floor(((i * 73 + 19) % 330) + 5),
+          y: Math.floor(((i * 137 + 41) % 330) + 5),
+          sz: (i % 4 === 0) ? 3 : 2,
+          phase: i * 0.7,
+        });
+      }
+
+      let orbs = [];
+      let sparks = [];
+      let popups = [];
+      let shockwaves = [];
+      let score = 0;
+      let feverCharge = 0;
+      let feverUntil = 0;
+      let launcherTier = 2;
+      let nextTier = 4;
+      let launcherWild = false;
+      let canSwap = true;
+      let pulseLeft = 1;
+      let wildLeft = 1;
+      let aimAngle = -Math.PI / 2;
+      let isAiming = false;
+      let lastShotAt = 0;
+      let chainCount = 0;
+      let chainResetAt = 0;
+      let sunAngle = 0;
+      let orbIdSeq = 1;
       let audioCtx = null;
 
-      function playBleep(freq, dur = 0.14) {
+      function playPop(freq, dur = 0.11, wave = 'square') {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = 'square';
+          osc.type = wave;
           osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + dur);
-          gain.gain.setValueAtTime(0.08, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + dur);
+          gain.gain.setValueAtTime(0.075, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -1247,97 +1388,579 @@
         } catch (e) {}
       }
 
-      function clearTimers() {
-        while (timers.length) clearTimeout(timers.pop());
+      function setupDPR() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = SIZE * dpr;
+        canvas.height = SIZE * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function makeOrb(val, pos, extraClass = '') {
-        const el = document.createElement('div');
-        el.className = 'orbit-orb orb-' + val + (extraClass ? ' ' + extraClass : '');
-        el.textContent = String(val);
-        el.style.left = pos.x + 'px';
-        el.style.top = pos.y + 'px';
-        return el;
+      function pickSpawnTier() {
+        const r = Math.random();
+        if (r < 0.52) return 2;
+        if (r < 0.84) return 4;
+        return 8;
       }
 
-      function resetOrbitDemo() {
-        clearTimers();
-        playing = false;
-        stage.querySelectorAll('.orbit-orb').forEach((el) => el.remove());
-        stage.appendChild(makeOrb(2, POS.top));
-        stage.appendChild(makeOrb(4, POS.right));
-        stage.appendChild(makeOrb(8, POS.left));
-        statusEl.textContent = 'Tap "Fire 2 Orb" to chain merge';
-        fireBtn.hidden = false;
-        fireBtn.disabled = false;
-        resetBtn.hidden = true;
+      function spawnStarterOrb(tier, angle, dist) {
+        const st = tierStyle(tier);
+        return {
+          id: orbIdSeq++,
+          tier,
+          r: st.r,
+          x: CX + Math.cos(angle) * dist,
+          y: CY + Math.sin(angle) * dist,
+          vx: 0,
+          vy: 0,
+          wild: false,
+          bornAt: performance.now(),
+        };
       }
 
-      function fireOrbitCascade() {
-        if (playing) return;
-        playing = true;
-        clearTimers();
-        fireBtn.disabled = true;
+      function syncHUD() {
+        const now = performance.now();
+        const feverActive = now < feverUntil;
+        scoreEl.textContent = String(score).padStart(6, '0');
+        scoreEl.classList.toggle('fever', feverActive);
+        feverLabel.textContent = feverActive ? 'FEVER x2!' : 'FEVER';
+        feverLabel.classList.toggle('active', feverActive);
+        feverSegs.forEach((seg, idx) => {
+          seg.classList.toggle('fever', feverActive);
+          seg.classList.toggle('lit', !feverActive && idx < feverCharge);
+        });
+        const ns = tierStyle(nextTier);
+        nextBadge.textContent = String(nextTier);
+        nextBadge.style.background = ns.color;
+        nextBadge.style.color = ns.text;
+        swapBtn.disabled = !canSwap || launcherWild;
+        pulseBtn.textContent = 'PULSE x' + pulseLeft;
+        pulseBtn.disabled = pulseLeft <= 0;
+        wildBtn.textContent = 'WILD x' + wildLeft;
+        wildBtn.disabled = wildLeft <= 0 || launcherWild;
+        wildBtn.classList.toggle('armed', launcherWild);
+      }
 
-        const orbs = stage.querySelectorAll('.orbit-orb');
-        const orb2 = orbs[0];
-        const orb4 = orbs[1];
-        const orb8 = orbs[2];
+      function resetGame() {
+        orbs = [
+          spawnStarterOrb(2, -Math.PI / 2, 44),
+          spawnStarterOrb(4, -Math.PI * 0.12, 46),
+          spawnStarterOrb(2, Math.PI * 0.35, 44),
+          spawnStarterOrb(8, Math.PI * 0.85, 48),
+        ];
+        sparks = [];
+        popups = [];
+        shockwaves = [];
+        score = 0;
+        feverCharge = 0;
+        feverUntil = 0;
+        launcherTier = 2;
+        nextTier = 4;
+        launcherWild = false;
+        canSwap = true;
+        pulseLeft = 1;
+        wildLeft = 1;
+        aimAngle = -Math.PI / 2;
+        chainCount = 0;
+        if (hintEl) hintEl.hidden = false;
+        syncHUD();
+      }
 
-        const shot = makeOrb(2, POS.launch);
-        stage.appendChild(shot);
-        statusEl.textContent = 'Launching 2 orb...';
-        playBleep(330, 0.12);
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            shot.style.left = POS.top.x + 'px';
-            shot.style.top = POS.top.y + 'px';
+      function emitSparks(x, y, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const spd = 60 + Math.random() * 140;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd,
+            color,
+            size: 3 + (i % 3),
+            life: 0.45 + Math.random() * 0.2,
+            maxLife: 0.65,
           });
+        }
+      }
+
+      function addPopup(x, y, label, color) {
+        popups.push({ x, y, label, color, life: 0.9, maxLife: 0.9 });
+      }
+
+      function updateAimFromEvent(e) {
+        const rect = canvas.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * SIZE;
+        const py = ((e.clientY - rect.top) / rect.height) * SIZE;
+        const dx = px - CX;
+        const dy = py - CY;
+        if (Math.hypot(dx, dy) >= 4) {
+          aimAngle = Math.atan2(dy, dx);
+        }
+      }
+
+      function fireLauncherOrb() {
+        const now = performance.now();
+        if (now - lastShotAt < 220) return;
+        lastShotAt = now;
+        if (hintEl) hintEl.hidden = true;
+        chainCount = 0;
+        chainResetAt = now + 900;
+
+        const isWild = launcherWild;
+        const tier = isWild ? 4 : launcherTier;
+        const st = tierStyle(tier);
+        const r = isWild ? 16 : st.r;
+        const sx = CX + Math.cos(aimAngle) * LAUNCH_R;
+        const sy = CY + Math.sin(aimAngle) * LAUNCH_R;
+        const speed = 410;
+
+        orbs.push({
+          id: orbIdSeq++,
+          tier,
+          r,
+          x: sx,
+          y: sy,
+          vx: -Math.cos(aimAngle) * speed,
+          vy: -Math.sin(aimAngle) * speed,
+          wild: isWild,
+          bornAt: now,
         });
 
-        timers.push(setTimeout(() => {
-          shot.remove();
-          orb2.className = 'orbit-orb orb-4 merging';
-          orb2.textContent = '4';
-          statusEl.textContent = '2 + 2 → 4!';
-          playBleep(440, 0.14);
-          timers.push(setTimeout(() => {
-            orb2.classList.remove('merging');
-            orb2.style.left = POS.right.x + 'px';
-            orb2.style.top = POS.right.y + 'px';
-          }, 90));
-        }, 360));
+        playPop(280, 0.09);
 
-        timers.push(setTimeout(() => {
-          orb4.remove();
-          orb2.className = 'orbit-orb orb-8 merging';
-          orb2.textContent = '8';
-          statusEl.textContent = '4 + 4 → 8!';
-          playBleep(587.33, 0.14);
-          timers.push(setTimeout(() => {
-            orb2.classList.remove('merging');
-            orb2.style.left = POS.left.x + 'px';
-            orb2.style.top = POS.left.y + 'px';
-          }, 90));
-        }, 820));
-
-        timers.push(setTimeout(() => {
-          orb8.remove();
-          orb2.className = 'orbit-orb orb-16 supernova';
-          orb2.textContent = '16';
-          statusEl.textContent = '8 + 8 → 16 • FEVER ×2!';
-          playBleep(880, 0.16);
-          timers.push(setTimeout(() => playBleep(1174.66, 0.22), 110));
-          playing = false;
-          fireBtn.hidden = true;
-          resetBtn.hidden = false;
-        }, 1280));
+        if (isWild) {
+          launcherWild = false;
+        } else {
+          launcherTier = nextTier;
+          nextTier = pickSpawnTier();
+        }
+        canSwap = true;
+        syncHUD();
       }
 
-      fireBtn.addEventListener('click', fireOrbitCascade);
-      resetBtn.addEventListener('click', resetOrbitDemo);
-      resetOrbitDemo();
+      canvas.addEventListener('pointerdown', (e) => {
+        isAiming = true;
+        updateAimFromEvent(e);
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        updateAimFromEvent(e);
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!isAiming) return;
+        isAiming = false;
+        updateAimFromEvent(e);
+        fireLauncherOrb();
+      });
+
+      canvas.addEventListener('pointercancel', () => { isAiming = false; });
+
+      swapBtn.addEventListener('click', () => {
+        if (!canSwap || launcherWild) return;
+        const tmp = launcherTier;
+        launcherTier = nextTier;
+        nextTier = tmp;
+        canSwap = false;
+        playPop(420, 0.07);
+        syncHUD();
+      });
+
+      pulseBtn.addEventListener('click', () => {
+        if (pulseLeft <= 0) return;
+        pulseLeft -= 1;
+        shockwaves.push({ r: SUN_R, maxR: 156, alpha: 1 });
+        let cleared = 0;
+        orbs = orbs.filter((o) => {
+          if (!o.wild && o.tier <= 4) {
+            cleared++;
+            emitSparks(o.x, o.y, tierStyle(o.tier).color, 10);
+            return false;
+          }
+          return true;
+        });
+        if (cleared > 0) {
+          const pts = cleared * 25;
+          score += pts;
+          addPopup(CX, CY - 46, 'PULSE +' + pts, '#00f0ff');
+        } else {
+          addPopup(CX, CY - 46, 'PULSE WAVE!', '#00f0ff');
+        }
+        playPop(520, 0.16);
+        syncHUD();
+      });
+
+      wildBtn.addEventListener('click', () => {
+        if (wildLeft <= 0 || launcherWild) return;
+        wildLeft -= 1;
+        launcherWild = true;
+        playPop(660, 0.12);
+        syncHUD();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        playPop(340, 0.08);
+        resetGame();
+      });
+
+      function stepPhysics(dt) {
+        const now = performance.now();
+        if (now > chainResetAt) chainCount = 0;
+        if (feverUntil > 0 && now >= feverUntil) {
+          feverUntil = 0;
+          feverCharge = 0;
+          syncHUD();
+        }
+
+        const substeps = 3;
+        const subDt = dt / substeps;
+        const feverActive = now < feverUntil;
+        const gravScale = feverActive ? 1.25 : 1;
+
+        for (let s = 0; s < substeps; s++) {
+          for (let i = 0; i < orbs.length; i++) {
+            const o = orbs[i];
+            const dx = CX - o.x;
+            const dy = CY - o.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            o.vx += nx * GRAVITY * gravScale * subDt;
+            o.vy += ny * GRAVITY * gravScale * subDt;
+
+            const damp = Math.pow(0.32, subDt);
+            o.vx *= damp;
+            o.vy *= damp;
+
+            o.x += o.vx * subDt;
+            o.y += o.vy * subDt;
+
+            // Sun core collision
+            const minSun = SUN_R + o.r;
+            const ndx = o.x - CX;
+            const ndy = o.y - CY;
+            const ndist = Math.hypot(ndx, ndy) || 0.001;
+            if (ndist < minSun) {
+              const rx = ndx / ndist;
+              const ry = ndy / ndist;
+              o.x = CX + rx * minSun;
+              o.y = CY + ry * minSun;
+              const vDot = o.vx * rx + o.vy * ry;
+              if (vDot < 0) {
+                o.vx -= 1.35 * vDot * rx;
+                o.vy -= 1.35 * vDot * ry;
+              }
+            }
+
+            // Arena boundary
+            const maxD = ARENA_R - o.r;
+            if (ndist > maxD) {
+              const rx = ndx / ndist;
+              const ry = ndy / ndist;
+              o.x = CX + rx * maxD;
+              o.y = CY + ry * maxD;
+              const vDot = o.vx * rx + o.vy * ry;
+              if (vDot > 0) {
+                o.vx -= 1.2 * vDot * rx;
+                o.vy -= 1.2 * vDot * ry;
+              }
+            }
+          }
+
+          // Orb-orb collisions & merges
+          const toRemove = new Set();
+          const toAdd = [];
+
+          for (let i = 0; i < orbs.length; i++) {
+            if (toRemove.has(i)) continue;
+            for (let j = i + 1; j < orbs.length; j++) {
+              if (toRemove.has(j)) continue;
+              const a = orbs[i];
+              const b = orbs[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              const minDist = a.r + b.r;
+
+              const canMerge = (a.wild || b.wild || a.tier === b.tier) && dist < minDist + 2.5;
+              if (canMerge) {
+                toRemove.add(i);
+                toRemove.add(j);
+                let newTier;
+                if (a.wild && b.wild) newTier = 8;
+                else if (a.wild) newTier = Math.min(2048, b.tier * 2);
+                else if (b.wild) newTier = Math.min(2048, a.tier * 2);
+                else newTier = Math.min(2048, a.tier * 2);
+
+                const st = tierStyle(newTier);
+                const mx = (a.x + b.x) * 0.5;
+                const my = (a.y + b.y) * 0.5;
+                toAdd.push({
+                  id: orbIdSeq++,
+                  tier: newTier,
+                  r: st.r,
+                  x: mx,
+                  y: my,
+                  vx: (a.vx + b.vx) * 0.45,
+                  vy: (a.vy + b.vy) * 0.45,
+                  wild: false,
+                  bornAt: now,
+                });
+
+                chainCount += 1;
+                chainResetAt = now + 900;
+                const mult = (now < feverUntil ? 2 : 1) * chainCount;
+                const pts = newTier * 10 * mult;
+                score += pts;
+
+                if (now >= feverUntil) {
+                  feverCharge += 1;
+                  if (feverCharge >= 6) {
+                    feverUntil = now + 6000;
+                    feverCharge = 6;
+                    addPopup(CX, CY - 58, 'FEVER x2!', '#ffec27');
+                  }
+                }
+
+                emitSparks(mx, my, st.color, 14);
+                const lbl = chainCount > 1 ? '+' + pts + ' x' + chainCount : '+' + pts;
+                addPopup(mx, my - 10, lbl, chainCount > 1 ? '#ffec27' : '#fff1e8');
+                playPop(340 + Math.min(chainCount, 6) * 110, 0.12);
+                syncHUD();
+                break;
+              }
+
+              if (dist < minDist) {
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const overlap = (minDist - dist) * 0.5;
+                a.x -= nx * overlap;
+                a.y -= ny * overlap;
+                b.x += nx * overlap;
+                b.y += ny * overlap;
+
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
+                if (velAlongNormal < 0) {
+                  const jImp = -(1 + 0.25) * velAlongNormal * 0.5;
+                  a.vx -= jImp * nx;
+                  a.vy -= jImp * ny;
+                  b.vx += jImp * nx;
+                  b.vy += jImp * ny;
+                }
+              }
+            }
+          }
+
+          if (toRemove.size > 0) {
+            orbs = orbs.filter((_, idx) => !toRemove.has(idx)).concat(toAdd);
+          }
+        }
+
+        // Update particles, popups, shockwaves
+        sparks = sparks.filter((p) => {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vx *= 0.94;
+          p.vy *= 0.94;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        popups = popups.filter((p) => {
+          p.y -= 26 * dt;
+          p.life -= dt;
+          return p.life > 0;
+        });
+
+        shockwaves = shockwaves.filter((w) => {
+          w.r += 260 * dt;
+          w.alpha = Math.max(0, 1 - w.r / w.maxR);
+          return w.r < w.maxR;
+        });
+      }
+
+      function drawOrb(x, y, r, tier, isWild, now) {
+        ctx.save();
+        let fill;
+        let textCol = '#05070e';
+        let label = String(tier);
+        if (isWild) {
+          const palette = ['#ffec27', '#00f0ff', '#ff004d', '#00e436'];
+          fill = palette[Math.floor(now / 120) % palette.length];
+          label = '★';
+        } else {
+          const st = tierStyle(tier);
+          fill = st.color;
+          textCol = st.text;
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#05070e';
+        ctx.stroke();
+
+        // Crisp pixel highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.fillRect(Math.round(x - r * 0.45), Math.round(y - r * 0.45), 4, 4);
+
+        ctx.fillStyle = textCol;
+        const fontSize = label.length >= 4 ? Math.max(9, Math.floor(r * 0.62)) : label.length === 3 ? Math.max(10, Math.floor(r * 0.72)) : Math.max(11, Math.floor(r * 0.92));
+        ctx.font = '900 ' + fontSize + 'px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y + 1);
+        ctx.restore();
+      }
+
+      function drawSun(now, feverActive) {
+        ctx.save();
+        ctx.translate(CX, CY);
+        ctx.rotate(sunAngle);
+
+        const rayCount = 12;
+        const pulse = feverActive ? 3 + Math.sin(now * 0.015) * 2 : 0;
+        ctx.fillStyle = feverActive ? '#ffec27' : '#ffa300';
+        for (let i = 0; i < rayCount; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI * 2 * i) / rayCount);
+          ctx.fillRect(-3, -(SUN_R + 7 + pulse), 6, 9);
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        ctx.arc(0, 0, SUN_R + pulse * 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = feverActive ? '#ffec27' : '#ffa300';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#05070e';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, SUN_R * 0.68, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffec27';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, SUN_R * 0.36, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff1e8';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function render(now) {
+        const feverActive = now < feverUntil;
+        ctx.fillStyle = '#05070e';
+        ctx.fillRect(0, 0, SIZE, SIZE);
+
+        // Twinkling pixel stars
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.003 + st.phase));
+          ctx.fillStyle = 'rgba(255, 241, 232, ' + a.toFixed(2) + ')';
+          ctx.fillRect(st.x, st.y, st.sz, st.sz);
+        }
+
+        // Danger ring
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = 'rgba(255, 0, 77, 0.38)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(CX, CY, DANGER_R, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Outer cyan Launch Ring
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = feverActive ? 'rgba(255, 236, 39, 0.78)' : 'rgba(41, 173, 255, 0.78)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(CX, CY, LAUNCH_R, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Shockwaves
+        shockwaves.forEach((w) => {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(0, 240, 255, ' + w.alpha.toFixed(2) + ')';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(CX, CY, w.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Dotted cyan aim line
+        const lx = CX + Math.cos(aimAngle) * LAUNCH_R;
+        const ly = CY + Math.sin(aimAngle) * LAUNCH_R;
+        ctx.save();
+        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = launcherWild ? 'rgba(255, 236, 39, 0.78)' : 'rgba(0, 240, 255, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(CX + Math.cos(aimAngle) * (SUN_R + 6), CY + Math.sin(aimAngle) * (SUN_R + 6));
+        ctx.stroke();
+        ctx.restore();
+
+        drawSun(now, feverActive);
+
+        // Orbiting / clustered orbs
+        for (let i = 0; i < orbs.length; i++) {
+          const o = orbs[i];
+          drawOrb(o.x, o.y, o.r, o.tier, o.wild, now);
+        }
+
+        // Launcher orb on outer ring
+        const lStyle = tierStyle(launcherTier);
+        drawOrb(lx, ly, launcherWild ? 16 : lStyle.r, launcherTier, launcherWild, now);
+
+        // Pixel sparks
+        for (let i = 0; i < sparks.length; i++) {
+          const p = sparks[i];
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x - p.size * 0.5), Math.round(p.y - p.size * 0.5), p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+
+        // Floating score popups
+        for (let i = 0; i < popups.length; i++) {
+          const p = popups[i];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.font = '900 13px ui-monospace, Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#05070e';
+          ctx.fillText(p.label, p.x + 1, p.y + 1);
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.label, p.x, p.y);
+          ctx.restore();
+        }
+      }
+
+      setupDPR();
+      resetGame();
+
+      let lastTs = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - lastTs) / 1000, 0.033);
+        lastTs = now;
+        sunAngle += 0.45 * dt;
+        stepPhysics(dt);
+        if (now < feverUntil) syncHUD();
+        render(now);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
