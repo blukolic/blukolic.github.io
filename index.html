@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0c1015" />
   <meta name="apple-itunes-app" content="app-id=6841042262" />
   <link rel="icon" href="threetocrown-icon.png" />
-  <meta property="og:site_name" content="Brahim Lukolic Games" />
+  <meta property="og:site_name" content="Indie iOS Games" />
   <meta property="og:title" content="Asteroid Pop, Three to Crown &amp; Burr Puzzles — Free iOS Games" />
   <meta property="og:description" content="Fire numbered pixel orbs into 360° gravity in Asteroid Pop, spark merge chains in Three to Crown, or snap 3D wooden burrs. Free on iPhone &amp; iPad." />
   <meta property="og:type" content="website" />
@@ -69,108 +69,566 @@
     }
   ]
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c1015;
-      --card: #151c24;
-      --card-elevated: #1b242f;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #04060a;
+      --surface: rgba(13, 17, 26, 0.68);
+      --surface-elevated: rgba(22, 28, 40, 0.85);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #8b9bb4;
       --accent: #e5a968;
       --accent-bright: #ffd166;
-      --cyan: #00f0ff;
-      --green: #2ecc71;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --world-glow: rgba(34, 211, 238, 0.16);
+      --world-glow-2: rgba(255, 209, 102, 0.1);
     }
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #1b2838 0%, var(--bg) 58%);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 28px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding: 0 24px 88px;
+    }
+
+    /* Living Atmospheric Backdrop */
+    #studio-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .ambient-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 600px at 18% 12%, var(--world-glow), transparent 65%),
+        radial-gradient(820px 560px at 84% 78%, var(--world-glow-2), transparent 65%),
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(4, 6, 10, 0.72) 100%);
+      transition: background 0.9s ease;
+    }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #22d3ee, #ffd166, #e5a968);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+      pointer-events: none;
+    }
+
+    .topbar, .container {
+      position: relative;
+      z-index: 2;
     }
     .container {
-      max-width: 820px;
+      max-width: 1120px;
       margin: 0 auto;
     }
-    .hero {
-      background: linear-gradient(160deg, rgba(28, 37, 48, 0.96), rgba(18, 24, 31, 0.98));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px 24px;
+
+    /* Floating Sleek Glass Topbar */
+    .topbar {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 9px 12px 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(7, 10, 17, 0.62);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #ffd166);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+    }
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .studio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .nav-pill:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-pill.active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Full-Viewport Cinematic Entrance */
+    .studio-hero {
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
+      padding: 44px 0 36px;
+      position: relative;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .eyebrow-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 10px #22d3ee;
+      animation: soft-pulse 2.2s infinite;
+    }
+    @keyframes soft-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .studio-title {
+      margin: 0 auto 18px;
+      max-width: 820px;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(42px, 6.8vw, 76px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      animation: hero-enter 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .studio-title .shimmer {
+      background: linear-gradient(110deg, #67f8ff 0%, #ffffff 38%, #ffd166 70%, #67f8ff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: text-shimmer 7s linear infinite;
+    }
+    @keyframes text-shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+    .studio-sub {
+      margin: 0 auto 40px;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      line-height: 1.65;
+      font-weight: 500;
+      animation: hero-enter 0.9s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes hero-enter {
+      from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* Sculptural 3D Tilt Showcase Pedestals */
+    .game-dock {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+      animation: hero-enter 0.95s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .dock-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(160deg, rgba(20, 26, 38, 0.72), rgba(9, 12, 20, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dock-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 30%), var(--card-spot, rgba(255, 255, 255, 0.12)), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .dock-card:hover::before { opacity: 1; }
+    .dock-card.cyan { --card-spot: rgba(34, 211, 238, 0.2); }
+    .dock-card.gold { --card-spot: rgba(255, 209, 102, 0.2); }
+    .dock-card.wood { --card-spot: rgba(229, 169, 104, 0.2); }
+    .dock-card.cyan:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(34, 211, 238, 0.12);
+    }
+    .dock-card.gold:hover {
+      border-color: rgba(255, 209, 102, 0.45);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(255, 209, 102, 0.12);
+    }
+    .dock-card.wood:hover {
+      border-color: rgba(229, 169, 104, 0.48);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(229, 169, 104, 0.12);
+    }
+    .dock-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dock-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dock-card:hover .dock-icon { transform: scale(1.06) translateY(-2px); }
+    .dock-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-soft);
+    }
+    .dock-card.cyan .dock-badge { color: #67f8ff; border-color: rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08); }
+    .dock-card.gold .dock-badge { color: #fde68a; border-color: rgba(255, 209, 102, 0.3); background: rgba(255, 209, 102, 0.08); }
+    .dock-card.wood .dock-badge { color: #fed7aa; border-color: rgba(229, 169, 104, 0.3); background: rgba(229, 169, 104, 0.08); }
+    .dock-meta { width: 100%; }
+    .dock-name {
+      display: block;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .dock-desc {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .dock-foot {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .dock-arrow {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .dock-card:hover .dock-arrow {
+      transform: translateX(3px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+    .scroll-cue:hover { opacity: 1; color: var(--text); }
+    .scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+      animation: cue-drop 2s ease-in-out infinite;
+    }
+    @keyframes cue-drop {
+      0%, 100% { transform: scaleY(0.65); opacity: 0.45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Cinematic Game Worlds (Scroll-Reveal + Cursor Spotlight) */
+    .game-section {
+      position: relative;
+      border-radius: 32px;
+      padding: 44px 40px 36px;
+      margin-bottom: 44px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      scroll-margin-top: 84px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .game-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(560px circle at var(--mx, 78%) var(--my, 24%), var(--sec-spot, rgba(255, 255, 255, 0.08)), transparent 65%);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .game-section::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sec-rim, rgba(255, 255, 255, 0.38)), transparent);
+      pointer-events: none;
+    }
+    .game-section > * { position: relative; z-index: 1; }
+
+    .section-asteroid {
+      --sec-spot: rgba(34, 211, 238, 0.13);
+      --sec-rim: rgba(34, 211, 238, 0.65);
+      background: linear-gradient(155deg, rgba(11, 18, 38, 0.88) 0%, rgba(5, 8, 17, 0.94) 100%);
+      border-color: rgba(34, 211, 238, 0.22);
+    }
+    .section-crown {
+      --sec-spot: rgba(255, 209, 102, 0.13);
+      --sec-rim: rgba(255, 209, 102, 0.65);
+      background: linear-gradient(155deg, rgba(30, 21, 15, 0.88) 0%, rgba(12, 9, 8, 0.94) 100%);
+      border-color: rgba(244, 196, 82, 0.22);
+    }
+    .section-burr {
+      --sec-spot: rgba(229, 169, 104, 0.13);
+      --sec-rim: rgba(229, 169, 104, 0.65);
+      background: linear-gradient(155deg, rgba(17, 25, 35, 0.88) 0%, rgba(8, 12, 18, 0.94) 100%);
+      border-color: rgba(229, 169, 104, 0.22);
+    }
+
+    .showcase-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .game-info { text-align: left; }
+    .game-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
       margin-bottom: 20px;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+    .app-icon-hero {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+    .section-asteroid .app-icon-hero {
+      background: #05070e;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(34, 211, 238, 0.45), 0 0 28px rgba(34, 211, 238, 0.22);
+    }
+    .section-crown .app-icon-hero {
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(244, 196, 82, 0.45), 0 0 28px rgba(244, 196, 82, 0.22);
+    }
+    .section-burr .app-icon-hero {
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(229, 169, 104, 0.45), 0 0 28px rgba(229, 169, 104, 0.22);
+    }
+    .game-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      color: var(--accent-bright);
+    }
+    .section-asteroid .game-kicker { color: #67f8ff; }
+    .game-title {
+      margin: 0;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(32px, 4vw, 44px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
     }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
     .pill {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(229, 169, 104, 0.14);
-      border: 1px solid rgba(229, 169, 104, 0.38);
-      color: var(--accent-bright);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-soft);
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+    .pill-cyan {
+      background: rgba(34, 211, 238, 0.09);
+      border-color: rgba(34, 211, 238, 0.28);
+      color: #a5f3fc;
     }
     .subtitle {
-      margin: 0 auto 22px;
-      max-width: 580px;
-      color: #cbd5e1;
+      margin: 0 0 26px;
+      color: var(--text-soft);
       font-size: 16px;
+      line-height: 1.68;
+      font-weight: 400;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 12px 24px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #e5a968, #d9822b);
-      color: #111827;
+      gap: 9px;
+      min-height: 50px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
+      color: #090d14;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(229, 169, 104, 0.3);
-      transition: transform 0.15s ease;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
       touch-action: manipulation;
     }
-    .btn-primary:hover { transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 12px 20px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      touch-action: manipulation;
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 36px rgba(217, 119, 6, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .btn-primary.btn-cyan {
+      background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 52%, #0284c7 100%);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .btn-primary.btn-cyan:hover {
+      box-shadow: 0 18px 36px rgba(14, 165, 233, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .cta-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
     }
     .apple-icon {
       width: 16px;
@@ -184,43 +642,109 @@
       outline-offset: 2px;
     }
 
-    /* Interactive 3D Teaser */
-    .teaser-card {
-      background: var(--card);
+    /* Editorial Numbered Feature Strip */
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .feature-card {
+      padding: 4px 2px;
+    }
+    .feature-num {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .section-asteroid .feature-card h3 { color: #cffafe; }
+    .section-crown .feature-card h3 { color: #fef3c7; }
+    .section-burr .feature-card h3 { color: #ffedd5; }
+    .feature-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Demo Stage Bezel */
+    .game-stage { width: 100%; }
+    .stage-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #6ee7b7;
+    }
+    .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
+      animation: soft-pulse 2s infinite;
+    }
+
+    /* Interactive 3D Teaser (Burr Puzzles) */
+    .burr-demo-shell {
+      background: rgba(7, 11, 18, 0.9);
       border: 1px solid rgba(229, 169, 104, 0.32);
-      border-radius: 24px;
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
     .teaser-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .teaser-header h2 {
-      margin: 0;
-      font-size: 19px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .teaser-status {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--cyan);
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      padding: 5px 12px;
+      background: rgba(34, 211, 238, 0.09);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      padding: 5px 11px;
       border-radius: 999px;
+      width: 100%;
+      text-align: center;
     }
     #teaser-canvas-wrap {
       width: 100%;
-      height: 330px;
-      border-radius: 16px;
+      height: 300px;
+      border-radius: 14px;
       overflow: hidden;
-      background: radial-gradient(circle at center, #202b38 0%, #0d1218 100%);
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at center, #202c3b 0%, #090e15 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       position: relative;
       touch-action: none;
       cursor: grab;
@@ -229,43 +753,33 @@
     .teaser-overlay-win {
       position: absolute;
       inset: 0;
-      background: rgba(12, 16, 21, 0.84);
-      backdrop-filter: blur(6px);
+      background: rgba(8, 11, 17, 0.88);
+      backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 20px;
     }
     .teaser-overlay-win.visible { display: flex; }
-    .teaser-overlay-win h3 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      color: var(--accent-bright);
-    }
-    .teaser-overlay-win p {
-      margin: 0 0 18px;
-      color: #d1d5db;
-      max-width: 420px;
-      font-size: 14.5px;
-    }
+    .teaser-overlay-win h3 { margin: 0 0 6px; font-size: 21px; color: var(--accent-bright); }
+    .teaser-overlay-win p { margin: 0 0 16px; color: #d1d5db; max-width: 340px; font-size: 13.5px; }
     .teaser-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 8px;
+      margin-top: 10px;
     }
     .teaser-hint {
       position: absolute;
-      left: 12px;
-      bottom: 10px;
-      font-size: 11.5px;
+      left: 10px;
+      bottom: 8px;
+      font-size: 11px;
       color: rgba(243, 244, 246, 0.72);
-      background: rgba(12, 16, 21, 0.65);
+      background: rgba(10, 14, 20, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       pointer-events: none;
       user-select: none;
@@ -283,427 +797,251 @@
       color: var(--muted);
     }
     .t-btn {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: var(--card-elevated);
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-elevated);
       color: var(--text);
+      font-family: inherit;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
       touch-action: manipulation;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .t-btn:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.28);
+      background: #202c3f;
     }
     .t-btn:active { transform: scale(0.96); }
     .t-btn.snap {
-      background: rgba(46, 204, 113, 0.2);
-      border-color: rgba(46, 204, 113, 0.6);
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.55);
       color: #6ee7b7;
+      padding: 8px 14px;
     }
     .t-btn.snap.ready {
-      box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.45), 0 0 18px rgba(46, 204, 113, 0.35);
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.45), 0 0 18px rgba(52, 211, 153, 0.35);
       animation: pulse-snap 1.5s infinite;
     }
     @keyframes pulse-snap {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.03); }
     }
-    .t-btn.snap:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      animation: none;
-      box-shadow: none;
-    }
+    .t-btn.snap:disabled { opacity: 0.48; cursor: not-allowed; animation: none; box-shadow: none; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .feature-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      color: var(--accent-bright);
-    }
-    .feature-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .bottom-cta {
-      background: linear-gradient(160deg, rgba(28, 37, 48, 0.9), rgba(21, 28, 36, 0.95));
-      border: 1px solid rgba(229, 169, 104, 0.28);
-      border-radius: 20px;
-      padding: 22px;
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    .bottom-cta h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-    }
-    .bottom-cta p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-    .legal-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .legal-card h2 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      color: var(--text);
-    }
-    .legal-card a { color: var(--accent); }
-    footer {
-      text-align: center;
-      margin-top: 26px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .hero h2.burr-heading {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 5vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .studio-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .nav-pill:hover {
-      border-color: rgba(244, 196, 82, 0.55);
-      background: rgba(244, 196, 82, 0.12);
-    }
-    .hero-crown {
-      background: linear-gradient(160deg, rgba(38, 30, 24, 0.96), rgba(20, 17, 15, 0.98));
-      border: 1px solid rgba(244, 196, 82, 0.36);
-    }
-    .app-icon-hero {
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 196, 82, 0.35);
-      margin-bottom: 12px;
-    }
+    /* Three to Crown Demo */
     .crown-demo {
-      margin: 22px auto 0;
-      max-width: 340px;
-      background: #14110f;
-      border: 1px solid rgba(244, 196, 82, 0.28);
-      border-radius: 20px;
-      padding: 16px;
-    }
-    .crown-demo-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .crown-demo-status {
-      color: var(--accent-bright);
-      text-align: right;
-    }
-    .crown-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      max-width: 240px;
-      margin: 0 auto 12px;
-    }
-    .cg-cell {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      background: #1d1714;
-      border: 1px solid #332a24;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      font-weight: 900;
-      color: #14110f;
-      font-family: inherit;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
-    }
-    .cg-cell.t1 { background: linear-gradient(145deg, #fbbf24, #d97706); }
-    .cg-cell.t2 { background: linear-gradient(145deg, #5eead4, #0d9488); }
-    .cg-cell.t3 { background: linear-gradient(145deg, #fda4af, #e11d48); color: #fff5f7; }
-    .cg-cell.t4 { background: linear-gradient(145deg, #c4b5fd, #7c3aed); color: #f5f3ff; }
-    .cg-cell.t5 {
-      background: linear-gradient(145deg, #fef08a, #eab308);
-      box-shadow: 0 0 22px rgba(244, 196, 82, 0.75);
-      transform: scale(1.08);
-    }
-    .cg-cell.target-slot {
-      cursor: pointer;
-      border: 2px dashed #f4c452;
-      background: rgba(244, 196, 82, 0.12);
-      color: #ffd166;
-      font-size: 16px;
-      animation: pulse-snap 1.5s infinite;
-    }
-    .cg-cell.pop { transform: scale(1.16); }
-    .crown-demo-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      min-height: 44px;
-      align-items: center;
-    }
-    .crown-demo-actions .t-btn[hidden] { display: none; }
-    .crown-demo-tip {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .section-divider {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 34px 0 28px;
-    }
-    .hero-asteroid {
-      background: linear-gradient(160deg, rgba(16, 22, 46, 0.97), rgba(9, 12, 24, 0.99));
-      border: 1px solid rgba(0, 240, 255, 0.42);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(255, 209, 102, 0.22);
-    }
-    .hero-asteroid .app-icon-hero {
-      background: #05070e;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 240, 255, 0.42), 0 0 18px rgba(255, 209, 102, 0.18);
-    }
-    .pill-cyan {
-      background: rgba(0, 240, 255, 0.12);
-      border-color: rgba(0, 240, 255, 0.42);
-      color: #67f8ff;
-    }
-    .asteroid-demo {
-      margin: 22px auto 0;
+      margin: 0 auto;
+      width: 100%;
       max-width: 420px;
-      background: #05070e;
-      border: 2px solid #29adff;
-      border-radius: 14px;
-      padding: 12px;
-      font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 0 20px rgba(41, 173, 255, 0.1);
+      background: var(--cd-bg, #14110f);
+      border: 1.5px solid var(--cd-border, rgba(244, 196, 82, 0.38));
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 232, 163, 0.14);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
-    .ap-hud {
+    .crown-demo[data-theme="jade"] {
+      --cd-bg: #0e1916;
+      --cd-panel: #132520;
+      --cd-cell: #182e28;
+      --cd-cell-border: #274a40;
+      --cd-border: rgba(52, 211, 153, 0.42);
+    }
+    .crown-demo[data-theme="ocean"] {
+      --cd-bg: #0d1624;
+      --cd-panel: #132236;
+      --cd-cell: #172a42;
+      --cd-cell-border: #284569;
+      --cd-border: rgba(56, 189, 248, 0.42);
+    }
+    .crown-demo[data-theme="rose"] {
+      --cd-bg: #1d1218;
+      --cd-panel: #2b1a23;
+      --cd-cell: #34202b;
+      --cd-cell-border: #523244;
+      --cd-border: rgba(251, 113, 133, 0.42);
+    }
+    .crown-hud {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
-      padding: 8px;
-      background: #0b0e1a;
-      border: 2px solid #1d2b53;
-      border-radius: 8px;
-    }
-    .ap-fever-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-    .ap-fever-label {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      color: #c2c3c7;
-    }
-    .ap-fever-label.active {
-      color: #ffec27;
-      text-shadow: 0 0 8px rgba(255, 236, 39, 0.7);
-    }
-    .ap-fever-bar {
-      display: flex;
-      gap: 3px;
-    }
-    .ap-fever-seg {
-      width: 11px;
-      height: 9px;
-      background: #1d2b53;
-      border: 1px solid #3c4b75;
-    }
-    .ap-fever-seg.lit {
-      background: #00e436;
-      border-color: #80ff72;
-      box-shadow: 0 0 6px rgba(0, 228, 54, 0.65);
-    }
-    .ap-fever-seg.fever {
-      background: #ffec27;
-      border-color: #fff1e8;
-      box-shadow: 0 0 8px rgba(255, 236, 39, 0.85);
-    }
-    .ap-score-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.1;
-    }
-    .ap-score-tag {
-      font-size: 10px;
-      font-weight: 800;
-      color: #83769c;
-      letter-spacing: 0.08em;
-    }
-    .ap-score {
-      font-size: 20px;
-      font-weight: 900;
-      color: #fff1e8;
-      letter-spacing: 0.06em;
-    }
-    .ap-score.fever {
-      color: #ffec27;
-      text-shadow: 0 0 10px rgba(255, 236, 39, 0.65);
-    }
-    .ap-swap-btn {
-      justify-self: end;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 9px;
-      min-height: 36px;
-      background: #1d2b53;
-      border: 2px solid #29adff;
-      border-radius: 6px;
-      color: #fff1e8;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .ap-swap-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .ap-next-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #05070e;
-      background: #29adff;
-      border: 2px solid #05070e;
-    }
-    .ap-canvas-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 1;
-      margin: 0 auto 10px;
-      border: 2px solid #1d2b53;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #05070e;
-    }
-    #asteroid-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
-    }
-    .ap-hint {
-      position: absolute;
-      left: 50%;
-      bottom: 8px;
-      transform: translateX(-50%);
-      background: rgba(5, 7, 14, 0.85);
-      border: 1px solid rgba(41, 173, 255, 0.55);
-      color: #29adff;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 4px 10px;
-      border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-      user-select: none;
-    }
-    .ap-hint[hidden] { display: none; }
-    .ap-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-    }
-    .ap-btn {
-      min-height: 40px;
       padding: 8px 10px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      touch-action: manipulation;
-      border: 2px solid transparent;
+      background: var(--cd-panel, #1b1613);
+      border: 1px solid var(--cd-cell-border, #332a24);
+      border-radius: 12px;
     }
+    .crown-stat { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+    .crown-stat.center { align-items: center; }
+    .crown-stat-label { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .crown-stat-val { font-size: 18px; font-weight: 900; color: #fef3c7; font-variant-numeric: tabular-nums; }
+    .crown-stat-val.gold { color: #ffd166; }
+    .crown-queue { justify-self: end; display: flex; align-items: center; gap: 8px; }
+    .crown-queue-slot { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .crown-gem-badge {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      font-size: 15px; font-weight: 900; color: #14110f;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .crown-gem-badge.small { width: 24px; height: 24px; border-radius: 7px; font-size: 12px; opacity: 0.85; }
+    .crown-status-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; min-height: 24px; padding: 0 2px; }
+    .crown-demo-status { font-size: 12.5px; font-weight: 700; color: var(--accent-bright); text-align: left; }
+    .crown-themes { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .crown-theme-dot {
+      width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer; padding: 0; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .crown-theme-dot:hover { transform: scale(1.15); }
+    .crown-theme-dot.active { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 8px rgba(255, 255, 255, 0.45); }
+    .crown-board-wrap { position: relative; max-width: 304px; margin: 0 auto 12px; }
+    .crown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cg-cell {
+      aspect-ratio: 1; border-radius: 13px; background: var(--cd-cell, #1d1714); border: 1.5px solid var(--cd-cell-border, #332a24);
+      display: grid; place-items: center; font-size: 24px; font-weight: 900; color: #14110f; font-family: inherit;
+      position: relative; padding: 0; user-select: none; touch-action: manipulation;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.15s ease, background 0.18s ease;
+    }
+    .cg-cell.empty { cursor: pointer; }
+    .cg-cell.empty:hover { border-color: rgba(255, 209, 102, 0.65); background: rgba(255, 209, 102, 0.08); }
+    .cg-cell.empty:hover::after { content: attr(data-preview); font-size: 18px; font-weight: 900; color: rgba(255, 209, 102, 0.55); }
+    .cg-cell.hint-slot { border: 2px dashed #f4c452; background: rgba(244, 196, 82, 0.12); animation: pulse-snap 1.6s infinite; }
+    .cg-cell.hint-slot::after { content: attr(data-preview); font-size: 16px; font-weight: 900; color: #ffd166; }
+    .cg-cell.gem { border-color: rgba(255, 255, 255, 0.24); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38), inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.32); }
+    .cg-cell.t1, .crown-gem-badge.t1 { background: linear-gradient(145deg, #fcd34d, #d97706); color: #1c1306; }
+    .cg-cell.t2, .crown-gem-badge.t2 { background: linear-gradient(145deg, #5eead4, #0f766e); color: #042f2e; }
+    .cg-cell.t3, .crown-gem-badge.t3 { background: linear-gradient(145deg, #fda4af, #e11d48); color: #fff5f7; }
+    .cg-cell.t4, .crown-gem-badge.t4 { background: linear-gradient(145deg, #c4b5fd, #6d28d9); color: #f5f3ff; }
+    .cg-cell.t5, .crown-gem-badge.t5 { background: linear-gradient(145deg, #fef08a, #f59e0b); color: #451a03; box-shadow: 0 0 18px rgba(244, 196, 82, 0.65), inset 0 2px 0 rgba(255, 255, 255, 0.65); }
+    .cg-cell.tw, .crown-gem-badge.tw { background: linear-gradient(135deg, #fde047, #38bdf8, #f472b6); color: #111827; box-shadow: 0 0 16px rgba(56, 189, 248, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.6); }
+    .cg-cell.merging { transform: scale(0.72); opacity: 0.45; box-shadow: 0 0 16px rgba(255, 209, 102, 0.75); }
+    .cg-cell.pop { animation: cg-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes cg-pop { 0% { transform: scale(0.75); } 55% { transform: scale(1.16); } 100% { transform: scale(1); } }
+    .cg-cell.will-merge { box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.8), 0 0 12px rgba(255, 209, 102, 0.35); }
+    .crown-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .crown-popup {
+      position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-weight: 900; color: #ffd166;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); white-space: nowrap; animation: crown-float 0.85s ease-out forwards;
+    }
+    .crown-popup.mega { font-size: 16px; color: #67e8f9; }
+    .crown-popup.crown { font-size: 17px; color: #fef08a; }
+    @keyframes crown-float {
+      0% { opacity: 1; transform: translate(-50%, -40%) scale(0.85); }
+      25% { opacity: 1; transform: translate(-50%, -70%) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -145%) scale(1); }
+    }
+    .crown-spark { position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; animation: crown-spark-fly 0.55s ease-out forwards; }
+    @keyframes crown-spark-fly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2); }
+    }
+    .crown-overlay {
+      position: absolute; inset: 0; border-radius: 14px; background: rgba(15, 12, 10, 0.88); backdrop-filter: blur(5px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 8px;
+    }
+    .crown-overlay.visible { display: flex; }
+    .crown-overlay h3 { margin: 0; font-size: 20px; color: #ffd166; }
+    .crown-overlay p { margin: 0 0 6px; font-size: 13.5px; color: #d1d5db; }
+    .crown-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    .crown-btn {
+      min-height: 40px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--cd-panel, #221c18); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; touch-action: manipulation; transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .crown-btn:active:not(:disabled) { transform: scale(0.97); }
+    .crown-btn:disabled { opacity: 0.58; cursor: not-allowed; }
+    .crown-btn.wild { background: linear-gradient(135deg, rgba(253, 224, 71, 0.2), rgba(56, 189, 248, 0.2)); border-color: rgba(253, 224, 71, 0.55); color: #fef08a; }
+    .crown-btn.wild.armed { box-shadow: 0 0 14px rgba(253, 224, 71, 0.6); border-color: #fef08a; }
+    .crown-btn.undo { border-color: rgba(94, 234, 212, 0.4); color: #99f6e4; }
+
+    /* Asteroid Pop Demo */
+    .asteroid-demo {
+      margin: 0 auto; width: 100%; max-width: 420px; background: #05070e; border: 2px solid #29adff; border-radius: 20px; padding: 12px;
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68), 0 0 32px rgba(41, 173, 255, 0.16), inset 0 0 20px rgba(41, 173, 255, 0.09);
+    }
+    .ap-hud { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 10px; padding: 8px; background: #0b0e1a; border: 2px solid #1d2b53; border-radius: 10px; }
+    .ap-fever-box { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .ap-fever-label { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #c2c3c7; }
+    .ap-fever-label.active { color: #ffec27; text-shadow: 0 0 8px rgba(255, 236, 39, 0.7); }
+    .ap-fever-bar { display: flex; gap: 3px; }
+    .ap-fever-seg { width: 11px; height: 9px; background: #1d2b53; border: 1px solid #3c4b75; }
+    .ap-fever-seg.lit { background: #00e436; border-color: #80ff72; box-shadow: 0 0 6px rgba(0, 228, 54, 0.65); }
+    .ap-fever-seg.fever { background: #ffec27; border-color: #fff1e8; box-shadow: 0 0 8px rgba(255, 236, 39, 0.85); }
+    .ap-score-box { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+    .ap-score-tag { font-size: 10px; font-weight: 800; color: #83769c; letter-spacing: 0.08em; }
+    .ap-score { font-size: 19px; font-weight: 800; color: #fff1e8; letter-spacing: 0.06em; }
+    .ap-score.fever { color: #ffec27; text-shadow: 0 0 10px rgba(255, 236, 39, 0.65); }
+    .ap-swap-btn { justify-self: end; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; min-height: 36px; background: #1d2b53; border: 2px solid #29adff; border-radius: 8px; color: #fff1e8; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    .ap-swap-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ap-next-badge { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #05070e; background: #29adff; border: 2px solid #05070e; }
+    .ap-canvas-wrap { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; margin: 0 auto 10px; border: 2px solid #1d2b53; border-radius: 12px; overflow: hidden; background: #05070e; }
+    #asteroid-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .ap-hint { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: rgba(5, 7, 14, 0.85); border: 1px solid rgba(41, 173, 255, 0.55); color: #29adff; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 4px; white-space: nowrap; pointer-events: none; user-select: none; }
+    .ap-hint[hidden] { display: none; }
+    .ap-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    .ap-btn { min-height: 40px; padding: 8px 10px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.03em; cursor: pointer; touch-action: manipulation; border: 2px solid transparent; }
     .ap-btn:active:not(:disabled) { transform: translateY(1px); }
-    .ap-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
+    .ap-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ap-btn-pulse { background: #29adff; border-color: #83e6ff; color: #05070e; }
+    .ap-btn-wild { background: #ffec27; border-color: #fff1e8; color: #05070e; }
+    .ap-btn-wild.armed { box-shadow: 0 0 12px rgba(255, 236, 39, 0.8); }
+    .ap-btn-reset { background: #1d2b53; border-color: #5f574f; color: #fff1e8; }
+
+    /* Privacy & Support */
+    .legal-card {
+      background: rgba(13, 17, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 28px 32px;
+      font-size: 14px;
+      color: var(--muted);
+      backdrop-filter: blur(18px);
+      scroll-margin-top: 86px;
     }
-    .ap-btn-pulse {
-      background: #29adff;
-      border-color: #83e6ff;
-      color: #05070e;
+    .legal-card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--text);
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
     }
-    .ap-btn-wild {
-      background: #ffec27;
-      border-color: #fff1e8;
-      color: #05070e;
+    .legal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .legal-link {
+      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-soft); font-size: 12.5px; font-weight: 600; text-decoration: none;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
     }
-    .ap-btn-wild.armed {
-      box-shadow: 0 0 12px rgba(255, 236, 39, 0.8);
+    .legal-link:hover { color: var(--accent-bright); border-color: rgba(255, 209, 102, 0.4); background: rgba(255, 209, 102, 0.07); }
+    footer { text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 920px) {
+      .studio-hero { min-height: auto; padding: 36px 0 28px; }
+      .game-dock { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto 28px; }
+      .showcase-split { grid-template-columns: 1fr; gap: 28px; }
+      .game-info { text-align: center; }
+      .game-identity { justify-content: center; text-align: left; }
+      .badge-row, .cta-row { justify-content: center; }
+      .feature-strip { grid-template-columns: 1fr; gap: 16px; }
     }
-    .ap-btn-reset {
-      background: #1d2b53;
-      border-color: #5f574f;
-      color: #fff1e8;
-    }
-    @media (max-width: 540px) {
-      body { padding: 14px 12px 40px; }
-      .hero { padding: 24px 16px; border-radius: 20px; }
-      .teaser-card { padding: 16px; border-radius: 20px; }
-      #teaser-canvas-wrap { height: 270px; }
-      .teaser-controls { gap: 8px; }
-      .t-btn { flex: 1 1 calc(50% - 8px); }
+    @media (max-width: 600px) {
+      body { padding: 0 14px 56px; }
+      .topbar { border-radius: 22px; padding: 10px 12px; flex-direction: column; gap: 8px; }
+      .studio-nav { justify-content: center; }
+      .nav-pill { padding: 6px 10px; font-size: 12px; }
+      .game-section { padding: 26px 18px; border-radius: 24px; }
+      #teaser-canvas-wrap { height: 260px; }
+      .teaser-controls { grid-template-columns: repeat(2, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .eyebrow, .studio-title, .studio-sub, .game-dock, .studio-title .shimmer, .eyebrow-pulse, .scroll-line, .live-dot::before,
+      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.hint-slot, .nav-pill, .dock-card {
         transition: none;
         animation: none;
       }
@@ -711,226 +1049,512 @@
   </style>
 </head>
 <body>
-  <main class="container">
+  <canvas id="studio-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Indie iOS Games</span>
+      <span class="brand-tag">Studio</span>
+    </a>
     <nav class="studio-nav" aria-label="Games and Support">
-      <a class="nav-pill" href="#asteroid-pop">☄️ Asteroid Pop</a>
-      <a class="nav-pill" href="#three-to-crown">★ Three to Crown</a>
-      <a class="nav-pill" href="#burr-puzzles">🪵 Burr Puzzles</a>
-      <a class="nav-pill" href="#privacy">🔒 Privacy &amp; Support</a>
+      <a class="nav-pill" href="#asteroid-pop" data-nav="asteroid-pop">Asteroid Pop</a>
+      <a class="nav-pill" href="#three-to-crown" data-nav="three-to-crown">Three to Crown</a>
+      <a class="nav-pill" href="#burr-puzzles" data-nav="burr-puzzles">Burr Puzzles</a>
+      <a class="nav-pill" href="#privacy" data-nav="privacy">Support</a>
     </nav>
+  </header>
 
-    <section id="asteroid-pop" class="hero hero-asteroid">
-      <img class="app-icon-hero" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop app icon" width="78" height="78" />
-      <div class="badge-row">
-        <span class="pill pill-cyan">★ New on App Store</span>
-        <span class="pill pill-cyan">☄️ 360° Gravity Merge</span>
-        <span class="pill pill-cyan">🤖 Shared Orbit VS Robot</span>
-        <span class="pill pill-cyan">🏆 Game Center</span>
-      </div>
-      <h1>Asteroid Pop</h1>
-      <p class="subtitle">
-        Fire numbered pixel orbs into 360° gravity, trigger chain-merge supernovas, and snipe rival orbs in 90-second Shared Orbit VS Robot battles. Features FEVER ×2 magnetism, Meteor Showers, Pulse Wave, and Game Center leaderboards — free on iPhone &amp; iPad.
+  <main class="container">
+    <section class="studio-hero" aria-label="Studio Overview">
+      <span class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span>Crafted for iPhone &amp; iPad • Free on the App Store</span>
+      <h1 class="studio-title">Crafted to be <span class="shimmer">Played.</span></h1>
+      <p class="studio-sub">
+        Three tactile indie iOS games built around satisfying physics, chain reactions, and real spatial logic. Step into each world and play live right here.
       </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">
-          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-          Download Free on the App Store
+      <div class="game-dock">
+        <a class="dock-card cyan tilt-card" href="#asteroid-pop">
+          <div class="dock-top">
+            <img class="dock-icon" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop icon" width="62" height="62" />
+            <span class="dock-badge">Arcade</span>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-name">Asteroid Pop</span>
+            <span class="dock-desc">360° orbital gravity merges &amp; VS Robot arena</span>
+          </div>
+          <div class="dock-foot">
+            <span>Play 360° Demo</span>
+            <span class="dock-arrow" aria-hidden="true">→</span>
+          </div>
         </a>
-        <a class="btn-secondary" href="#asteroid-demo">
-          ☄️ Play 360° Gravity Demo
+        <a class="dock-card gold tilt-card" href="#three-to-crown">
+          <div class="dock-top">
+            <img class="dock-icon" src="threetocrown-icon.png" alt="Three to Crown icon" width="62" height="62" />
+            <span class="dock-badge">Puzzle</span>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-name">Three to Crown</span>
+            <span class="dock-desc">Chain-merge gems all the way to the ★ Crown</span>
+          </div>
+          <div class="dock-foot">
+            <span>Play 4×4 Demo</span>
+            <span class="dock-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="dock-card wood tilt-card" href="#burr-puzzles">
+          <div class="dock-top">
+            <img class="dock-icon" src="app-icon.png" alt="Burr Puzzles icon" width="62" height="62" />
+            <span class="dock-badge">3D Logic</span>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-name">Burr Puzzles</span>
+            <span class="dock-desc">Tactile 3D wooden interlocking polycubes</span>
+          </div>
+          <div class="dock-foot">
+            <span>Play 3D Demo</span>
+            <span class="dock-arrow" aria-hidden="true">→</span>
+          </div>
         </a>
       </div>
+      <a class="scroll-cue" href="#asteroid-pop">
+        <span>Scroll to Explore</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
 
-      <div id="asteroid-demo" class="asteroid-demo" role="region" aria-label="Interactive Asteroid Pop 360 degree gravity merge demo">
-        <div class="ap-hud">
-          <div class="ap-fever-box">
-            <span id="ap-fever-label" class="ap-fever-label">FEVER</span>
-            <div id="ap-fever-bar" class="ap-fever-bar" aria-label="Fever charge meter">
-              <span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span>
+    <!-- ASTEROID POP -->
+    <section id="asteroid-pop" class="game-section section-asteroid reveal spotlight-card" data-world="asteroid" aria-labelledby="heading-asteroid">
+      <div class="showcase-split">
+        <div class="game-info">
+          <div class="game-identity">
+            <img class="app-icon-hero" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop app icon" width="76" height="76" />
+            <div>
+              <span class="game-kicker">01 • New on App Store</span>
+              <h2 id="heading-asteroid" class="game-title">Asteroid Pop</h2>
             </div>
           </div>
-          <div class="ap-score-box">
-            <span class="ap-score-tag">SCORE</span>
-            <span id="ap-score" class="ap-score" aria-live="polite">000000</span>
+          <div class="badge-row">
+            <span class="pill pill-cyan">☄️ 360° Gravity Merge</span>
+            <span class="pill pill-cyan">🤖 Shared Orbit VS Robot</span>
+            <span class="pill pill-cyan">🏆 Game Center</span>
           </div>
-          <button id="btn-ap-swap" class="ap-swap-btn" type="button" aria-label="Swap current orb with next orb">
-            <span>NEXT ⇄</span>
-            <span id="ap-next-badge" class="ap-next-badge">4</span>
-          </button>
+          <p class="subtitle">
+            Fire numbered pixel orbs into 360° gravity, trigger chain-merge supernovas, and snipe rival orbs in 90-second Shared Orbit VS Robot battles. Charge FEVER ×2 magnetism, survive Meteor Showers, and climb global leaderboards.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary btn-cyan" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">
+              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+              Download Free on iOS
+            </a>
+            <span class="cta-note">Free • iPhone &amp; iPad</span>
+          </div>
         </div>
-        <div class="ap-canvas-wrap">
-          <canvas id="asteroid-canvas" width="340" height="340" aria-label="360 degree orbital gravity canvas. Drag or tap the ring to aim and release to fire."></canvas>
-          <div id="ap-hint" class="ap-hint">DRAG RING TO AIM • RELEASE TO FIRE</div>
+
+        <div class="game-stage">
+          <div class="stage-label">
+            <span class="live-dot">Live Browser Demo</span>
+            <span>Drag Ring &amp; Release</span>
+          </div>
+          <div id="asteroid-demo" class="asteroid-demo" role="region" aria-label="Interactive Asteroid Pop 360 degree gravity merge demo">
+            <div class="ap-hud">
+              <div class="ap-fever-box">
+                <span id="ap-fever-label" class="ap-fever-label">FEVER</span>
+                <div id="ap-fever-bar" class="ap-fever-bar" aria-label="Fever charge meter">
+                  <span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span><span class="ap-fever-seg"></span>
+                </div>
+              </div>
+              <div class="ap-score-box">
+                <span class="ap-score-tag">SCORE</span>
+                <span id="ap-score" class="ap-score" aria-live="polite">000000</span>
+              </div>
+              <button id="btn-ap-swap" class="ap-swap-btn" type="button" aria-label="Swap current orb with next orb">
+                <span>NEXT ⇄</span>
+                <span id="ap-next-badge" class="ap-next-badge">4</span>
+              </button>
+            </div>
+            <div class="ap-canvas-wrap">
+              <canvas id="asteroid-canvas" width="340" height="340" aria-label="360 degree orbital gravity canvas. Drag or tap the ring to aim and release to fire."></canvas>
+              <div id="ap-hint" class="ap-hint">DRAG RING TO AIM • RELEASE TO FIRE</div>
+            </div>
+            <div class="ap-controls">
+              <button id="btn-ap-pulse" class="ap-btn ap-btn-pulse" type="button">PULSE x1</button>
+              <button id="btn-ap-wild" class="ap-btn ap-btn-wild" type="button">WILD x1</button>
+              <button id="btn-ap-reset" class="ap-btn ap-btn-reset" type="button">↻ RESET</button>
+            </div>
+          </div>
         </div>
-        <div class="ap-controls">
-          <button id="btn-ap-pulse" class="ap-btn ap-btn-pulse" type="button">PULSE x1</button>
-          <button id="btn-ap-wild" class="ap-btn ap-btn-wild" type="button">WILD x1</button>
-          <button id="btn-ap-reset" class="ap-btn ap-btn-reset" type="button">↻ RESET</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="grid" aria-label="Asteroid Pop Features">
-      <div class="feature-card">
-        <h3>☄️ 360° Gravity &amp; FEVER ×2</h3>
-        <p>Aim around a living gravity core, tap NEXT to swap orbs, and charge FEVER ×2 for supercharged magnetism and double points.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🤖 Shared Orbit VS Robot</h3>
-        <p>Battle Rookie, Ace, or Hardcore bots in the same arena—snipe rival orbs for +150 EMP stuns and win the 90-second Tug-of-War.</p>
-      </div>
-      <div class="feature-card">
-        <h3>⚡ Pulse Wave &amp; Wild Orbs</h3>
-        <p>Clear Meteor Showers with Pulse Wave, fuse any tier with Wild Orbs, and climb global Game Center leaderboards.</p>
-      </div>
-    </section>
-
-    <hr class="section-divider" />
-
-    <section id="three-to-crown" class="hero hero-crown">
-      <img class="app-icon-hero" src="threetocrown-icon.png" alt="Three to Crown app icon" width="78" height="78" />
-      <div class="badge-row">
-        <span class="pill">★ New on App Store</span>
-        <span class="pill">🔥 Daily Forge Streaks</span>
-        <span class="pill">♾️ Endless Crown Rush</span>
-        <span class="pill">📶 100% Offline</span>
-      </div>
-      <h2 class="burr-heading">Three to Crown</h2>
-      <p class="subtitle">
-        Drop numbered gems, connect 3+ matching tiles, and spark dazzling chain merges all the way to the ★ Crown. Features 64 handcrafted forges, Endless Crown Rush with Game Center leaderboards, and unlockable Star Themes — free on iPhone &amp; iPad.
-      </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">
-          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-          Download Free on the App Store
-        </a>
-        <a class="btn-secondary" href="#crown-teaser">
-          ✦ Try 1-Tap Chain Demo
-        </a>
       </div>
 
-      <div id="crown-teaser" class="crown-demo" role="region" aria-label="Interactive Three to Crown chain-merge demo">
-        <div class="crown-demo-head">
-          <span>3×3 Chain Merge Demo</span>
-          <span id="crown-demo-status" class="crown-demo-status" aria-live="polite">Tap +1 in the center</span>
+      <div class="feature-strip" aria-label="Asteroid Pop Features">
+        <div class="feature-card">
+          <span class="feature-num">01 / PHYSICS</span>
+          <h3>☄️ 360° Gravity &amp; FEVER ×2</h3>
+          <p>Aim around a living gravity core, tap NEXT to swap orbs, and charge FEVER ×2 for supercharged magnetism and double points.</p>
         </div>
-        <div id="crown-grid" class="crown-grid"></div>
-        <div class="crown-demo-actions">
-          <span id="crown-demo-tip" class="crown-demo-tip">Watch 1 → 2 → 3 → 4 → ★ cascade</span>
-          <button id="btn-crown-reset" class="t-btn" type="button" hidden>↻ Replay Chain</button>
+        <div class="feature-card">
+          <span class="feature-num">02 / VERSUS</span>
+          <h3>🤖 Shared Orbit VS Robot</h3>
+          <p>Battle Rookie, Ace, or Hardcore bots in the same arena—snipe rival orbs for +150 EMP stuns and win the 90-second Tug-of-War.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">03 / POWERUPS</span>
+          <h3>⚡ Pulse Wave &amp; Wild Orbs</h3>
+          <p>Clear Meteor Showers with Pulse Wave, fuse any tier with Wild Orbs, and climb global Game Center leaderboards.</p>
         </div>
       </div>
     </section>
 
-    <section class="grid" aria-label="Three to Crown Features">
-      <div class="feature-card">
-        <h3>⚡ 4+ Mega Merges</h3>
-        <p>Merge 4 or more matching gems at once for a MEGA ×2! score burst and a free Undo, plus rare Wild Gems (✦) that bridge any tier.</p>
+    <!-- THREE TO CROWN -->
+    <section id="three-to-crown" class="game-section section-crown reveal spotlight-card" data-world="crown" aria-labelledby="heading-crown">
+      <div class="showcase-split">
+        <div class="game-info">
+          <div class="game-identity">
+            <img class="app-icon-hero" src="threetocrown-icon.png" alt="Three to Crown app icon" width="76" height="76" />
+            <div>
+              <span class="game-kicker">02 • Chain-Merge Gem Puzzle</span>
+              <h2 id="heading-crown" class="game-title">Three to Crown</h2>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="pill">🔥 Daily Forge Streaks</span>
+            <span class="pill">♾️ Endless Crown Rush</span>
+            <span class="pill">📶 100% Offline</span>
+          </div>
+          <p class="subtitle">
+            Drop numbered gems, connect 3+ matching tiles, and spark dazzling chain merges all the way to the ★ Crown. Master 64 handcrafted forges, chase Game Center high scores in Endless Crown Rush, and unlock Star Themes.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">
+              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+              Download Free on iOS
+            </a>
+            <span class="cta-note">Free • iPhone &amp; iPad</span>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <div class="stage-label">
+            <span class="live-dot">Playable 4×4 Demo</span>
+            <span>Connect 3+ Gems</span>
+          </div>
+          <div id="crown-teaser" class="crown-demo" data-theme="kiln" role="region" aria-label="Interactive Three to Crown 4 by 4 chain-merge game demo">
+            <div class="crown-hud">
+              <div class="crown-stat">
+                <span class="crown-stat-label">SCORE</span>
+                <span id="crown-score" class="crown-stat-val" aria-live="polite">0</span>
+              </div>
+              <div class="crown-stat center">
+                <span class="crown-stat-label">CROWNS</span>
+                <span id="crown-count" class="crown-stat-val gold">★ 0</span>
+              </div>
+              <div class="crown-queue">
+                <div class="crown-queue-slot">
+                  <span class="crown-stat-label">DROP</span>
+                  <span id="crown-cur-gem" class="crown-gem-badge t1">1</span>
+                </div>
+                <div class="crown-queue-slot">
+                  <span class="crown-stat-label">NEXT</span>
+                  <span id="crown-next-gem" class="crown-gem-badge small t1">1</span>
+                </div>
+              </div>
+            </div>
+            <div class="crown-status-bar">
+              <span id="crown-demo-status" class="crown-demo-status" aria-live="polite">Tap the glowing slot to spark a chain!</span>
+              <div class="crown-themes" role="group" aria-label="Star Theme">
+                <button class="crown-theme-dot active" type="button" data-theme-pick="kiln" style="background:#d97706" title="Midnight Kiln" aria-label="Midnight Kiln theme"></button>
+                <button class="crown-theme-dot" type="button" data-theme-pick="jade" style="background:#10b981" title="Jade Temple" aria-label="Jade Temple theme"></button>
+                <button class="crown-theme-dot" type="button" data-theme-pick="ocean" style="background:#38bdf8" title="Ocean Glass" aria-label="Ocean Glass theme"></button>
+                <button class="crown-theme-dot" type="button" data-theme-pick="rose" style="background:#fb7185" title="Rose Quartz" aria-label="Rose Quartz theme"></button>
+              </div>
+            </div>
+            <div class="crown-board-wrap">
+              <div id="crown-grid" class="crown-grid"></div>
+              <div id="crown-fx" class="crown-fx-layer" aria-hidden="true"></div>
+              <div id="crown-gameover" class="crown-overlay" aria-live="polite">
+                <h3 id="crown-over-title">Forge Full!</h3>
+                <p id="crown-over-summary">Score: 0 • ★ 0 Crowns forged</p>
+                <div class="cta-row">
+                  <button id="btn-crown-again" class="t-btn snap" type="button">↻ Play Again</button>
+                  <a class="btn-primary" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer" style="min-height:40px;padding:8px 16px;font-size:13px;">Get Full Game</a>
+                </div>
+              </div>
+            </div>
+            <div class="crown-controls">
+              <button id="btn-crown-undo" class="crown-btn undo" type="button" disabled>↩ UNDO (1)</button>
+              <button id="btn-crown-wild" class="crown-btn wild" type="button">✦ WILD x1</button>
+              <button id="btn-crown-reset" class="crown-btn" type="button">↻ RESET</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="feature-card">
-        <h3>👑 64 Forges &amp; Endless Rush</h3>
-        <p>Progress through Easy, Medium, Hard, and Extreme boards with Locked Slots, then chase high scores on Game Center in Crown Rush.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🎨 Star Themes &amp; Large Print</h3>
-        <p>Earn ★ stars to unlock Midnight Kiln, Jade Temple, Ocean Glass, and Rose Quartz, with High-Contrast Large Print and independent Haptics.</p>
+
+      <div class="feature-strip" aria-label="Three to Crown Features">
+        <div class="feature-card">
+          <span class="feature-num">01 / COMBOS</span>
+          <h3>⚡ 4+ Mega Merges</h3>
+          <p>Merge 4 or more matching gems at once for a MEGA ×2! score burst and a free Undo, plus rare Wild Gems (✦) that bridge any tier.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">02 / CAMPAIGN</span>
+          <h3>👑 64 Forges &amp; Endless Rush</h3>
+          <p>Progress through Easy, Medium, Hard, and Extreme boards with Locked Slots, then chase high scores on Game Center in Crown Rush.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">03 / CRAFT</span>
+          <h3>🎨 Star Themes &amp; Large Print</h3>
+          <p>Earn ★ stars to unlock Midnight Kiln, Jade Temple, Ocean Glass, and Rose Quartz, with High-Contrast Large Print and independent Haptics.</p>
+        </div>
       </div>
     </section>
 
-    <hr class="section-divider" />
-    <section id="burr-puzzles" class="hero">
-      <div class="badge-row">
-        <span class="pill">🔥 Daily Burr Challenge</span>
-        <span class="pill">🎲 Infinite Endless 3D</span>
-        <span class="pill">🪵 Tactile Wood Joinery</span>
-      </div>
-      <h2 class="burr-heading">Burr Puzzles</h2>
-      <p class="subtitle">
-        Twist, align, and lock handcrafted 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless procedural puzzles. Free for iPhone &amp; iPad.
-      </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
-          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-          Download Free on the App Store
-        </a>
-        <a class="btn-secondary" href="#playable-teaser">
-          🧩 Try 3D Mini Burr Below
-        </a>
-      </div>
-    </section>
-
-    <section id="playable-teaser" class="teaser-card" aria-labelledby="teaser-heading">
-      <div class="teaser-header">
-        <h2 id="teaser-heading">🪵 Playable 3D Demo — 2×2 Mini Burr</h2>
-        <span id="teaser-status" class="teaser-status" aria-live="polite">Rotate the piece until it matches the cyan outline</span>
-      </div>
-      <div id="teaser-canvas-wrap" role="region" aria-label="Interactive 3D wooden mini burr puzzle. Drag to orbit, or use the Turn, Flip, Roll, and Snap buttons below.">
-        <span id="teaser-hint" class="teaser-hint" aria-hidden="true">Drag to orbit • Keys: Arrows / R / Space</span>
-        <div id="teaser-win" class="teaser-overlay-win">
-          <h3>⭐⭐⭐ Mini Burr Assembled!</h3>
-          <p>
-            That wooden snap is just the beginning. Unlock 16+ classic mechanical burrs, Daily Challenges with streaks, 3D Joinery Inspector, and Infinite Endless Mode free on iOS.
+    <!-- BURR PUZZLES -->
+    <section id="burr-puzzles" class="game-section section-burr reveal spotlight-card" data-world="burr" aria-labelledby="heading-burr">
+      <div class="showcase-split">
+        <div class="game-info">
+          <div class="game-identity">
+            <img class="app-icon-hero" src="app-icon.png" alt="Burr Puzzles app icon" width="76" height="76" />
+            <div>
+              <span class="game-kicker">03 • 3D Wooden Joinery</span>
+              <h2 id="heading-burr" class="game-title">Burr Puzzles</h2>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="pill">🔥 Daily Burr Challenge</span>
+            <span class="pill">🎲 Infinite Endless 3D</span>
+            <span class="pill">🔍 3D Joinery Inspector</span>
+          </div>
+          <p class="subtitle">
+            Twist, align, and lock handcrafted 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless procedural puzzles. Built with tactile hardwood audio and 100% offline play.
           </p>
           <div class="cta-row">
             <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
               <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-              Get Burr Puzzles Free
+              Download Free on iOS
             </a>
-            <button id="btn-teaser-reset" class="t-btn" type="button">↻ Replay Demo</button>
+            <span class="cta-note">Free • iPhone &amp; iPad</span>
+          </div>
+        </div>
+
+        <div id="playable-teaser" class="game-stage">
+          <div class="stage-label">
+            <span class="live-dot">3D WebGL Demo</span>
+            <span>2×2 Mini Burr</span>
+          </div>
+          <div class="burr-demo-shell">
+            <div class="teaser-header">
+              <span id="teaser-status" class="teaser-status" aria-live="polite">Rotate the piece until it matches the cyan outline</span>
+            </div>
+            <div id="teaser-canvas-wrap" role="region" aria-label="Interactive 3D wooden mini burr puzzle. Drag to orbit, or use the Turn, Flip, Roll, and Snap buttons below.">
+              <span id="teaser-hint" class="teaser-hint" aria-hidden="true">Drag to orbit • Keys: Arrows / R / Space</span>
+              <div id="teaser-win" class="teaser-overlay-win">
+                <h3>⭐⭐⭐ Mini Burr Assembled!</h3>
+                <p>
+                  Unlock 16+ classic mechanical burrs, Daily Challenges with streaks, 3D Joinery Inspector, and Infinite Endless Mode free on iOS.
+                </p>
+                <div class="cta-row">
+                  <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer" style="min-height:42px;padding:9px 16px;font-size:13.5px;">
+                    Get Burr Puzzles Free
+                  </a>
+                  <button id="btn-teaser-reset" class="t-btn" type="button">↻ Replay</button>
+                </div>
+              </div>
+            </div>
+            <div class="teaser-controls">
+              <button id="btn-t-turn" class="t-btn" type="button" aria-label="Turn piece 90 degrees horizontally">⟳ Turn</button>
+              <button id="btn-t-flip" class="t-btn" type="button" aria-label="Flip piece 90 degrees vertically">⤹ Flip</button>
+              <button id="btn-t-roll" class="t-btn" type="button" aria-label="Roll piece 90 degrees sideways">⤸ Roll</button>
+              <button id="btn-t-place" class="t-btn snap" type="button" disabled aria-label="Snap aligned piece into place">✓ Snap</button>
+            </div>
           </div>
         </div>
       </div>
-      <div class="teaser-controls">
-        <button id="btn-t-turn" class="t-btn" type="button" aria-label="Turn piece 90 degrees horizontally">⟳ Turn</button>
-        <button id="btn-t-flip" class="t-btn" type="button" aria-label="Flip piece 90 degrees vertically">⤹ Flip</button>
-        <button id="btn-t-roll" class="t-btn" type="button" aria-label="Roll piece 90 degrees sideways">⤸ Roll</button>
-        <button id="btn-t-place" class="t-btn snap" type="button" disabled aria-label="Snap aligned piece into place">✓ Snap Piece</button>
+
+      <div class="feature-strip" aria-label="Burr Puzzles Features">
+        <div class="feature-card">
+          <span class="feature-num">01 / DAILY</span>
+          <h3>🔥 Daily Burr &amp; Streaks</h3>
+          <p>Every day brings a shared procedural 3D burr puzzle. Solve with 0 hints to earn ⭐⭐⭐ and build your Craftsman Rank.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">02 / ENDLESS</span>
+          <h3>🎲 Endless 3D Generator</h3>
+          <p>Never run out of puzzles. Generate fresh Small, Medium, or Large interlocking 3D polycube sculptures on demand.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">03 / INSPECT</span>
+          <h3>🔍 3D Joinery Inspector</h3>
+          <p>Solved a burr? Explode the wooden pieces apart in 3D to admire how every notch interlocks.</p>
+        </div>
       </div>
     </section>
 
-    <section class="grid" aria-label="Game Features">
-      <div class="feature-card">
-        <h3>🔥 Daily Burr &amp; Streaks</h3>
-        <p>Every day brings a shared procedural 3D burr puzzle. Solve with 0 hints to earn ⭐⭐⭐ and build your Craftsman Rank.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🎲 Endless 3D Generator</h3>
-        <p>Never run out of puzzles. Generate fresh Small, Medium, or Large interlocking 3D polycube sculptures on demand.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🔍 3D Joinery Inspector</h3>
-        <p>Solved a burr? Explode the wooden pieces apart in 3D to admire how every notch interlocks.</p>
-      </div>
-    </section>
-
-    <section class="bottom-cta">
-      <h2>Ready for the Full Workshop?</h2>
-      <p>16+ classic burrs, Daily Challenges, 100% offline play, and tactile hardwood audio on iPhone &amp; iPad.</p>
-      <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
-        <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-        Download Free on the App Store
-      </a>
-    </section>
-
-    <section id="privacy" class="legal-card">
+    <section id="privacy" class="legal-card reveal" data-world="privacy">
       <h2>Privacy Policy &amp; Support</h2>
       <p>
         <strong>Asteroid Pop</strong>, <strong>Three to Crown</strong>, and <strong>Burr Puzzles</strong> store your puzzle progress, high scores, streaks, star ratings, unlocked themes, and audio/haptic/accessibility preferences locally on your device.
         The free versions display ads via Google AdMob (with Google UMP consent and Apple ATT permissions) and offer optional one-time Ad-Free VIP upgrades through Apple In-App Purchase.
         Asteroid Pop and Three to Crown also support optional Apple Game Center leaderboards, and Three to Crown offers strictly opt-in local daily streak notifications.
       </p>
-      <p>
-        Support &amp; links:
-        <a href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">Asteroid Pop on the App Store</a> •
-        <a href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">Three to Crown on the App Store</a> •
-        <a href="/threetocrown-privacy.html">Three to Crown Privacy Policy</a> •
-        <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Burr Puzzles on the App Store</a> •
-        <a href="/app-ads.txt">app-ads.txt</a>
-      </p>
+      <div class="legal-links">
+        <a class="legal-link" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">☄️ Asteroid Pop (App Store)</a>
+        <a class="legal-link" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">★ Three to Crown (App Store)</a>
+        <a class="legal-link" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">🪵 Burr Puzzles (App Store)</a>
+        <a class="legal-link" href="/threetocrown-privacy.html">🔒 Privacy Policy &amp; Legal Terms</a>
+        <a class="legal-link" href="/app-ads.txt">app-ads.txt</a>
+      </div>
     </section>
 
-    <footer>© 2026 Brahim Lukolic • Asteroid Pop, Three to Crown &amp; Burr Puzzles</footer>
+    <footer>© 2026 Asteroid Pop, Three to Crown &amp; Burr Puzzles</footer>
   </main>
+  <script>
+    (function () {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Living Atmospheric Particle Backdrop
+      const bg = document.getElementById('studio-bg-canvas');
+      if (bg && !reduced) {
+        const ctx = bg.getContext('2d');
+        let w = 0, h = 0, mx = 0.5, my = 0.5;
+        const pts = [];
+        const COUNT = 54;
+
+        function resizeBg() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          bg.width = Math.floor(w * dpr);
+          bg.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        for (let i = 0; i < COUNT; i++) {
+          pts.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            r: 0.8 + Math.random() * 1.6,
+            hue: i % 3 === 0 ? 'rgba(34,211,238,' : i % 3 === 1 ? 'rgba(255,209,102,' : 'rgba(226,232,240,',
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          mx = e.clientX / (w || 1);
+          my = e.clientY / (h || 1);
+        }, { passive: true });
+
+        function drawBg(t) {
+          ctx.clearRect(0, 0, w, h);
+          const ox = (mx - 0.5) * 18;
+          const oy = (my - 0.5) * 18;
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            if (p.y < -10) p.y = h + 10;
+            if (p.y > h + 10) p.y = -10;
+            const alpha = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(t * 0.0012 + p.phase));
+            ctx.fillStyle = p.hue + alpha.toFixed(2) + ')';
+            ctx.beginPath();
+            ctx.arc(p.x + ox * (p.r * 0.5), p.y + oy * (p.r * 0.5), p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(drawBg);
+        }
+        requestAnimationFrame(drawBg);
+      }
+
+      // 2. 3D Tilt Pedestals & Cursor Spotlight Tracking
+      if (!reduced) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            const rx = (0.5 - py) * 7;
+            const ry = (px - 0.5) * 7;
+            card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        });
+
+        document.querySelectorAll('.spotlight-card').forEach((sec) => {
+          sec.addEventListener('pointermove', (e) => {
+            const rect = sec.getBoundingClientRect();
+            sec.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+            sec.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+          });
+        });
+      }
+
+      // 3. Scroll Reveal, Progress Bar, Dynamic World Atmosphere & Active Nav
+      const progressEl = document.getElementById('scroll-progress');
+      const navLinks = Array.from(document.querySelectorAll('.nav-pill[data-nav]'));
+      const reveals = Array.from(document.querySelectorAll('.reveal'));
+      const WORLD_GLOWS = {
+        hero: ['rgba(34, 211, 238, 0.16)', 'rgba(255, 209, 102, 0.10)'],
+        asteroid: ['rgba(34, 211, 238, 0.18)', 'rgba(99, 102, 241, 0.12)'],
+        crown: ['rgba(245, 158, 11, 0.17)', 'rgba(225, 29, 72, 0.10)'],
+        burr: ['rgba(229, 169, 104, 0.16)', 'rgba(20, 184, 166, 0.10)'],
+        privacy: ['rgba(148, 163, 184, 0.10)', 'rgba(34, 211, 238, 0.08)'],
+      };
+
+      function setWorld(key) {
+        const pair = WORLD_GLOWS[key] || WORLD_GLOWS.hero;
+        document.documentElement.style.setProperty('--world-glow', pair[0]);
+        document.documentElement.style.setProperty('--world-glow-2', pair[1]);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach((el) => revObs.observe(el));
+
+        const worldObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              const world = entry.target.getAttribute('data-world');
+              if (world) setWorld(world);
+              navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === id));
+            }
+          });
+        }, { threshold: 0.35 });
+        document.querySelectorAll('section[data-world]').forEach((s) => worldObs.observe(s));
+      } else {
+        reveals.forEach((el) => el.classList.add('in-view'));
+      }
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (progressEl) progressEl.style.width = pct.toFixed(2) + '%';
+        if (window.scrollY < 260) {
+          setWorld('hero');
+          navLinks.forEach((a) => a.classList.remove('active'));
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
@@ -1187,45 +1811,72 @@
   </script>
   <script>
     (function () {
+      const demoEl = document.getElementById('crown-teaser');
       const gridEl = document.getElementById('crown-grid');
+      const fxEl = document.getElementById('crown-fx');
+      const scoreEl = document.getElementById('crown-score');
+      const countEl = document.getElementById('crown-count');
+      const curGemEl = document.getElementById('crown-cur-gem');
+      const nextGemEl = document.getElementById('crown-next-gem');
       const statusEl = document.getElementById('crown-demo-status');
-      const tipEl = document.getElementById('crown-demo-tip');
+      const undoBtn = document.getElementById('btn-crown-undo');
+      const wildBtn = document.getElementById('btn-crown-wild');
       const resetBtn = document.getElementById('btn-crown-reset');
-      if (!gridEl || !statusEl || !resetBtn) return;
+      const againBtn = document.getElementById('btn-crown-again');
+      const overEl = document.getElementById('crown-gameover');
+      const overTitleEl = document.getElementById('crown-over-title');
+      const overSummaryEl = document.getElementById('crown-over-summary');
+      const themeBtns = Array.from(document.querySelectorAll('.crown-theme-dot'));
+      if (!gridEl || !statusEl || !resetBtn || !demoEl) return;
 
-      const INITIAL_BOARD = [
-        1, 1, 3,
-        2, 0, 3,
-        2, 4, 4,
-      ];
-      const CASCADE_STEPS = [
-        { clear: [0, 1], tier: 2, label: 'Chain ×1 → 2!', freq: 523.25 },
-        { clear: [3, 6], tier: 3, label: 'Chain ×2 → 3!', freq: 659.25 },
-        { clear: [2, 5], tier: 4, label: 'Chain ×3 → 4!', freq: 783.99 },
-        { clear: [7, 8], tier: 5, label: '★ Crown Forged! 4× Chain Reaction', freq: 1046.5 },
-      ];
-      const TIER_LABELS = { 1: '1', 2: '2', 3: '3', 4: '4', 5: '★' };
+      const COLS = 4;
+      const ROWS = 4;
+      const WILD = -1;
+      const TIER_LABELS = { [-1]: '✦', 1: '1', 2: '2', 3: '3', 4: '4', 5: '★' };
+      const TIER_COLORS = { [-1]: '#38bdf8', 1: '#fbbf24', 2: '#5eead4', 3: '#fb7185', 4: '#c4b5fd', 5: '#fef08a' };
+      const TIER_POINTS = { 1: 15, 2: 40, 3: 100, 4: 250, 5: 600 };
+      const CHAIN_FREQS = [440, 523.25, 659.25, 783.99, 1046.5, 1318.51];
 
-      let board = INITIAL_BOARD.slice();
+      // Seeded starter 4x4 board: dropping 1 at index 5 sparks a real 3x chain (1 -> 2 -> 3 -> 4),
+      // leaving a 4 near two other 4s so the player can bridge them with Wild (✦) into a ★ Crown!
+      const STARTER_BOARD = [
+        1, 1, 2, 0,
+        2, 0, 3, 0,
+        2, 3, 4, 0,
+        0, 1, 4, 1,
+      ];
+      const HINT_SLOT = 5;
+
+      let board = [];
+      let score = 0;
+      let crowns = 0;
+      let curGem = 1;
+      let nextGem = 1;
+      let wildLeft = 1;
+      let wildArmed = false;
+      let undoLeft = 1;
+      let history = [];
+      let animating = false;
+      let showHint = true;
+      let hoveredMerge = new Set();
       let timers = [];
-      let playing = false;
       let audioCtx = null;
 
-      function playChime(freq) {
+      function playChime(freq, dur = 0.24, type = 'sine') {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = 'sine';
+          osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.3);
+          osc.stop(now + dur + 0.02);
         } catch (e) {}
       }
 
@@ -1233,65 +1884,384 @@
         while (timers.length) clearTimeout(timers.pop());
       }
 
-      function render(popIndex = -1) {
+      function neighbors(idx) {
+        const r = Math.floor(idx / COLS);
+        const c = idx % COLS;
+        const out = [];
+        if (r > 0) out.push(idx - COLS);
+        if (r < ROWS - 1) out.push(idx + COLS);
+        if (c > 0) out.push(idx - 1);
+        if (c < COLS - 1) out.push(idx + 1);
+        return out;
+      }
+
+      function findGroupForTier(arr, startIdx, tier) {
+        const visited = new Set([startIdx]);
+        const queue = [startIdx];
+        while (queue.length) {
+          const cur = queue.shift();
+          for (const nb of neighbors(cur)) {
+            if (!visited.has(nb) && (arr[nb] === tier || arr[nb] === WILD)) {
+              visited.add(nb);
+              queue.push(nb);
+            }
+          }
+        }
+        return Array.from(visited);
+      }
+
+      function resolveMatchAt(arr, idx) {
+        const val = arr[idx];
+        if (val === 0) return null;
+        if (val === WILD) {
+          // Test all adjacent occupied tiers; prefer highest tier, then largest group
+          const adjTiers = Array.from(new Set(neighbors(idx).map((n) => arr[n]).filter((v) => v > 0))).sort((a, b) => b - a);
+          let best = null;
+          for (const t of adjTiers) {
+            const grp = findGroupForTier(arr, idx, t);
+            if (grp.length >= 3) {
+              if (!best || t > best.tier || (t === best.tier && grp.length > best.group.length)) {
+                best = { tier: t, group: grp };
+              }
+            }
+          }
+          return best;
+        }
+        const grp = findGroupForTier(arr, idx, val);
+        return grp.length >= 3 ? { tier: val, group: grp } : null;
+      }
+
+      function pickNextGem() {
+        const r = Math.random();
+        if (r < 0.56) return 1;
+        if (r < 0.86) return 2;
+        return 3;
+      }
+
+      function cellCenterPct(idx) {
+        const r = Math.floor(idx / COLS);
+        const c = idx % COLS;
+        return {
+          x: ((c + 0.5) / COLS) * 100,
+          y: ((r + 0.5) / ROWS) * 100,
+        };
+      }
+
+      function spawnPopup(idx, text, kind = '') {
+        if (!fxEl) return;
+        const pos = cellCenterPct(idx);
+        const el = document.createElement('div');
+        el.className = 'crown-popup' + (kind ? ' ' + kind : '');
+        el.style.left = pos.x + '%';
+        el.style.top = pos.y + '%';
+        el.textContent = text;
+        fxEl.appendChild(el);
+        const id = setTimeout(() => el.remove(), 880);
+        timers.push(id);
+      }
+
+      function spawnSparks(idx, color, count = 10) {
+        if (!fxEl) return;
+        const pos = cellCenterPct(idx);
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const d = 24 + Math.random() * 34;
+          const sp = document.createElement('div');
+          sp.className = 'crown-spark';
+          sp.style.left = pos.x + '%';
+          sp.style.top = pos.y + '%';
+          sp.style.background = color;
+          sp.style.setProperty('--dx', Math.round(Math.cos(a) * d) + 'px');
+          sp.style.setProperty('--dy', Math.round(Math.sin(a) * d) + 'px');
+          fxEl.appendChild(sp);
+          const id = setTimeout(() => sp.remove(), 580);
+          timers.push(id);
+        }
+      }
+
+      function setBadge(el, val) {
+        el.className = el.classList.contains('small') ? 'crown-gem-badge small' : 'crown-gem-badge';
+        el.classList.add(val === WILD ? 'tw' : 't' + val);
+        el.textContent = TIER_LABELS[val] || '1';
+      }
+
+      function syncHUD() {
+        scoreEl.textContent = score.toLocaleString();
+        countEl.textContent = '★ ' + crowns;
+        const activeDrop = wildArmed ? WILD : curGem;
+        setBadge(curGemEl, activeDrop);
+        setBadge(nextGemEl, nextGem);
+        undoBtn.textContent = '↩ UNDO (' + undoLeft + ')';
+        undoBtn.disabled = animating || undoLeft <= 0 || history.length === 0;
+        wildBtn.textContent = wildArmed ? '✦ ARMED!' : '✦ WILD x' + wildLeft;
+        wildBtn.disabled = animating || (!wildArmed && wildLeft <= 0);
+        wildBtn.classList.toggle('armed', wildArmed);
+      }
+
+      function render(opts = {}) {
+        const popIdx = opts.popIdx ?? -1;
+        const mergingSet = opts.mergingSet || new Set();
+        const activeDrop = wildArmed ? WILD : curGem;
+        const dropLabel = TIER_LABELS[activeDrop];
+
         gridEl.innerHTML = '';
         board.forEach((val, idx) => {
-          const isCenter = idx === 4;
-          const el = isCenter && val === 0 ? document.createElement('button') : document.createElement('div');
+          const isEmpty = val === 0;
+          const el = document.createElement(isEmpty ? 'button' : 'div');
           el.className = 'cg-cell';
-          if (val > 0) {
-            el.classList.add('t' + val);
-            if (idx === popIndex) el.classList.add('pop');
+          if (!isEmpty) {
+            el.classList.add('gem', val === WILD ? 'tw' : 't' + val);
+            if (idx === popIdx) el.classList.add('pop');
+            if (mergingSet.has(idx)) el.classList.add('merging');
+            if (hoveredMerge.has(idx)) el.classList.add('will-merge');
             el.textContent = TIER_LABELS[val];
-          } else if (isCenter) {
+          } else {
             el.type = 'button';
-            el.classList.add('target-slot');
-            el.textContent = '+1';
-            el.setAttribute('aria-label', 'Drop a 1 gem into the center to start the chain reaction');
-            el.addEventListener('click', startCascade);
+            el.classList.add('empty');
+            el.dataset.preview = dropLabel;
+            if (showHint && idx === HINT_SLOT) el.classList.add('hint-slot');
+            el.setAttribute('aria-label', 'Drop ' + dropLabel + ' gem in row ' + (Math.floor(idx / COLS) + 1) + ', column ' + ((idx % COLS) + 1));
+            el.addEventListener('click', () => handleDrop(idx));
+            el.addEventListener('pointerenter', () => previewMerge(idx));
+            el.addEventListener('pointerleave', clearPreview);
           }
           gridEl.appendChild(el);
         });
       }
 
-      function startCascade() {
-        if (playing) return;
-        playing = true;
-        clearTimers();
-        board[4] = 1;
-        statusEl.textContent = 'Merging...';
-        if (tipEl) tipEl.hidden = true;
-        render(4);
-        playChime(440);
+      function previewMerge(idx) {
+        if (animating || board[idx] !== 0) return;
+        const sim = board.slice();
+        sim[idx] = wildArmed ? WILD : curGem;
+        const match = resolveMatchAt(sim, idx);
+        hoveredMerge = new Set(match ? match.group.filter((i) => i !== idx) : []);
+        const cells = gridEl.children;
+        for (let i = 0; i < cells.length; i++) {
+          cells[i].classList.toggle('will-merge', hoveredMerge.has(i));
+        }
+      }
 
-        CASCADE_STEPS.forEach((step, i) => {
-          const id = setTimeout(() => {
-            step.clear.forEach((ci) => { board[ci] = 0; });
-            board[4] = step.tier;
-            statusEl.textContent = step.label;
-            render(4);
-            playChime(step.freq);
-            if (i === CASCADE_STEPS.length - 1) {
-              playing = false;
-              resetBtn.hidden = false;
-              playChime(1318.51);
-            }
-          }, (i + 1) * 320);
-          timers.push(id);
+      function clearPreview() {
+        if (!hoveredMerge.size) return;
+        hoveredMerge.clear();
+        const cells = gridEl.children;
+        for (let i = 0; i < cells.length; i++) {
+          cells[i].classList.remove('will-merge');
+        }
+      }
+
+      function checkGameOver() {
+        if (board.every((v) => v !== 0)) {
+          overTitleEl.textContent = crowns > 0 ? '★ ' + crowns + ' Crown' + (crowns > 1 ? 's' : '') + ' Forged!' : 'Forge Full!';
+          overSummaryEl.textContent = 'Final Score: ' + score.toLocaleString() + ' • Keep forging on iOS!';
+          overEl.classList.add('visible');
+          statusEl.textContent = 'Board full — tap Play Again!';
+          return true;
+        }
+        return false;
+      }
+
+      function runChain(idx, chainDepth) {
+        const match = resolveMatchAt(board, idx);
+        if (!match) {
+          animating = false;
+          syncHUD();
+          render();
+          if (!checkGameOver() && chainDepth === 0) {
+            statusEl.textContent = 'Connect 3+ matching gems to merge';
+          }
+          return;
+        }
+
+        const mergingSet = new Set(match.group.filter((i) => i !== idx));
+        render({ mergingSet });
+
+        const id = setTimeout(() => {
+          const isMega = match.group.length >= 4;
+          const nextChain = chainDepth + 1;
+
+          match.group.forEach((ci) => {
+            if (ci !== idx) board[ci] = 0;
+          });
+
+          if (match.tier >= 5) {
+            // 3+ Crowns royal clear!
+            board[idx] = 0;
+            const pts = (1000 * nextChain) * (isMega ? 2 : 1);
+            score += pts;
+            crowns += 1;
+            spawnSparks(idx, '#fef08a', 18);
+            spawnPopup(idx, '★ ROYAL CLEAR +' + pts, 'crown');
+            statusEl.textContent = '★ Royal Clear! Board opened up!';
+            playChime(1318.51, 0.35, 'triangle');
+            if (isMega) undoLeft += 1;
+            syncHUD();
+            render();
+            animating = false;
+            return;
+          }
+
+          const newTier = match.tier + 1;
+          board[idx] = newTier;
+          const basePts = (TIER_POINTS[match.tier] || 20) * match.group.length;
+          const mult = nextChain * (isMega ? 2 : 1);
+          const pts = basePts * mult;
+          score += pts;
+
+          if (isMega) {
+            undoLeft += 1;
+          }
+          if (newTier === 5) {
+            crowns += 1;
+            wildLeft += 1;
+          }
+
+          const sparkCount = newTier === 5 ? 18 : isMega ? 14 : 10;
+          spawnSparks(idx, TIER_COLORS[newTier], sparkCount);
+
+          let popupText = '+' + pts;
+          let popupKind = '';
+          if (newTier === 5) {
+            popupText = '★ CROWN! +' + pts;
+            popupKind = 'crown';
+            statusEl.textContent = '★ Crown Forged! +1 Wild Gem earned!';
+          } else if (isMega) {
+            popupText = 'MEGA ×2! +' + pts;
+            popupKind = 'mega';
+            statusEl.textContent = '⚡ MEGA ×2! +1 Free Undo earned!';
+          } else if (nextChain > 1) {
+            popupText = 'CHAIN ×' + nextChain + '! +' + pts;
+            statusEl.textContent = '🔥 Chain ×' + nextChain + ' → ' + TIER_LABELS[newTier] + '!';
+          } else {
+            statusEl.textContent = 'Merged ' + match.group.length + '× → ' + TIER_LABELS[newTier] + '!';
+          }
+
+          spawnPopup(idx, popupText, popupKind);
+          playChime(CHAIN_FREQS[Math.min(nextChain, CHAIN_FREQS.length - 1)], newTier === 5 ? 0.35 : 0.24);
+          if (newTier === 5) {
+            const chime2 = setTimeout(() => playChime(1318.51, 0.32, 'triangle'), 90);
+            timers.push(chime2);
+          }
+
+          syncHUD();
+          render({ popIdx: idx });
+
+          const nextId = setTimeout(() => runChain(idx, nextChain), 290);
+          timers.push(nextId);
+        }, 170);
+        timers.push(id);
+      }
+
+      function handleDrop(idx) {
+        if (animating || board[idx] !== 0) return;
+        showHint = false;
+        clearPreview();
+
+        // Save undo snapshot
+        history.push({
+          board: board.slice(),
+          score,
+          crowns,
+          curGem,
+          nextGem,
+          wildLeft,
+          wildArmed,
         });
+        if (history.length > 10) history.shift();
+
+        const placed = wildArmed ? WILD : curGem;
+        board[idx] = placed;
+        if (wildArmed) {
+          wildLeft = Math.max(0, wildLeft - 1);
+          wildArmed = false;
+        } else {
+          curGem = nextGem;
+          nextGem = pickNextGem();
+        }
+
+        animating = true;
+        playChime(330, 0.1, 'triangle');
+        syncHUD();
+        render({ popIdx: idx });
+
+        const id = setTimeout(() => runChain(idx, 0), 140);
+        timers.push(id);
+      }
+
+      function handleUndo() {
+        if (animating || undoLeft <= 0 || history.length === 0) return;
+        const snap = history.pop();
+        undoLeft -= 1;
+        board = snap.board;
+        score = snap.score;
+        crowns = snap.crowns;
+        curGem = snap.curGem;
+        nextGem = snap.nextGem;
+        wildLeft = snap.wildLeft;
+        wildArmed = false;
+        overEl.classList.remove('visible');
+        statusEl.textContent = 'Move undone!';
+        playChime(392, 0.12);
+        syncHUD();
+        render();
+      }
+
+      function toggleWild() {
+        if (animating) return;
+        if (wildArmed) {
+          wildArmed = false;
+          statusEl.textContent = 'Wild gem stowed';
+        } else if (wildLeft > 0) {
+          wildArmed = true;
+          statusEl.textContent = '✦ Wild armed — drop to bridge any tier!';
+          playChime(659.25, 0.14, 'triangle');
+        }
+        syncHUD();
+        render();
       }
 
       function resetCrownDemo() {
         clearTimers();
-        playing = false;
-        board = INITIAL_BOARD.slice();
-        statusEl.textContent = 'Tap +1 in the center';
-        resetBtn.hidden = true;
-        if (tipEl) tipEl.hidden = false;
+        animating = false;
+        board = STARTER_BOARD.slice();
+        score = 0;
+        crowns = 0;
+        curGem = 1;
+        nextGem = 1;
+        wildLeft = 1;
+        wildArmed = false;
+        undoLeft = 1;
+        history = [];
+        showHint = true;
+        hoveredMerge.clear();
+        if (fxEl) fxEl.innerHTML = '';
+        overEl.classList.remove('visible');
+        statusEl.textContent = 'Tap the glowing slot to spark a chain!';
+        syncHUD();
         render();
       }
 
-      resetBtn.addEventListener('click', resetCrownDemo);
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-theme-pick');
+          demoEl.setAttribute('data-theme', t);
+          themeBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      undoBtn.addEventListener('click', handleUndo);
+      wildBtn.addEventListener('click', toggleWild);
+      resetBtn.addEventListener('click', () => {
+        playChime(350, 0.1);
+        resetCrownDemo();
+      });
+      if (againBtn) {
+        againBtn.addEventListener('click', () => {
+          playChime(350, 0.1);
+          resetCrownDemo();
+        });
+      }
+
       resetCrownDemo();
     })();
   </script>
