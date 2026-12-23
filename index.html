@@ -3,22 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Three to Crown &amp; Burr Puzzles — Tactile iOS Puzzle Games</title>
-  <meta name="description" content="Play Three to Crown (merge-chain gem puzzle) and Burr Puzzles (3D wooden interlocking logic) free on iPhone and iPad. Try both interactive demos right in your browser!" />
+  <title>Asteroid Pop, Three to Crown &amp; Burr Puzzles — Indie iOS Games</title>
+  <meta name="description" content="Play Asteroid Pop (8-bit 360° gravity merge arcade), Three to Crown (merge-chain gem puzzle), and Burr Puzzles (3D wooden interlocking logic) free on iPhone and iPad." />
   <link rel="canonical" href="https://blukolic.github.io/" />
   <meta name="theme-color" content="#0c1015" />
   <meta name="apple-itunes-app" content="app-id=6841042262" />
   <link rel="icon" href="threetocrown-icon.png" />
   <meta property="og:site_name" content="Brahim Lukolic Games" />
-  <meta property="og:title" content="Three to Crown &amp; Burr Puzzles — Free iOS Puzzle Games" />
-  <meta property="og:description" content="Spark glowing merge chains in Three to Crown or snap 3D wooden polycubes in Burr Puzzles. Free on iPhone &amp; iPad." />
+  <meta property="og:title" content="Asteroid Pop, Three to Crown &amp; Burr Puzzles — Free iOS Games" />
+  <meta property="og:description" content="Fire numbered pixel orbs into 360° gravity in Asteroid Pop, spark merge chains in Three to Crown, or snap 3D wooden burrs. Free on iPhone &amp; iPad." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blukolic.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Three to Crown &amp; Burr Puzzles — Free iOS Puzzle Games" />
-  <meta name="twitter:description" content="Try playable browser demos for Three to Crown and Burr Puzzles, free on iPhone &amp; iPad." />
+  <meta name="twitter:title" content="Asteroid Pop, Three to Crown &amp; Burr Puzzles — Free iOS Games" />
+  <meta name="twitter:description" content="Try playable browser demos for Asteroid Pop, Three to Crown, and Burr Puzzles — free on iPhone &amp; iPad." />
   <script type="application/ld+json">
   [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "Asteroid Pop",
+      "description": "8-bit 360° gravity merge arcade with Shared Orbit VS Robot battles, FEVER x2 magnetism, Meteor Showers, Pulse Wave, Wild Orbs, and Game Center leaderboards.",
+      "operatingSystem": "iOS",
+      "applicationCategory": "GameApplication",
+      "genre": "Arcade",
+      "url": "https://blukolic.github.io/#asteroid-pop",
+      "downloadUrl": "https://apps.apple.com/app/id6848921464",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
     {
       "@context": "https://schema.org",
       "@type": "VideoGame",
@@ -476,6 +492,118 @@
       border-top: 1px solid var(--border);
       margin: 34px 0 28px;
     }
+    .hero-asteroid {
+      background: linear-gradient(160deg, rgba(16, 22, 46, 0.97), rgba(9, 12, 24, 0.99));
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 240, 255, 0.12), inset 0 1px 0 rgba(255, 209, 102, 0.22);
+    }
+    .pill-cyan {
+      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(0, 240, 255, 0.42);
+      color: #67f8ff;
+    }
+    .asteroid-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0b0e1a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 240, 255, 0.42), 0 0 18px rgba(255, 209, 102, 0.22);
+      margin-bottom: 12px;
+    }
+    .asteroid-emblem svg {
+      display: block;
+      width: 78px;
+      height: 78px;
+    }
+    .asteroid-demo {
+      margin: 22px auto 0;
+      max-width: 340px;
+      background: #0b0e1a;
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: inset 0 0 24px rgba(0, 240, 255, 0.06);
+    }
+    .asteroid-demo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .asteroid-demo-status {
+      color: var(--cyan);
+      text-align: right;
+    }
+    .orbit-stage {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px dashed rgba(0, 240, 255, 0.42);
+      background: radial-gradient(circle at center, rgba(255, 209, 102, 0.16) 0%, rgba(16, 22, 46, 0.55) 48%, rgba(11, 14, 26, 0.9) 100%);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.12), inset 0 0 20px rgba(0, 240, 255, 0.08);
+    }
+    .orbit-sun {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3b0, #ffbe0b 55%, #fb5607 100%);
+      box-shadow: 0 0 22px rgba(255, 190, 11, 0.78), 0 0 42px rgba(251, 86, 7, 0.45);
+      border: 2px solid rgba(255, 243, 176, 0.85);
+    }
+    .orbit-orb {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #0b0e1a;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), top 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease, opacity 0.22s ease, box-shadow 0.24s ease;
+    }
+    .orbit-orb.orb-2 { background: linear-gradient(145deg, #53f3ff, #00b4d8); }
+    .orbit-orb.orb-4 { background: linear-gradient(145deg, #80ff72, #2ec4b6); }
+    .orbit-orb.orb-8 { background: linear-gradient(145deg, #ff7eb6, #ff006e); color: #fff5fa; }
+    .orbit-orb.orb-16 {
+      background: linear-gradient(145deg, #fff3b0, #ffbe0b);
+      color: #111827;
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.85);
+    }
+    .orbit-orb.merging { transform: translate(-50%, -50%) scale(1.22); }
+    .orbit-orb.supernova {
+      transform: translate(-50%, -50%) scale(1.3);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.9), 0 0 44px rgba(255, 209, 102, 0.85);
+    }
+    .asteroid-demo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      align-items: center;
+    }
+    .asteroid-demo-actions .t-btn[hidden] { display: none; }
+    .btn-asteroid-fire {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.55);
+      color: #67f8ff;
+    }
     @media (max-width: 540px) {
       body { padding: 14px 12px 40px; }
       .hero { padding: 24px 16px; border-radius: 20px; }
@@ -485,7 +613,7 @@
       .t-btn { flex: 1 1 calc(50% - 8px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill {
+      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.target-slot, .nav-pill, .orbit-orb {
         transition: none;
         animation: none;
       }
@@ -495,10 +623,82 @@
 <body>
   <main class="container">
     <nav class="studio-nav" aria-label="Games and Support">
+      <a class="nav-pill" href="#asteroid-pop">☄️ Asteroid Pop</a>
       <a class="nav-pill" href="#three-to-crown">★ Three to Crown</a>
       <a class="nav-pill" href="#burr-puzzles">🪵 Burr Puzzles</a>
       <a class="nav-pill" href="#privacy">🔒 Privacy &amp; Support</a>
     </nav>
+
+    <section id="asteroid-pop" class="hero hero-asteroid">
+      <div class="asteroid-emblem">
+        <svg viewBox="0 0 16 16" width="78" height="78" shape-rendering="crispEdges" role="img" aria-label="Asteroid Pop pixel sun and orbiting orbs emblem">
+          <rect width="16" height="16" fill="#0b0e1a" />
+          <rect x="2" y="2" width="1" height="1" fill="#94a3b8" />
+          <rect x="13" y="4" width="1" height="1" fill="#ffffff" />
+          <rect x="3" y="13" width="1" height="1" fill="#94a3b8" />
+          <rect x="6" y="5" width="4" height="6" fill="#fb5607" />
+          <rect x="5" y="6" width="6" height="4" fill="#fb5607" />
+          <rect x="6" y="6" width="4" height="4" fill="#ffbe0b" />
+          <rect x="7" y="7" width="2" height="2" fill="#fff3b0" />
+          <rect x="11" y="2" width="2" height="2" fill="#00f0ff" />
+          <rect x="11" y="2" width="1" height="1" fill="#ccfaff" />
+          <rect x="11" y="11" width="2" height="2" fill="#ff006e" />
+          <rect x="11" y="11" width="1" height="1" fill="#ff8fab" />
+          <rect x="2" y="7" width="2" height="2" fill="#2ec4b6" />
+          <rect x="2" y="7" width="1" height="1" fill="#80ff72" />
+        </svg>
+      </div>
+      <div class="badge-row">
+        <span class="pill pill-cyan">★ New on App Store</span>
+        <span class="pill pill-cyan">☄️ 360° Gravity Merge</span>
+        <span class="pill pill-cyan">🤖 Shared Orbit VS Robot</span>
+        <span class="pill pill-cyan">🏆 Game Center</span>
+      </div>
+      <h1>Asteroid Pop</h1>
+      <p class="subtitle">
+        Fire numbered pixel orbs into 360° gravity, trigger chain-merge supernovas, and snipe rival orbs in 90-second Shared Orbit VS Robot battles. Features FEVER ×2 magnetism, Meteor Showers, Pulse Wave, and Game Center leaderboards — free on iPhone &amp; iPad.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">
+          <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+          Download Free on the App Store
+        </a>
+        <a class="btn-secondary" href="#asteroid-demo">
+          ☄️ Try Orbit Merge Demo
+        </a>
+      </div>
+
+      <div id="asteroid-demo" class="asteroid-demo" role="region" aria-label="Interactive Asteroid Pop orbit merge demo">
+        <div class="asteroid-demo-head">
+          <span>360° Orbit Merge Demo</span>
+          <span id="asteroid-demo-status" class="asteroid-demo-status" aria-live="polite">Tap "Fire 2 Orb" to chain merge</span>
+        </div>
+        <div id="asteroid-stage" class="orbit-stage">
+          <div class="orbit-sun" aria-hidden="true"></div>
+        </div>
+        <div class="asteroid-demo-actions">
+          <button id="btn-asteroid-fire" class="t-btn btn-asteroid-fire" type="button">☄️ Fire 2 Orb</button>
+          <button id="btn-asteroid-reset" class="t-btn" type="button" hidden>↻ Replay Orbit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Asteroid Pop Features">
+      <div class="feature-card">
+        <h3>☄️ 360° Gravity &amp; FEVER ×2</h3>
+        <p>Aim around a living gravity core, tap NEXT to swap orbs, and charge FEVER ×2 for supercharged magnetism and double points.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🤖 Shared Orbit VS Robot</h3>
+        <p>Battle Rookie, Ace, or Hardcore bots in the same arena—snipe rival orbs for +150 EMP stuns and win the 90-second Tug-of-War.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡ Pulse Wave &amp; Wild Orbs</h3>
+        <p>Clear Meteor Showers with Pulse Wave, fuse any tier with Wild Orbs, and climb global Game Center leaderboards.</p>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
 
     <section id="three-to-crown" class="hero hero-crown">
       <img class="app-icon-hero" src="threetocrown-icon.png" alt="Three to Crown app icon" width="78" height="78" />
@@ -508,7 +708,7 @@
         <span class="pill">♾️ Endless Crown Rush</span>
         <span class="pill">📶 100% Offline</span>
       </div>
-      <h1>Three to Crown</h1>
+      <h2 class="burr-heading">Three to Crown</h2>
       <p class="subtitle">
         Drop numbered gems, connect 3+ matching tiles, and spark dazzling chain merges all the way to the ★ Crown. Features 64 handcrafted forges, Endless Crown Rush with Game Center leaderboards, and unlockable Star Themes — free on iPhone &amp; iPad.
       </p>
@@ -551,7 +751,6 @@
     </section>
 
     <hr class="section-divider" />
-
     <section id="burr-puzzles" class="hero">
       <div class="badge-row">
         <span class="pill">🔥 Daily Burr Challenge</span>
@@ -629,12 +828,13 @@
     <section id="privacy" class="legal-card">
       <h2>Privacy Policy &amp; Support</h2>
       <p>
-        <strong>Three to Crown</strong> and <strong>Burr Puzzles</strong> store your puzzle progress, streaks, star ratings, unlocked themes, and audio/haptic/accessibility preferences locally on your device.
+        <strong>Asteroid Pop</strong>, <strong>Three to Crown</strong>, and <strong>Burr Puzzles</strong> store your puzzle progress, high scores, streaks, star ratings, unlocked themes, and audio/haptic/accessibility preferences locally on your device.
         The free versions display ads via Google AdMob (with Google UMP consent and Apple ATT permissions) and offer optional one-time Ad-Free VIP upgrades through Apple In-App Purchase.
-        Three to Crown also supports optional Apple Game Center leaderboards and strictly opt-in local daily streak notifications.
+        Asteroid Pop and Three to Crown also support optional Apple Game Center leaderboards, and Three to Crown offers strictly opt-in local daily streak notifications.
       </p>
       <p>
         Support &amp; links:
+        <a href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">Asteroid Pop on the App Store</a> •
         <a href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">Three to Crown on the App Store</a> •
         <a href="/threetocrown-privacy.html">Three to Crown Privacy Policy</a> •
         <a href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">Burr Puzzles on the App Store</a> •
@@ -642,9 +842,8 @@
       </p>
     </section>
 
-    <footer>© 2026 Brahim Lukolic • Three to Crown &amp; Burr Puzzles</footer>
+    <footer>© 2026 Brahim Lukolic • Asteroid Pop, Three to Crown &amp; Burr Puzzles</footer>
   </main>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
@@ -1007,6 +1206,138 @@
 
       resetBtn.addEventListener('click', resetCrownDemo);
       resetCrownDemo();
+    })();
+  </script>
+  <script>
+    (function () {
+      const stage = document.getElementById('asteroid-stage');
+      const statusEl = document.getElementById('asteroid-demo-status');
+      const fireBtn = document.getElementById('btn-asteroid-fire');
+      const resetBtn = document.getElementById('btn-asteroid-reset');
+      if (!stage || !statusEl || !fireBtn || !resetBtn) return;
+
+      const POS = {
+        top: { x: 100, y: 26 },
+        right: { x: 164, y: 137 },
+        left: { x: 36, y: 137 },
+        launch: { x: 100, y: 186 },
+        midTopRight: { x: 148, y: 60 },
+      };
+
+      let timers = [];
+      let playing = false;
+      let audioCtx = null;
+
+      function playBleep(freq, dur = 0.14) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.18, now + dur);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function clearTimers() {
+        while (timers.length) clearTimeout(timers.pop());
+      }
+
+      function makeOrb(val, pos, extraClass = '') {
+        const el = document.createElement('div');
+        el.className = 'orbit-orb orb-' + val + (extraClass ? ' ' + extraClass : '');
+        el.textContent = String(val);
+        el.style.left = pos.x + 'px';
+        el.style.top = pos.y + 'px';
+        return el;
+      }
+
+      function resetOrbitDemo() {
+        clearTimers();
+        playing = false;
+        stage.querySelectorAll('.orbit-orb').forEach((el) => el.remove());
+        stage.appendChild(makeOrb(2, POS.top));
+        stage.appendChild(makeOrb(4, POS.right));
+        stage.appendChild(makeOrb(8, POS.left));
+        statusEl.textContent = 'Tap "Fire 2 Orb" to chain merge';
+        fireBtn.hidden = false;
+        fireBtn.disabled = false;
+        resetBtn.hidden = true;
+      }
+
+      function fireOrbitCascade() {
+        if (playing) return;
+        playing = true;
+        clearTimers();
+        fireBtn.disabled = true;
+
+        const orbs = stage.querySelectorAll('.orbit-orb');
+        const orb2 = orbs[0];
+        const orb4 = orbs[1];
+        const orb8 = orbs[2];
+
+        const shot = makeOrb(2, POS.launch);
+        stage.appendChild(shot);
+        statusEl.textContent = 'Launching 2 orb...';
+        playBleep(330, 0.12);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            shot.style.left = POS.top.x + 'px';
+            shot.style.top = POS.top.y + 'px';
+          });
+        });
+
+        timers.push(setTimeout(() => {
+          shot.remove();
+          orb2.className = 'orbit-orb orb-4 merging';
+          orb2.textContent = '4';
+          statusEl.textContent = '2 + 2 → 4!';
+          playBleep(440, 0.14);
+          timers.push(setTimeout(() => {
+            orb2.classList.remove('merging');
+            orb2.style.left = POS.right.x + 'px';
+            orb2.style.top = POS.right.y + 'px';
+          }, 90));
+        }, 360));
+
+        timers.push(setTimeout(() => {
+          orb4.remove();
+          orb2.className = 'orbit-orb orb-8 merging';
+          orb2.textContent = '8';
+          statusEl.textContent = '4 + 4 → 8!';
+          playBleep(587.33, 0.14);
+          timers.push(setTimeout(() => {
+            orb2.classList.remove('merging');
+            orb2.style.left = POS.left.x + 'px';
+            orb2.style.top = POS.left.y + 'px';
+          }, 90));
+        }, 820));
+
+        timers.push(setTimeout(() => {
+          orb8.remove();
+          orb2.className = 'orbit-orb orb-16 supernova';
+          orb2.textContent = '16';
+          statusEl.textContent = '8 + 8 → 16 • FEVER ×2!';
+          playBleep(880, 0.16);
+          timers.push(setTimeout(() => playBleep(1174.66, 0.22), 110));
+          playing = false;
+          fireBtn.hidden = true;
+          resetBtn.hidden = false;
+        }, 1280));
+      }
+
+      fireBtn.addEventListener('click', fireOrbitCascade);
+      resetBtn.addEventListener('click', resetOrbitDemo);
+      resetOrbitDemo();
     })();
   </script>
 </body>
