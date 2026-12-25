@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Asteroid Pop — 360° Gravity Merge Arcade</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0e1020;
+      --elev: #1d2b53;
+      --cyan: #29adff;
+      --cyan-dark: #1d5b9e;
+      --magenta: #ff004d;
+      --magenta-dark: #9e0030;
+      --green: #00e436;
+      --green-dark: #008751;
+      --gold: #ffec27;
+      --orange: #ffa300;
+      --white: #fff1e8;
+      --lavender: #83769c;
+      --muted: #c2c3c7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      color: var(--white);
+      font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    }
+    #star-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    }
+
+    /* Pixel Box & Retro Beveled Arcade Buttons */
+    .pbox {
+      background: var(--card);
+      border: 2.5px solid var(--white);
+      border-radius: 5px;
+      box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.12);
+    }
+    .pbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 10px;
+      border-radius: 5px;
+      border: 2.5px solid var(--white);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      touch-action: manipulation;
+      position: relative;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 4px 0 var(--btn-shadow, #1d5b9e);
+      transition: transform 0.05s ease;
+    }
+    .pbtn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--btn-shadow, #1d5b9e);
+    }
+    .pbtn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .pbtn-cyan { background: var(--cyan); color: #05070e; --btn-shadow: var(--cyan-dark); }
+    .pbtn-gold { background: var(--gold); color: #05070e; --btn-shadow: #ab5236; }
+    .pbtn-green { background: var(--green); color: #05070e; --btn-shadow: var(--green-dark); }
+    .pbtn-magenta { background: var(--magenta); color: var(--white); --btn-shadow: var(--magenta-dark); }
+    .pbtn-dark { background: var(--elev); color: var(--white); border-color: var(--cyan); --btn-shadow: #0d1630; }
+    .pbtn.armed {
+      box-shadow: 0 0 16px rgba(255, 236, 39, 0.9), inset 0 3px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Screens */
+    .screen { display: none; flex-direction: column; height: 100%; width: 100%; }
+    .screen.active { display: flex; }
+
+    /* Title Screen */
+    .title-screen {
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px 6px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .title-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-pill {
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 2px solid var(--elev);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mini-pill.on { border-color: var(--green); color: var(--green); }
+    .title-hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .title-emblem {
+      width: 82px;
+      height: 82px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    #title-emblem-canvas { width: 82px; height: 82px; display: block; }
+    .game-logo {
+      margin: 0;
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: var(--gold);
+      text-shadow: 0 3px 0 #ab5236, 0 0 18px rgba(255, 236, 39, 0.35);
+    }
+    .game-sub {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+    }
+    .stats-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px;
+    }
+    .stat-cell {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-k { font-size: 9px; font-weight: 800; color: var(--lavender); letter-spacing: 0.06em; }
+    .stat-v { font-size: 13px; font-weight: 900; color: var(--white); }
+    .stat-v.gold { color: var(--gold); }
+    .stat-v.cyan { color: var(--cyan); }
+
+    .mode-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vs-panel {
+      padding: 10px;
+      border-color: var(--magenta);
+    }
+    .vs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--magenta);
+    }
+    .vs-sub { color: var(--muted); font-size: 10px; }
+    .diff-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .diff-btn {
+      min-height: 48px;
+      padding: 6px 4px;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+    .diff-btn small { font-size: 9px; font-weight: 700; opacity: 0.85; }
+    .how-box {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      border-color: var(--elev);
+    }
+    .how-box b { color: var(--white); }
+
+    /* Gameplay Screen */
+    .play-screen { gap: 7px; }
+    .hud-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 8px;
+      border-color: var(--elev);
+    }
+    .fever-wrap { display: flex; flex-direction: column; gap: 3px; }
+    .fever-row { display: flex; align-items: center; gap: 5px; }
+    .fever-lbl { font-size: 10px; font-weight: 900; letter-spacing: 0.06em; color: var(--muted); }
+    .fever-lbl.active { color: var(--gold); text-shadow: 0 0 8px rgba(255, 236, 39, 0.8); }
+    .lvl-tag {
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--elev);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+    .fever-bar { display: flex; gap: 3px; }
+    .fseg { width: 11px; height: 8px; background: var(--elev); border: 1px solid #3c4b75; }
+    .fseg.lit { background: var(--green); border-color: #80ff72; box-shadow: 0 0 6px rgba(0, 228, 54, 0.65); }
+    .fseg.fever { background: var(--gold); border-color: var(--white); box-shadow: 0 0 8px rgba(255, 236, 39, 0.9); }
+
+    .score-box { text-align: center; line-height: 1.08; }
+    .score-tag { font-size: 9px; font-weight: 800; color: var(--lavender); letter-spacing: 0.08em; }
+    .score-val { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: 0.05em; }
+    .score-val.fever { color: var(--gold); text-shadow: 0 0 10px rgba(255, 236, 39, 0.7); }
+
+    .swap-btn {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      min-height: 36px;
+      background: var(--elev);
+      border: 2px solid var(--cyan);
+      border-radius: 5px;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .swap-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .next-orb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 900;
+      border: 2px solid #05070e;
+    }
+
+    /* VS Robot Tug-of-War Bar */
+    .vs-hud {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      border-color: var(--magenta);
+    }
+    .vs-hud.visible { display: flex; }
+    .vs-scores {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .vs-you { color: var(--cyan); }
+    .vs-timer {
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #05070e;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .vs-timer.urgent { border-color: var(--magenta); color: var(--magenta); }
+    .vs-bot { color: var(--magenta); }
+    .vs-bot.stunned { color: var(--gold); }
+    .tug-track {
+      height: 8px;
+      background: rgba(255, 0, 77, 0.45);
+      border: 1.5px solid var(--white);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .tug-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--cyan);
+      transition: width 0.25s ease;
+    }
+
+    /* Arena Stage */
+    .arena-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--elev);
+      border-radius: 8px;
+      background: #020308;
+      overflow: hidden;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .banner {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: rgba(5, 7, 14, 0.92);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .banner.show { opacity: 1; }
+    .aim-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(5, 7, 14, 0.86);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .aim-hint[hidden] { display: none; }
+
+    /* Bottom Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto auto;
+      gap: 6px;
+    }
+    .ctrl-sm {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* Game Over Overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(2, 3, 8, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      gap: 12px;
+    }
+    .overlay.visible { display: flex; }
+    .over-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 18px 16px;
+      border-color: var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .over-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+    .over-title.lose { color: var(--magenta); }
+    .over-reason { margin: -6px 0 0; font-size: 11px; font-weight: 800; color: var(--cyan); }
+    .over-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .over-stat {
+      padding: 8px;
+      background: #05070e;
+      border: 2px solid var(--elev);
+      border-radius: 4px;
+    }
+    .over-stat small { display: block; font-size: 9px; color: var(--lavender); font-weight: 800; }
+    .over-stat b { font-size: 16px; color: var(--white); }
+    .over-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  </style>
+</head>
+<body>
+  <canvas id="star-bg" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <!-- TITLE SCREEN -->
+    <section id="screen-title" class="screen title-screen active" aria-label="Asteroid Pop Title Screen">
+      <div class="title-top">
+        <span class="mini-pill" style="cursor:default;color:#29adff;border-color:#1d2b53;">8-BIT 360° ARCADE</span>
+        <button id="btn-sound" class="mini-pill on" type="button">🔊 SFX ON</button>
+      </div>
+
+      <div class="title-hero">
+        <div class="title-emblem">
+          <canvas id="title-emblem-canvas" width="82" height="82"></canvas>
+        </div>
+        <h1 class="game-logo">ASTEROID POP</h1>
+        <p class="game-sub">360° GRAVITY MERGE • FEVER ×2</p>
+      </div>
+
+      <div class="pbox stats-strip">
+        <div class="stat-cell"><span class="stat-k">BEST</span><span id="st-best" class="stat-v gold">0</span></div>
+        <div class="stat-cell"><span class="stat-k">MAX ORB</span><span id="st-tier" class="stat-v cyan">2</span></div>
+        <div class="stat-cell"><span class="stat-k">BOT WINS</span><span id="st-wins" class="stat-v">0</span></div>
+        <div class="stat-cell"><span class="stat-k">STREAK</span><span id="st-streak" class="stat-v">0d</span></div>
+      </div>
+
+      <div class="mode-box">
+        <button id="btn-play-solo" class="pbtn pbtn-cyan" type="button">▶ CLASSIC SOLO</button>
+
+        <div class="pbox vs-panel">
+          <div class="vs-head">
+            <span>🤖 SHARED ORBIT VS ROBOT</span>
+            <span class="vs-sub">90s TUG-OF-WAR</span>
+          </div>
+          <div class="diff-row">
+            <button class="pbtn pbtn-green diff-btn" type="button" data-diff="rookie">ROOKIE<small>Easy snipe</small></button>
+            <button class="pbtn pbtn-gold diff-btn" type="button" data-diff="ace">ACE<small>Fast steals</small></button>
+            <button class="pbtn pbtn-magenta diff-btn" type="button" data-diff="nova">NOVA<small>Laser aim</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pbox how-box">
+        <b>HOW TO PLAY:</b> Drag anywhere on the ring to aim &amp; release to fire into 360° gravity. Merge matching numbers (2 → 2048+), charge <b>FEVER ×2</b>, and snipe rival robot orbs for <b>+150 EMP STUNS</b>!
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-play" class="screen play-screen" aria-label="Asteroid Pop Gameplay">
+      <div class="pbox hud-top">
+        <div class="fever-wrap">
+          <div class="fever-row">
+            <span id="fever-lbl" class="fever-lbl">FEVER</span>
+            <span id="lvl-tag" class="lvl-tag">LV1</span>
+          </div>
+          <div id="fever-bar" class="fever-bar">
+            <span class="fseg"></span><span class="fseg"></span><span class="fseg"></span><span class="fseg"></span><span class="fseg"></span><span class="fseg"></span>
+          </div>
+        </div>
+        <div class="score-box">
+          <div class="score-tag">SCORE</div>
+          <div id="score-val" class="score-val">000000</div>
+        </div>
+        <button id="btn-swap" class="swap-btn" type="button" aria-label="Swap current orb with next orb">
+          <span>NEXT ⇄</span>
+          <span id="next-orb" class="next-orb">4</span>
+        </button>
+      </div>
+
+      <div id="vs-hud" class="pbox vs-hud">
+        <div class="vs-scores">
+          <span id="vs-you" class="vs-you">YOU 0</span>
+          <span id="vs-timer" class="vs-timer">01:30</span>
+          <span id="vs-bot" class="vs-bot">BOT 0</span>
+        </div>
+        <div class="tug-track"><div id="tug-fill" class="tug-fill"></div></div>
+      </div>
+
+      <div class="arena-wrap">
+        <canvas id="game-canvas"></canvas>
+        <div id="banner" class="banner">FEVER ×2!</div>
+        <div id="aim-hint" class="aim-hint">DRAG RING TO AIM • RELEASE TO FIRE</div>
+
+        <div id="over-overlay" class="overlay">
+          <div class="pbox over-card">
+            <h2 id="over-title" class="over-title">GAME OVER</h2>
+            <p id="over-reason" class="over-reason"></p>
+            <div class="over-grid">
+              <div class="over-stat"><small>FINAL SCORE</small><b id="ov-score">0</b></div>
+              <div class="over-stat"><small>HIGHEST ORB</small><b id="ov-tier">2</b></div>
+              <div class="over-stat"><small>BEST CHAIN</small><b id="ov-chain">×1</b></div>
+              <div class="over-stat"><small id="ov-extra-k">BEST SCORE</small><b id="ov-extra-v">0</b></div>
+            </div>
+            <div class="over-actions">
+              <button id="btn-again" class="pbtn pbtn-cyan" type="button">▶ AGAIN</button>
+              <button id="btn-over-title" class="pbtn pbtn-dark" type="button">TITLE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-pulse" class="pbtn pbtn-cyan" type="button">⚡ PULSE x1</button>
+        <button id="btn-wild" class="pbtn pbtn-gold" type="button">★ WILD x1</button>
+        <button id="btn-reset" class="pbtn pbtn-dark ctrl-sm" type="button" title="Restart">↻</button>
+        <button id="btn-home" class="pbtn pbtn-dark ctrl-sm" type="button" title="Title">⌂</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // ===== Persistent Save (matches OrbitSaveData) =====
+      const SAVE_KEY = 'com.orbitpop.web.save.v1';
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) return Object.assign({ highScore: 0, highestTier: 1, bestChain: 0, totalRuns: 0, botWins: 0, dailyStreak: 0, lastDay: '', sound: true }, JSON.parse(raw));
+        } catch (e) {}
+        return { highScore: 0, highestTier: 1, bestChain: 0, totalRuns: 0, botWins: 0, dailyStreak: 0, lastDay: '', sound: true };
+      }
+      function persistSave() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+      }
+      function todayKey() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function yesterdayKey() {
+        const d = new Date(Date.now() - 86400000);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      const save = loadSave();
+      if (save.lastDay && save.lastDay !== todayKey() && save.lastDay !== yesterdayKey()) {
+        save.dailyStreak = 0;
+        persistSave();
+      }
+
+      // ===== Exact PICO-8 Orb Styling (OrbStyle) =====
+      const TIER_BASE = [
+        null,
+        { r: 14.5, score: 10,    col: '#00e436', shd: '#008751', txt: '#fff1e8' }, // 1: 2
+        { r: 18.5, score: 25,    col: '#29adff', shd: '#1d5b9e', txt: '#fff1e8' }, // 2: 4
+        { r: 22.5, score: 55,    col: '#83769c', shd: '#4b3e66', txt: '#fff1e8' }, // 3: 8
+        { r: 26.5, score: 120,   col: '#ff004d', shd: '#9e0030', txt: '#fff1e8' }, // 4: 16
+        { r: 31.0, score: 260,   col: '#ff77a8', shd: '#b03a68', txt: '#fff1e8' }, // 5: 32
+        { r: 35.5, score: 550,   col: '#ffec27', shd: '#ffa300', txt: '#140f1f' }, // 6: 64
+        { r: 40.5, score: 1150,  col: '#ffa300', shd: '#ab5236', txt: '#140f1f' }, // 7: 128
+        { r: 45.5, score: 2400,  col: '#00e485', shd: '#008751', txt: '#140f1f' }, // 8: 256
+        { r: 51.0, score: 5000,  col: '#29d1ff', shd: '#1d5b9e', txt: '#140f1f' }, // 9: 512
+        { r: 56.5, score: 10000, col: '#fff1e8', shd: '#c2c3c7', txt: '#140f1f' }, // 10: 1024
+        { r: 58.0, score: 15000, col: '#ffec27', shd: '#ffa300', txt: '#140f1f' }, // 11: 2048
+      ];
+      function tierLabel(t) {
+        const c = Math.max(1, t);
+        if (c <= 13) return String(1 << c);
+        const v = Math.pow(2, c);
+        return v >= 1e6 ? Math.floor(v / 1e6) + 'M' : Math.floor(v / 1e3) + 'K';
+      }
+      function tierStyle(t) {
+        const c = Math.max(1, t);
+        if (c < TIER_BASE.length) return TIER_BASE[c];
+        const m = (c - 12) % 3;
+        const score = 15000 + (c - 11) * 10000;
+        if (m === 0) return { r: 58, score, col: '#ff004d', shd: '#9e0030', txt: '#ffffff' };
+        if (m === 1) return { r: 58, score, col: '#83769c', shd: '#4b3e66', txt: '#ffffff' };
+        return { r: 58, score, col: '#29adff', shd: '#1d5b9e', txt: '#0f1428' };
+      }
+
+      const BOT_DIFFS = {
+        rookie: { name: 'ROOKIE', aimDur: 1.05, cooldown: 2.1, moveSpd: 1.6, jitter: 0.14 },
+        ace:    { name: 'ACE',    aimDur: 0.72, cooldown: 1.4, moveSpd: 2.5, jitter: 0.06 },
+        nova:   { name: 'NOVA',   aimDur: 0.48, cooldown: 0.9, moveSpd: 3.5, jitter: 0.02 },
+      };
+
+      // ===== 8-Bit Chiptune Audio =====
+      let audioCtx = null;
+      function sfx(freq, dur = 0.1, type = 'square', slide = 1.25, vol = 0.08) {
+        if (!save.sound) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * slide), now + dur);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+      function sfxFanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => sfx(f, 0.11, 'square', 1.05, 0.07), i * 65));
+      }
+      function sfxGameOver() {
+        [440, 349.23, 293.66, 220].forEach((f, i) => setTimeout(() => sfx(f, 0.14, 'sawtooth', 0.92, 0.07), i * 95));
+      }
+
+      // ===== Pixel Starfield Backdrop =====
+      const starCanvas = document.getElementById('star-bg');
+      const starCtx = starCanvas.getContext('2d');
+      const starPalette = ['#fff1e8', '#29adff', '#ff004d', '#ffec27', '#00e436', '#83769c'];
+      const bgStars = Array.from({ length: 48 }, (_, i) => ({
+        nx: ((i * 73 + 19) % 1000) / 1000,
+        ny: ((i * 137 + 41) % 1000) / 1000,
+        sz: i % 3 === 0 ? 4 : 3,
+        col: starPalette[i % starPalette.length],
+        ph: i * 0.65,
+      }));
+      function drawStarBg(t) {
+        const w = window.innerWidth, h = window.innerHeight;
+        if (starCanvas.width !== w || starCanvas.height !== h) {
+          starCanvas.width = w; starCanvas.height = h;
+        }
+        starCtx.fillStyle = '#000';
+        starCtx.fillRect(0, 0, w, h);
+        for (const s of bgStars) {
+          starCtx.globalAlpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.002 + s.ph));
+          starCtx.fillStyle = s.col;
+          starCtx.fillRect(Math.floor(s.nx * w), Math.floor(s.ny * h), s.sz, s.sz);
+        }
+        starCtx.globalAlpha = 1;
+      }
+
+      // ===== Title Emblem Mini Animation =====
+      const embCanvas = document.getElementById('title-emblem-canvas');
+      const embCtx = embCanvas.getContext('2d');
+      function drawEmblem(t) {
+        embCtx.clearRect(0, 0, 82, 82);
+        const cx = 41, cy = 41;
+        embCtx.save();
+        embCtx.setLineDash([4, 4]);
+        embCtx.strokeStyle = 'rgba(41,173,255,0.6)';
+        embCtx.lineWidth = 2;
+        embCtx.beginPath();
+        embCtx.arc(cx, cy, 34, 0, Math.PI * 2);
+        embCtx.stroke();
+        embCtx.restore();
+
+        // Sun core
+        embCtx.fillStyle = '#ffa300';
+        embCtx.beginPath(); embCtx.arc(cx, cy, 15, 0, Math.PI * 2); embCtx.fill();
+        embCtx.fillStyle = '#ffec27';
+        embCtx.beginPath(); embCtx.arc(cx, cy, 10, 0, Math.PI * 2); embCtx.fill();
+        embCtx.fillStyle = '#fff1e8';
+        embCtx.beginPath(); embCtx.arc(cx, cy, 5, 0, Math.PI * 2); embCtx.fill();
+
+        const cols = ['#00e436', '#29adff', '#ff004d'];
+        cols.forEach((c, i) => {
+          const a = t * 0.0016 + (i * Math.PI * 2) / 3;
+          const ox = cx + Math.cos(a) * 30;
+          const oy = cy + Math.sin(a) * 30;
+          embCtx.fillStyle = c;
+          embCtx.beginPath(); embCtx.arc(ox, oy, 7, 0, Math.PI * 2); embCtx.fill();
+          embCtx.lineWidth = 2; embCtx.strokeStyle = '#000'; embCtx.stroke();
+        });
+      }
+
+      // ===== DOM Refs =====
+      const scrTitle = document.getElementById('screen-title');
+      const scrPlay = document.getElementById('screen-play');
+      const btnSound = document.getElementById('btn-sound');
+      const stBest = document.getElementById('st-best');
+      const stTier = document.getElementById('st-tier');
+      const stWins = document.getElementById('st-wins');
+      const stStreak = document.getElementById('st-streak');
+
+      const feverLbl = document.getElementById('fever-lbl');
+      const lvlTag = document.getElementById('lvl-tag');
+      const feverSegs = Array.from(document.querySelectorAll('#fever-bar .fseg'));
+      const scoreVal = document.getElementById('score-val');
+      const btnSwap = document.getElementById('btn-swap');
+      const nextOrbEl = document.getElementById('next-orb');
+      const vsHud = document.getElementById('vs-hud');
+      const vsYou = document.getElementById('vs-you');
+      const vsTimer = document.getElementById('vs-timer');
+      const vsBot = document.getElementById('vs-bot');
+      const tugFill = document.getElementById('tug-fill');
+      const bannerEl = document.getElementById('banner');
+      const aimHint = document.getElementById('aim-hint');
+      const btnPulse = document.getElementById('btn-pulse');
+      const btnWild = document.getElementById('btn-wild');
+      const btnReset = document.getElementById('btn-reset');
+      const btnHome = document.getElementById('btn-home');
+
+      const overOverlay = document.getElementById('over-overlay');
+      const overTitle = document.getElementById('over-title');
+      const overReason = document.getElementById('over-reason');
+      const ovScore = document.getElementById('ov-score');
+      const ovTier = document.getElementById('ov-tier');
+      const ovChain = document.getElementById('ov-chain');
+      const ovExtraK = document.getElementById('ov-extra-k');
+      const ovExtraV = document.getElementById('ov-extra-v');
+      const btnAgain = document.getElementById('btn-again');
+      const btnOverTitle = document.getElementById('btn-over-title');
+
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function refreshTitleStats() {
+        stBest.textContent = save.highScore.toLocaleString();
+        stTier.textContent = tierLabel(save.highestTier);
+        stWins.textContent = String(save.botWins);
+        stStreak.textContent = save.dailyStreak + 'd';
+        btnSound.textContent = save.sound ? '🔊 SFX ON' : '🔇 SFX OFF';
+        btnSound.classList.toggle('on', save.sound);
+      }
+      refreshTitleStats();
+
+      // ===== Game State =====
+      let screen = 'title';
+      let mode = 'solo'; // 'solo' | 'rookie' | 'ace' | 'nova'
+      let W = 360, H = 360, CX = 180, CY = 180, ARENA_R = 148, DANGER_R = 114, LAUNCH_R = 136, CORE_R = 22, SCALE = 0.85;
+      let orbs = [];
+      let sparks = [];
+      let popups = [];
+      let shockwaves = [];
+      let orbIdSeq = 1;
+
+      let score = 0;
+      let botScore = 0;
+      let curTier = 1;
+      let nextTier = 2;
+      let curWild = false;
+      let canSwap = true;
+      let pulseLeft = 1;
+      let wildLeft = 1;
+      let highestTier = 1;
+      let bestChain = 1;
+      let chainCount = 0;
+      let chainTimer = 0;
+      let feverMeter = 0;
+      let feverTime = 0;
+      let soloLevel = 1;
+      let spinDir = 1;
+      let solarShiftTimer = 35;
+      let showerTimer = 42;
+      let showerCount = 0;
+      let dangerElapsed = 0;
+      let dangerPeak = 0;
+      let claimedMilestones = new Set();
+
+      // VS Robot Turret State
+      let battleTime = 90;
+      let steals = 0;
+      let botAngle = -Math.PI / 2;
+      let botTargetAngle = -Math.PI / 2;
+      let botPhase = 'gliding'; // 'gliding' | 'charging' | 'stunned'
+      let botPhaseTimer = 0.8;
+      let botLoadedTier = 1;
+      let botStunTimer = 0;
+
+      let aimAngle = Math.PI / 2;
+      let isAiming = false;
+      let launchCD = 0;
+      let sunAngle = 0;
+      let isGameOver = false;
+      let bannerTimer = null;
+
+      function showBanner(text, ms = 1250) {
+        bannerEl.textContent = text;
+        bannerEl.classList.add('show');
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => bannerEl.classList.remove('show'), ms);
+      }
+
+      function resizeArena() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(240, Math.floor(rect.width));
+        H = Math.max(240, Math.floor(rect.height));
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        CX = W * 0.5;
+        CY = H * 0.5;
+        const minDim = Math.min(W, H);
+        ARENA_R = Math.max(118, minDim * 0.465);
+        LAUNCH_R = ARENA_R * 0.90;
+        DANGER_R = ARENA_R * 0.74;
+        CORE_R = Math.max(17, Math.min(26, ARENA_R * 0.145));
+        SCALE = Math.min(1.02, Math.max(0.68, ARENA_R / 172));
+      }
+
+      function orbRadius(tier, isMeteor) {
+        if (isMeteor) return 16 * SCALE;
+        return tierStyle(tier).r * SCALE;
+      }
+
+      function pickSpawnTier() {
+        const r = Math.random();
+        if (highestTier >= 6) {
+          if (r < 0.34) return 1;
+          if (r < 0.62) return 2;
+          if (r < 0.84) return 3;
+          if (r < 0.96) return 4;
+          return 5;
+        }
+        if (highestTier >= 4) {
+          if (r < 0.40) return 1;
+          if (r < 0.72) return 2;
+          if (r < 0.91) return 3;
+          return 4;
+        }
+        if (r < 0.50) return 1;
+        if (r < 0.82) return 2;
+        return 3;
+      }
+
+      function soloLevelFor(s) {
+        if (s < 1500) return 1;
+        if (s < 4500) return 2;
+        if (s < 10000) return 3;
+        if (s < 20000) return 4;
+        return 5 + Math.floor((s - 20000) / 15000);
+      }
+
+      function spinAccelFor(lv) {
+        if (lv <= 1) return 0;
+        if (lv === 2) return 18;
+        if (lv === 3) return 28;
+        if (lv === 4) return 38;
+        return Math.min(58, 38 + (lv - 4) * 5);
+      }
+
+      function spawnOrb(tier, x, y, vx, vy, opts = {}) {
+        const isMeteor = !!opts.meteor;
+        const isWild = !!opts.wild;
+        return {
+          id: orbIdSeq++,
+          tier,
+          r: isWild ? 18 * SCALE : orbRadius(tier, isMeteor),
+          x, y, vx, vy,
+          wild: isWild,
+          meteor: isMeteor,
+          owner: opts.owner || 'neutral',
+          age: 0,
+        };
+      }
+
+      function emitSparks(x, y, col, n = 12) {
+        for (let i = 0; i < n; i++) {
+          const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+          const spd = 60 + Math.random() * 145;
+          sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, col, sz: 3 + (i % 3), life: 0.45 + Math.random() * 0.2, maxLife: 0.65 });
+        }
+      }
+
+      function addPopup(x, y, text, col) {
+        popups.push({ x, y, text, col, life: 0.9, maxLife: 0.9 });
+      }
+
+      function syncHUD() {
+        const feverOn = feverTime > 0;
+        scoreVal.textContent = String(score).padStart(6, '0');
+        scoreVal.classList.toggle('fever', feverOn);
+        feverLbl.textContent = feverOn ? 'FEVER ×2!' : 'FEVER';
+        feverLbl.classList.toggle('active', feverOn);
+        const litCount = feverOn ? 6 : Math.floor(feverMeter * 6 + 0.001);
+        feverSegs.forEach((seg, i) => {
+          seg.classList.toggle('fever', feverOn);
+          seg.classList.toggle('lit', !feverOn && i < litCount);
+        });
+        lvlTag.textContent = mode === 'solo' ? 'LV' + soloLevel : BOT_DIFFS[mode].name;
+
+        const ns = tierStyle(nextTier);
+        nextOrbEl.textContent = tierLabel(nextTier);
+        nextOrbEl.style.background = ns.col;
+        nextOrbEl.style.color = ns.txt;
+        btnSwap.disabled = !canSwap || curWild || curTier === nextTier || isGameOver;
+
+        btnPulse.textContent = '⚡ PULSE x' + pulseLeft;
+        btnPulse.disabled = pulseLeft <= 0 || isGameOver;
+        btnWild.textContent = curWild ? '★ ARMED!' : '★ WILD x' + wildLeft;
+        btnWild.disabled = (wildLeft <= 0 && !curWild) || isGameOver;
+        btnWild.classList.toggle('armed', curWild);
+
+        const isVs = mode !== 'solo';
+        vsHud.classList.toggle('visible', isVs);
+        if (isVs) {
+          vsYou.textContent = 'YOU ' + score.toLocaleString();
+          const sec = Math.max(0, Math.ceil(battleTime));
+          vsTimer.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+          vsTimer.classList.toggle('urgent', sec <= 15);
+          vsBot.textContent = botStunTimer > 0 ? '⚡ STUNNED!' : BOT_DIFFS[mode].name + ' ' + botScore.toLocaleString();
+          vsBot.classList.toggle('stunned', botStunTimer > 0);
+          const tot = score + botScore;
+          const pct = tot > 0 ? Math.max(8, Math.min(92, (score / tot) * 100)) : 50;
+          tugFill.style.width = pct.toFixed(1) + '%';
+        }
+      }
+
+      function startGame(selectedMode) {
+        mode = selectedMode;
+        screen = 'play';
+        scrTitle.classList.remove('active');
+        scrPlay.classList.add('active');
+        overOverlay.classList.remove('visible');
+        resizeArena();
+
+        orbs = [];
+        sparks = [];
+        popups = [];
+        shockwaves = [];
+        score = 0;
+        botScore = 0;
+        curTier = 1;
+        nextTier = 2;
+        curWild = false;
+        canSwap = true;
+        pulseLeft = 1;
+        wildLeft = 1;
+        highestTier = 1;
+        bestChain = 1;
+        chainCount = 0;
+        chainTimer = 0;
+        feverMeter = 0;
+        feverTime = 0;
+        soloLevel = 1;
+        spinDir = 1;
+        solarShiftTimer = 35;
+        showerTimer = 38 + Math.random() * 8;
+        showerCount = 0;
+        dangerElapsed = 0;
+        dangerPeak = 0;
+        claimedMilestones.clear();
+
+        battleTime = 90;
+        steals = 0;
+        botAngle = -Math.PI / 2;
+        botTargetAngle = -Math.PI / 2;
+        botPhase = 'gliding';
+        botPhaseTimer = 0.85;
+        botLoadedTier = 1;
+        botStunTimer = 0;
+
+        aimAngle = Math.PI / 2;
+        isAiming = false;
+        launchCD = 0;
+        isGameOver = false;
+        aimHint.hidden = false;
+
+        // Seed 4 welcoming starter orbs around the Gravity Core
+        const starters = [[0.4, 1], [2.0, 2], [3.6, 1], [5.2, 3]];
+        for (const [ang, t] of starters) {
+          const dist = CORE_R + orbRadius(t, false) + 8;
+          orbs.push(spawnOrb(t, CX + Math.cos(ang) * dist, CY + Math.sin(ang) * dist, 0, 0, { owner: 'neutral' }));
+        }
+        highestTier = 3;
+        sfx(440, 0.08, 'square', 1.3);
+        syncHUD();
+      }
+
+      function finishGame(opts = {}) {
+        if (isGameOver) return;
+        isGameOver = true;
+        const today = todayKey();
+        if (save.lastDay !== today) {
+          save.dailyStreak = save.lastDay === yesterdayKey() ? save.dailyStreak + 1 : 1;
+          save.lastDay = today;
+        }
+        save.totalRuns += 1;
+        const isNewBest = score > save.highScore;
+        if (isNewBest) save.highScore = score;
+        if (highestTier > save.highestTier) save.highestTier = highestTier;
+        if (bestChain > save.bestChain) save.bestChain = bestChain;
+
+        const isVs = mode !== 'solo';
+        if (isVs) {
+          const won = opts.won !== undefined ? opts.won : score >= botScore;
+          if (won) {
+            save.botWins += 1;
+            overTitle.textContent = '★ VICTORY! ★';
+            overTitle.classList.remove('lose');
+            sfxFanfare();
+          } else {
+            overTitle.textContent = 'DEFEAT';
+            overTitle.classList.add('lose');
+            sfxGameOver();
+          }
+          overReason.textContent = opts.reason || (won ? 'YOU DOMINATED THE ORBIT!' : BOT_DIFFS[mode].name + ' WON THE 90s DUEL');
+          ovExtraK.textContent = 'EMP SNIPES';
+          ovExtraV.textContent = String(steals);
+        } else {
+          overTitle.textContent = isNewBest ? '★ NEW BEST! ★' : 'GAME OVER';
+          overTitle.classList.toggle('lose', !isNewBest);
+          overReason.textContent = 'ORBIT OVERFLOWED • LEVEL ' + soloLevel;
+          ovExtraK.textContent = 'BEST SCORE';
+          ovExtraV.textContent = save.highScore.toLocaleString();
+          isNewBest ? sfxFanfare() : sfxGameOver();
+        }
+        persistSave();
+        refreshTitleStats();
+
+        ovScore.textContent = score.toLocaleString();
+        ovTier.textContent = tierLabel(highestTier);
+        ovChain.textContent = '×' + bestChain;
+        overOverlay.classList.add('visible');
+        syncHUD();
+      }
+
+      // ===== Input (Aim & Fire) =====
+      function updateAim(e) {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const dx = px - CX, dy = py - CY;
+        if (Math.hypot(dx, dy) >= 4) aimAngle = Math.atan2(dy, dx);
+      }
+
+      function firePlayerOrb() {
+        if (isGameOver || launchCD > 0) return;
+        launchCD = 0.26;
+        aimHint.hidden = true;
+        chainCount = 0;
+        chainTimer = 0.95;
+
+        const sx = CX + Math.cos(aimAngle) * LAUNCH_R;
+        const sy = CY + Math.sin(aimAngle) * LAUNCH_R;
+        const speed = 430;
+        orbs.push(spawnOrb(curWild ? 2 : curTier, sx, sy, -Math.cos(aimAngle) * speed, -Math.sin(aimAngle) * speed, {
+          wild: curWild,
+          owner: 'player',
+        }));
+
+        sfx(280, 0.08, 'square', 1.35);
+        if (curWild) {
+          curWild = false;
+        } else {
+          curTier = nextTier;
+          nextTier = pickSpawnTier();
+        }
+        canSwap = true;
+        syncHUD();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (isGameOver) return;
+        isAiming = true;
+        updateAim(e);
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isGameOver) updateAim(e);
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        if (!isAiming) return;
+        isAiming = false;
+        updateAim(e);
+        firePlayerOrb();
+      });
+      canvas.addEventListener('pointercancel', () => { isAiming = false; });
+
+      // ===== Power-Ups & Controls =====
+      btnSwap.addEventListener('click', () => {
+        if (!canSwap || curWild || curTier === nextTier || isGameOver) return;
+        const tmp = curTier; curTier = nextTier; nextTier = tmp;
+        canSwap = false;
+        sfx(420, 0.06, 'square', 1.2);
+        syncHUD();
+      });
+
+      btnPulse.addEventListener('click', () => {
+        if (pulseLeft <= 0 || isGameOver) return;
+        pulseLeft -= 1;
+        shockwaves.push({ r: CORE_R, maxR: ARENA_R + 10, alpha: 1, col: '#29adff' });
+        let cleared = 0;
+        orbs = orbs.filter((o) => {
+          if (o.meteor || (!o.wild && o.tier <= 2)) {
+            cleared++;
+            emitSparks(o.x, o.y, o.meteor ? '#c2c3c7' : tierStyle(o.tier).col, 10);
+            return false;
+          }
+          return true;
+        });
+        if (cleared > 0) {
+          const pts = cleared * 35;
+          score += pts;
+          addPopup(CX, CY - 42, 'PULSE +' + pts, '#29adff');
+        }
+        if (mode !== 'solo') {
+          botStunTimer = Math.max(botStunTimer, 2.4);
+          botPhase = 'stunned';
+          showBanner('PULSE + EMP STUN!');
+        } else {
+          showBanner('PULSE WAVE!');
+        }
+        sfx(540, 0.16, 'sawtooth', 0.45);
+        syncHUD();
+      });
+
+      btnWild.addEventListener('click', () => {
+        if (isGameOver) return;
+        if (curWild) return;
+        if (wildLeft <= 0) return;
+        wildLeft -= 1;
+        curWild = true;
+        showBanner('WILD ORB READY!');
+        sfxFanfare();
+        syncHUD();
+      });
+
+      btnReset.addEventListener('click', () => startGame(mode));
+      btnHome.addEventListener('click', () => {
+        screen = 'title';
+        scrPlay.classList.remove('active');
+        scrTitle.classList.add('active');
+        refreshTitleStats();
+      });
+      btnAgain.addEventListener('click', () => startGame(mode));
+      btnOverTitle.addEventListener('click', () => {
+        screen = 'title';
+        scrPlay.classList.remove('active');
+        scrTitle.classList.add('active');
+        refreshTitleStats();
+      });
+      btnSound.addEventListener('click', () => {
+        save.sound = !save.sound;
+        persistSave();
+        refreshTitleStats();
+        if (save.sound) sfx(520, 0.07);
+      });
+      document.getElementById('btn-play-solo').addEventListener('click', () => startGame('solo'));
+      document.querySelectorAll('.diff-btn').forEach((b) => {
+        b.addEventListener('click', () => startGame(b.getAttribute('data-diff')));
+      });
+
+      // ===== Bot Turret AI (Shared Orbit VS Robot) =====
+      function stepBot(dt) {
+        const diff = BOT_DIFFS[mode];
+        if (!diff) return;
+        if (botStunTimer > 0) {
+          botStunTimer = Math.max(0, botStunTimer - dt);
+          if (botStunTimer === 0) {
+            botPhase = 'gliding';
+            botPhaseTimer = 0.5;
+          }
+          return;
+        }
+        botPhaseTimer -= dt;
+        if (botPhase === 'gliding') {
+          // Pick a target orb matching botLoadedTier
+          let best = orbs.find((o) => !o.meteor && o.tier === botLoadedTier);
+          if (!best) {
+            const avail = orbs.filter((o) => !o.meteor && o.tier <= 4);
+            if (avail.length) {
+              best = avail[Math.floor(Math.random() * avail.length)];
+              botLoadedTier = best.tier;
+            }
+          }
+          if (best) {
+            botTargetAngle = Math.atan2(best.y - CY, best.x - CX) + (Math.random() - 0.5) * diff.jitter * 2;
+          }
+          // Shortest angular step
+          let delta = botTargetAngle - botAngle;
+          while (delta > Math.PI) delta -= Math.PI * 2;
+          while (delta < -Math.PI) delta += Math.PI * 2;
+          const step = Math.sign(delta) * Math.min(Math.abs(delta), diff.moveSpd * dt);
+          botAngle += step;
+
+          if (Math.abs(delta) < 0.08 && botPhaseTimer <= 0) {
+            botPhase = 'charging';
+            botPhaseTimer = diff.aimDur;
+          }
+        } else if (botPhase === 'charging') {
+          if (botPhaseTimer <= 0) {
+            const sx = CX + Math.cos(botAngle) * LAUNCH_R;
+            const sy = CY + Math.sin(botAngle) * LAUNCH_R;
+            const speed = 410;
+            orbs.push(spawnOrb(botLoadedTier, sx, sy, -Math.cos(botAngle) * speed, -Math.sin(botAngle) * speed, { owner: 'bot' }));
+            sfx(190, 0.09, 'sawtooth', 0.85, 0.05);
+            botLoadedTier = pickSpawnTier();
+            botPhase = 'gliding';
+            botPhaseTimer = diff.cooldown;
+          }
+        }
+      }
+
+      // ===== Solo Meteor Shower =====
+      function triggerMeteorShower() {
+        showerCount += 1;
+        const count = showerCount <= 1 ? 1 : (showerCount <= 3 && highestTier < 8 ? 2 : 3);
+        showBanner('☄️ METEOR SHOWER ×' + count + '!', 1600);
+        sfx(160, 0.2, 'sawtooth', 0.55);
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sx = CX + Math.cos(a) * (LAUNCH_R + 6);
+          const sy = CY + Math.sin(a) * (LAUNCH_R + 6);
+          orbs.push(spawnOrb(1, sx, sy, -Math.cos(a) * 280, -Math.sin(a) * 280, { meteor: true, owner: 'neutral' }));
+        }
+      }
+
+      // ===== Physics & Merge Step =====
+      function stepPhysics(dt) {
+        if (isGameOver) return;
+        launchCD = Math.max(0, launchCD - dt);
+        if (chainTimer > 0) {
+          chainTimer -= dt;
+          if (chainTimer <= 0) chainCount = 0;
+        }
+        if (feverTime > 0) {
+          feverTime = Math.max(0, feverTime - dt);
+          if (feverTime === 0) feverMeter = 0;
+        }
+
+        // Mode timers
+        if (mode === 'solo') {
+          showerTimer -= dt;
+          if (showerTimer <= 0) {
+            triggerMeteorShower();
+            showerTimer = 45 + Math.random() * 15;
+          }
+          if (soloLevel >= 2) {
+            solarShiftTimer -= dt;
+            if (solarShiftTimer <= 0) {
+              spinDir *= -1;
+              solarShiftTimer = 32 + Math.random() * 10;
+              showBanner('🌀 SOLAR SHIFT!', 1200);
+            }
+          }
+        } else {
+          battleTime -= dt;
+          stepBot(dt);
+          if (battleTime <= 0) {
+            finishGame({ won: score >= botScore });
+            return;
+          }
+        }
+
+        const feverOn = feverTime > 0;
+        const grav = feverOn ? 560 : 440;
+        const spinAccel = mode === 'solo' ? spinAccelFor(soloLevel) * spinDir : 0;
+        const substeps = 3;
+        const sdt = dt / substeps;
+
+        for (let s = 0; s < substeps; s++) {
+          for (const o of orbs) {
+            o.age += sdt;
+            const dx = CX - o.x, dy = CY - o.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const nx = dx / dist, ny = dy / dist;
+
+            // Radial gravity + tangential orbital spin
+            o.vx += (nx * grav - ny * spinAccel) * sdt;
+            o.vy += (ny * grav + nx * spinAccel) * sdt;
+
+            const damp = Math.pow(0.30, sdt);
+            o.vx *= damp;
+            o.vy *= damp;
+            o.x += o.vx * sdt;
+            o.y += o.vy * sdt;
+
+            // Sun core collision
+            const minSun = CORE_R + o.r;
+            const ndx = o.x - CX, ndy = o.y - CY;
+            const nd = Math.hypot(ndx, ndy) || 0.001;
+            if (nd < minSun) {
+              const rx = ndx / nd, ry = ndy / nd;
+              o.x = CX + rx * minSun;
+              o.y = CY + ry * minSun;
+              const vd = o.vx * rx + o.vy * ry;
+              if (vd < 0) { o.vx -= 1.3 * vd * rx; o.vy -= 1.3 * vd * ry; }
+            }
+            // Outer arena boundary
+            const maxD = ARENA_R - o.r;
+            if (nd > maxD) {
+              const rx = ndx / nd, ry = ndy / nd;
+              o.x = CX + rx * maxD;
+              o.y = CY + ry * maxD;
+              const vd = o.vx * rx + o.vy * ry;
+              if (vd > 0) { o.vx -= 1.2 * vd * rx; o.vy -= 1.2 * vd * ry; }
+            }
+          }
+
+          // Collisions & Merges
+          const rem = new Set();
+          const add = [];
+
+          for (let i = 0; i < orbs.length; i++) {
+            if (rem.has(i)) continue;
+            for (let j = i + 1; j < orbs.length; j++) {
+              if (rem.has(j)) continue;
+              const a = orbs[i], b = orbs[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              const minD = a.r + b.r;
+
+              // Wild orb blasts meteor!
+              if ((a.wild && b.meteor) || (b.wild && a.meteor)) {
+                if (dist < minD + 3) {
+                  rem.add(i); rem.add(j);
+                  const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+                  emitSparks(mx, my, '#ffec27', 16);
+                  score += 100;
+                  addPopup(mx, my - 8, 'METEOR CRUSH +100', '#ffec27');
+                  sfx(600, 0.12);
+                  break;
+                }
+              }
+
+              const canMerge = !a.meteor && !b.meteor && (a.wild || b.wild || a.tier === b.tier) && dist < minD + 2.5;
+              if (canMerge) {
+                rem.add(i); rem.add(j);
+                const usedWild = a.wild || b.wild;
+                const newTier = Math.max(a.tier, b.tier) + 1;
+                const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+
+                // Determine scorer & steal in VS Robot
+                let scorer = 'player';
+                let isSteal = false;
+                if (mode !== 'solo') {
+                  if ((a.owner === 'player' && b.owner === 'bot') || (a.owner === 'bot' && b.owner === 'player')) {
+                    scorer = a.age <= b.age ? a.owner : b.owner;
+                    isSteal = true;
+                  } else if (a.owner === 'bot' && b.owner === 'bot') {
+                    scorer = 'bot';
+                  } else if (a.owner === 'bot' || b.owner === 'bot') {
+                    scorer = a.age <= b.age ? a.owner : b.owner;
+                  }
+                }
+
+                add.push(spawnOrb(newTier, mx, my, (a.vx + b.vx) * 0.45, (a.vy + b.vy) * 0.45, { owner: scorer }));
+
+                const basePts = tierStyle(newTier).score;
+                if (scorer === 'player') {
+                  chainCount += 1;
+                  chainTimer = 0.95;
+                  if (chainCount > bestChain) bestChain = chainCount;
+                  if (newTier > highestTier) highestTier = newTier;
+                  const pts = Math.round(basePts * chainCount * (feverOn ? 2 : 1));
+                  score += pts;
+
+                  if (isSteal) {
+                    score += 150;
+                    steals += 1;
+                    botStunTimer = 2.4;
+                    botPhase = 'stunned';
+                    showBanner('SNIPED! +150 EMP!', 1300);
+                    addPopup(mx, my - 24, 'EMP STUN!', '#ffec27');
+                  }
+
+                  // Charge fever
+                  if (!feverOn) {
+                    feverMeter = Math.min(1, feverMeter + (0.16 + (chainCount > 1 ? 0.08 : 0)));
+                    if (feverMeter >= 1) {
+                      feverTime = 10.0;
+                      showBanner('FEVER ×2!', 1500);
+                      sfxFanfare();
+                    }
+                  }
+
+                  // Solo natural milestones
+                  if (mode === 'solo' && !usedWild && !claimedMilestones.has(newTier)) {
+                    claimedMilestones.add(newTier);
+                    if ((newTier === 6 || newTier === 8 || newTier === 10) && wildLeft < 2) {
+                      wildLeft += 1;
+                      showBanner('FIRST ' + tierLabel(newTier) + '! +1 WILD', 1500);
+                    } else if ((newTier === 7 || newTier === 9 || newTier === 11) && pulseLeft < 3) {
+                      pulseLeft += 1;
+                      showBanner('FIRST ' + tierLabel(newTier) + '! +1 PULSE', 1500);
+                    }
+                  }
+
+                  // Solo level up
+                  if (mode === 'solo') {
+                    const nl = soloLevelFor(score);
+                    if (nl > soloLevel) {
+                      soloLevel = nl;
+                      showBanner('LEVEL ' + nl + ' • ORBIT SPIN!', 1500);
+                      sfxFanfare();
+                    }
+                  }
+
+                  // Nearby meteor crack on tier 5+ merge
+                  if (newTier >= 5) {
+                    orbs.forEach((mo, mi) => {
+                      if (mo.meteor && !rem.has(mi) && Math.hypot(mo.x - mx, mo.y - my) < 68) {
+                        rem.add(mi);
+                        emitSparks(mo.x, mo.y, '#c2c3c7', 10);
+                      }
+                    });
+                  }
+
+                  if (newTier >= 11) {
+                    showBanner(tierLabel(newTier) + ' SUPERNOVA!!', 1800);
+                    shockwaves.push({ r: 10, maxR: ARENA_R, alpha: 1, col: '#ffec27' });
+                    sfxFanfare();
+                  }
+
+                  const lbl = chainCount > 1 ? '+' + pts + ' ×' + chainCount : '+' + pts;
+                  addPopup(mx, my - 10, lbl, chainCount > 1 ? '#ffec27' : '#fff1e8');
+                  sfx(320 + Math.min(chainCount, 7) * 95, 0.11, 'square', 1.25);
+                } else {
+                  botScore += basePts + (isSteal ? 100 : 0);
+                  addPopup(mx, my - 10, 'BOT +' + basePts, '#ff004d');
+                  sfx(210, 0.1, 'sawtooth', 0.9, 0.05);
+                }
+
+                emitSparks(mx, my, tierStyle(newTier).col, newTier >= 8 ? 20 : 12);
+                break;
+              }
+
+              // Solid bounce resolution
+              if (dist < minD) {
+                const nx = dx / dist, ny = dy / dist;
+                const ov = (minD - dist) * 0.5;
+                a.x -= nx * ov; a.y -= ny * ov;
+                b.x += nx * ov; b.y += ny * ov;
+                const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+                const vn = rvx * nx + rvy * ny;
+                if (vn < 0) {
+                  const imp = -1.22 * vn * 0.5;
+                  a.vx -= imp * nx; a.vy -= imp * ny;
+                  b.vx += imp * nx; b.vy += imp * ny;
+                }
+              }
+            }
+          }
+
+          if (rem.size > 0) {
+            orbs = orbs.filter((_, i) => !rem.has(i)).concat(add);
+          }
+        }
+
+        // Danger Ring Overflow Check (settled orbs age > 0.7s)
+        const inDanger = orbs.some((o) => o.age > 0.7 && Math.hypot(o.x - CX, o.y - CY) + o.r > DANGER_R + 4);
+        if (inDanger) {
+          dangerElapsed += dt;
+          dangerPeak = Math.max(dangerPeak, dangerElapsed);
+          if (dangerElapsed >= 3.0) {
+            if (mode === 'solo') {
+              finishGame();
+            } else {
+              finishGame({ won: score >= botScore, reason: 'ORBIT OVERFLOWED!' });
+            }
+            return;
+          }
+        } else {
+          if (dangerPeak >= 2.0 && dangerElapsed > 0) {
+            score += 500;
+            showBanner('CLUTCH SAVE! +500', 1300);
+            sfxFanfare();
+          }
+          dangerElapsed = Math.max(0, dangerElapsed - dt * 2.5);
+          if (dangerElapsed === 0) dangerPeak = 0;
+        }
+
+        // Update VFX
+        sparks = sparks.filter((p) => {
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.93; p.vy *= 0.93; p.life -= dt;
+          return p.life > 0;
+        });
+        popups = popups.filter((p) => { p.y -= 28 * dt; p.life -= dt; return p.life > 0; });
+        shockwaves = shockwaves.filter((w) => { w.r += 320 * dt; w.alpha = Math.max(0, 1 - w.r / w.maxR); return w.r < w.maxR; });
+      }
+
+      // ===== Rendering =====
+      function drawOrb(x, y, r, tier, opts, now) {
+        ctx.save();
+        if (opts.meteor) {
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = '#5f574f'; ctx.fill();
+          ctx.lineWidth = 2.5; ctx.strokeStyle = '#ff004d'; ctx.stroke();
+          ctx.fillStyle = '#c2c3c7';
+          ctx.fillRect(x - r * 0.4, y - r * 0.35, 5, 5);
+          ctx.fillRect(x + r * 0.1, y + r * 0.15, 4, 4);
+          ctx.restore();
+          return;
+        }
+
+        let fill, txtCol = '#05070e', lbl = tierLabel(tier), shd = '#000';
+        if (opts.wild) {
+          const pal = ['#ffec27', '#29adff', '#ff004d', '#00e436'];
+          fill = pal[Math.floor(now / 110) % pal.length];
+          lbl = '★';
+        } else {
+          const st = tierStyle(tier);
+          fill = st.col; txtCol = st.txt; shd = st.shd;
+        }
+
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = fill; ctx.fill();
+
+        // Bottom crescent pixel shadow
+        ctx.save();
+        ctx.beginPath(); ctx.arc(x, y, r - 1, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = shd;
+        ctx.globalAlpha = 0.42;
+        ctx.beginPath(); ctx.arc(x + r * 0.25, y + r * 0.35, r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Rim (red for rival bot orb!)
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.lineWidth = opts.owner === 'bot' ? 3 : 2.5;
+        ctx.strokeStyle = opts.owner === 'bot' ? '#ff004d' : '#05070e';
+        ctx.stroke();
+
+        // Pixel highlight
+        ctx.fillStyle = 'rgba(255,241,232,0.55)';
+        ctx.fillRect(Math.round(x - r * 0.46), Math.round(y - r * 0.46), 4, 4);
+
+        // Label
+        ctx.fillStyle = txtCol;
+        const fs = lbl.length >= 4 ? Math.max(9, Math.floor(r * 0.56)) : lbl.length === 3 ? Math.max(10, Math.floor(r * 0.68)) : Math.max(11, Math.floor(r * 0.88));
+        ctx.font = '900 ' + fs + 'px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, x, y + 1);
+        ctx.restore();
+      }
+
+      function drawSun(now, feverOn) {
+        ctx.save();
+        ctx.translate(CX, CY);
+        ctx.rotate(sunAngle);
+        const rays = 12;
+        const pulse = feverOn ? 3 + Math.sin(now * 0.015) * 2 : 0;
+        ctx.fillStyle = feverOn ? '#ffec27' : '#ffa300';
+        for (let i = 0; i < rays; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI * 2 * i) / rays);
+          ctx.fillRect(-2.5, -(CORE_R + 6 + pulse), 5, 8);
+          ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(0, 0, CORE_R + pulse * 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = feverOn ? '#ffec27' : '#ffa300'; ctx.fill();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#05070e'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, CORE_R * 0.65, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffec27'; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, CORE_R * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff1e8'; ctx.fill();
+        ctx.restore();
+      }
+
+      function renderGame(now) {
+        const feverOn = feverTime > 0;
+        ctx.fillStyle = '#020308';
+        ctx.fillRect(0, 0, W, H);
+
+        // Danger ring + countdown arc
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = dangerElapsed > 0 ? 'rgba(255,0,77,0.85)' : 'rgba(255,0,77,0.34)';
+        ctx.lineWidth = dangerElapsed > 0 ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.arc(CX, CY, DANGER_R, 0, Math.PI * 2); ctx.stroke();
+
+        if (dangerElapsed > 0) {
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#ff004d';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(CX, CY, DANGER_R + 3, -Math.PI / 2, -Math.PI / 2 + (dangerElapsed / 3.0) * Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Launch ring
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = feverOn ? 'rgba(255,236,39,0.82)' : 'rgba(41,173,255,0.75)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(CX, CY, LAUNCH_R, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Shockwaves
+        for (const w of shockwaves) {
+          ctx.save();
+          ctx.strokeStyle = w.col;
+          ctx.globalAlpha = w.alpha;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(CX, CY, w.r, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Player aim line
+        const lx = CX + Math.cos(aimAngle) * LAUNCH_R;
+        const ly = CY + Math.sin(aimAngle) * LAUNCH_R;
+        ctx.save();
+        ctx.setLineDash([3, 6]);
+        ctx.strokeStyle = curWild ? 'rgba(255,236,39,0.8)' : 'rgba(41,173,255,0.72)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(CX + Math.cos(aimAngle) * (CORE_R + 6), CY + Math.sin(aimAngle) * (CORE_R + 6));
+        ctx.stroke();
+        ctx.restore();
+
+        // Robot turret & laser (VS Robot)
+        if (mode !== 'solo') {
+          const bx = CX + Math.cos(botAngle) * LAUNCH_R;
+          const by = CY + Math.sin(botAngle) * LAUNCH_R;
+          if (botPhase === 'charging' && Math.floor(now / 80) % 2 === 0) {
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(255,0,77,0.85)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(CX + Math.cos(botAngle) * (CORE_R + 6), CY + Math.sin(botAngle) * (CORE_R + 6));
+            ctx.stroke();
+            ctx.restore();
+          }
+          // Turret body
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate(botAngle + Math.PI / 2);
+          ctx.fillStyle = botStunTimer > 0 ? '#ffec27' : '#ff004d';
+          ctx.fillRect(-10, -8, 20, 16);
+          ctx.strokeStyle = '#fff1e8'; ctx.lineWidth = 2; ctx.strokeRect(-10, -8, 20, 16);
+          ctx.fillStyle = '#05070e'; ctx.fillRect(-5, -4, 4, 4); ctx.fillRect(1, -4, 4, 4);
+          ctx.restore();
+          drawOrb(bx - Math.cos(botAngle) * 16, by - Math.sin(botAngle) * 16, 10, botLoadedTier, { owner: 'bot' }, now);
+        }
+
+        drawSun(now, feverOn);
+
+        for (const o of orbs) {
+          drawOrb(o.x, o.y, o.r, o.tier, o, now);
+        }
+
+        // Player launcher orb
+        drawOrb(lx, ly, curWild ? 18 * SCALE : orbRadius(curTier, false), curTier, { wild: curWild, owner: 'player' }, now);
+
+        // Sparks
+        for (const p of sparks) {
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(Math.round(p.x - p.sz * 0.5), Math.round(p.y - p.sz * 0.5), p.sz, p.sz);
+        }
+        ctx.globalAlpha = 1;
+
+        // Popups
+        for (const p of popups) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          ctx.font = '900 12px ui-monospace, Menlo, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#000';
+          ctx.fillText(p.text, p.x + 1, p.y + 1);
+          ctx.fillStyle = p.col;
+          ctx.fillText(p.text, p.x, p.y);
+          ctx.restore();
+        }
+      }
+
+      window.addEventListener('resize', () => { if (screen === 'play') resizeArena(); });
+
+      let lastTs = performance.now();
+      function loop(now) {
+        const dt = Math.min((now - lastTs) / 1000, 0.033);
+        lastTs = now;
+        drawStarBg(now);
+        if (screen === 'title') {
+          drawEmblem(now);
+        } else {
+          sunAngle += (0.45 + (soloLevel - 1) * 0.25) * spinDir * dt;
+          stepPhysics(dt);
+          syncHUD();
+          renderGame(now);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

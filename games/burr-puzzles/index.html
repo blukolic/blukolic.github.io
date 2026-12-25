@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>Burr Puzzles - 3D Mechanical Puzzles</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="three.min.js"></script>
+</head>
+<body>
+  <!-- Opening Screen (3-second CRT TV-On / TV-Off intro, tap to skip) -->
+  <div id="love-splash" class="love-splash-screen" role="button" tabindex="0" aria-label="Skip intro">
+    <div id="tv-screen" class="tv-screen tv-on">
+      <div class="tv-art-wrap">
+        <img src="intro-logo.jpg" alt="Burr Puzzles" class="tv-intro-img" />
+      </div>
+      <div class="tv-scanlines" aria-hidden="true"></div>
+      <div class="tv-flash-overlay" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Mobile HUD (2-Control Minimal Studio Bar) -->
+  <header class="hud top-hud">
+    <div class="top-bar">
+      <button id="btn-puzzle-picker" class="puzzle-picker-btn" type="button" title="Browse Puzzles, Daily & Endless">
+        <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+        <span id="puzzle-picker-label" class="puzzle-picker-label">2×2 Mini Cube</span>
+        <span id="daily-unread-dot" class="daily-unread-dot hidden" title="Today's Daily Puzzle available"></span>
+        <span id="solved-check-badge" class="solved-check-badge hidden" title="Completed">✓</span>
+        <svg class="picker-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      <div class="top-right-group">
+        <div class="hud-meta-pill" aria-label="Puzzle progress and timer">
+          <span id="placed-pieces" class="meta-pieces">0/6</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span id="puzzle-timer" class="meta-timer">00:00</span>
+        </div>
+
+        <button id="btn-settings" class="settings-icon-btn" type="button" title="Settings & Guide" aria-label="Settings">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hidden select retained for backwards JS sync if needed -->
+      <select id="puzzle-selector" class="puzzle-select hidden" aria-hidden="true" tabindex="-1">
+        <option value="tutorial">2×2 Mini Cube</option>
+        <option value="tutorial_2">4-Piece Tower</option>
+        <option value="tricross">3-Piece Cross Burr</option>
+        <option value="square_pyramid">14-Sphere Pyramid</option>
+        <option value="pyramid">20-Sphere Pyramid</option>
+        <option value="cube">Classic 3×3×3 Cube</option>
+        <option value="classic_burr">Classic 6-Piece Burr</option>
+        <option value="altekruse">Altekruse Burr</option>
+        <option value="slothouber">Slothouber Box</option>
+        <option value="halfhour_cube">Half-Hour Cube</option>
+        <option value="star_burr">Diamond Star Burr</option>
+        <option value="heart_burr">Valentine Heart Burr</option>
+        <option value="celestial_sphere">Celestial Sphere Burr</option>
+        <option value="pagoda_burr">Pagoda Tier Burr</option>
+        <option value="twin_arch">Twin Arch Bridge</option>
+        <option value="mobius_knot">Infinity Knot Burr</option>
+        <option value="__endless__">Endless Generator...</option>
+      </select>
+    </div>
+
+    <!-- Contextual Guide Pill (Slim, non-intrusive) -->
+    <div id="guide-banner" class="hint-banner">
+      <span id="guide-text">Tap a piece below to pick it up</span>
+    </div>
+  </header>
+
+  <!-- Bottom Touch Dock -->
+  <footer class="hud bottom-hud">
+    <!-- Active Piece Control Dock -->
+    <div id="piece-dock" class="control-dock hidden">
+      <div class="piece-header">
+        <span id="piece-color-dot" class="dot"></span>
+        <span id="piece-name" class="name">Piece Selected</span>
+
+        <button id="btn-hint-align" class="hint-align-btn hidden" type="button" title="Auto-Align Hinted Piece">💡 Align</button>
+
+        <button id="btn-return" class="piece-close-btn" type="button" title="Put Piece Back" aria-label="Put Piece Back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Dedicated Position / Slot Selector Bar -->
+      <div id="slot-stepper" class="slot-stepper no-slots" role="group" aria-label="Placement spot selector">
+        <button id="btn-prev-slot" class="stepper-btn" type="button" title="Previous Spot" aria-label="Previous Spot" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Prev</span>
+        </button>
+
+        <div class="slot-status-center">
+          <span id="slot-indicator" class="slot-badge">Rotate to Fit</span>
+          <div id="slot-dots" class="slot-dots" aria-hidden="true"></div>
+          <span id="slot-sublabel" class="slot-sublabel">Use Turn, Flip, or Roll below</span>
+        </div>
+
+        <button id="btn-next-slot" class="stepper-btn" type="button" title="Next Spot" aria-label="Next Spot" disabled>
+          <span>Next</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="piece-controls-row">
+        <button id="btn-rotate-y" class="action-btn rot-btn" type="button" title="Turn 90° Horizontally">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span>Turn</span>
+        </button>
+        <button id="btn-rotate-x" class="action-btn rot-btn" type="button" title="Flip 90° Up/Down">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M17 8l-5-5-5 5"/><path d="M7 16l5 5 5-5"/></svg>
+          <span>Flip</span>
+        </button>
+        <button id="btn-rotate-z" class="action-btn rot-btn" type="button" title="Roll 90° Sideways">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Roll</span>
+        </button>
+        <button id="btn-place" class="action-btn primary-action" type="button" title="Snap to Board">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Place</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Piece Selector Tray / Bottom Dock -->
+    <div id="workbench-dock" class="workbench-dock">
+      <!-- Clean Horizontal Piece Tray -->
+      <div id="workbench-pieces-view">
+        <div class="piece-tray-wrapper">
+          <div id="piece-buttons" class="piece-buttons-list">
+            <!-- Rendered dynamically in JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Congratulations View (Replaces pieces tray when solved) -->
+      <div id="workbench-congrats-view" class="workbench-congrats hidden">
+        <div class="congrats-header">
+          <span class="congrats-icon">🏆</span>
+          <div class="congrats-copy">
+            <h3 id="congrats-title">Puzzle Solved!</h3>
+            <div id="congrats-stars" class="congrats-stars">⭐⭐⭐</div>
+            <p id="congrats-desc">All pieces locked in place</p>
+            <div class="congrats-badges-row">
+              <span id="congrats-time-record" class="congrats-record-badge">00:00</span>
+              <span id="congrats-rank-pill" class="congrats-saved-pill">Saved</span>
+            </div>
+            <div id="congrats-xp-wrap" class="xp-progress-wrap">
+              <div class="xp-bar-track"><div id="congrats-xp-fill" class="xp-bar-fill" style="width:0%"></div></div>
+              <span id="congrats-xp-label" class="xp-bar-label">0 / 2 to Joiner</span>
+            </div>
+          </div>
+        </div>
+        <div class="congrats-actions">
+          <button id="btn-inspect-joinery" class="congrats-btn btn-inspect" type="button">Inspect</button>
+          <button id="btn-share-victory" class="congrats-btn btn-share" type="button" title="Share Victory">Share</button>
+          <button id="btn-next-puzzle" class="congrats-btn primary-btn-glow" type="button">Next ➔</button>
+          <button id="btn-play-again" class="congrats-btn" type="button">Replay</button>
+        </div>
+      </div>
+
+      <!-- 3D Joinery Inspector View -->
+      <div id="workbench-inspector-view" class="workbench-inspector hidden">
+        <div class="inspector-header">
+          <div class="inspector-title">
+            <svg class="ui-icon inspector-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div class="inspector-text">
+              <h4>Joinery Inspector</h4>
+              <p>Explode assembly to view internal notches</p>
+            </div>
+          </div>
+          <button id="btn-close-inspector" class="inspector-close-btn" type="button">Done</button>
+        </div>
+        <div class="inspector-controls">
+          <div class="inspector-slider-row">
+            <span class="slider-label">Locked</span>
+            <input type="range" id="explode-slider" min="0" max="100" value="0" class="wood-slider" aria-label="Explode Assembly Slider">
+            <span class="slider-label">Exploded</span>
+          </div>
+          <div class="inspector-action-buttons">
+            <button id="btn-auto-explode" class="inspector-toggle-btn" type="button">▶ Auto Animate</button>
+            <button id="btn-reset-explode" class="inspector-toggle-btn" type="button">↺ Snap Closed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single-Row 4-Slot Utility Pill -->
+    <div class="utility-bar" role="toolbar" aria-label="Puzzle tools">
+      <button id="btn-undo" class="util-btn undo-btn" type="button" title="Undo last placed piece" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        <span>Undo</span>
+      </button>
+
+      <button id="btn-hint" class="util-btn highlight-btn" type="button" title="Show a helpful move">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        <span>Hint</span>
+      </button>
+
+      <div class="util-view-group" aria-label="View controls">
+        <button id="btn-toggle-outline" class="util-btn util-sub-btn active" type="button" title="Toggle Target Outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Guide</span>
+        </button>
+        <button id="btn-toggle-cam" class="util-btn util-sub-btn" type="button" title="Toggle 3D / Top-Down View">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>3D</span>
+        </button>
+      </div>
+
+      <button id="btn-reset-puzzle" class="util-btn" type="button" title="Clear board">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Clear</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Help & Rules Modal -->
+  <div id="help-modal" class="modal-overlay hidden">
+    <div class="studio-sheet help-card">
+      <div class="sheet-header">
+        <div class="sheet-title">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <h3>How to Play</h3>
+        </div>
+        <button id="btn-help-x" class="sheet-close-btn" type="button" title="Close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="sheet-body help-body">
+        <div class="help-section">
+          <h4>Objective</h4>
+          <p id="help-objective-text">
+            Assemble all wooden pieces into the target silhouette to lock the structure!
+          </p>
+        </div>
+
+        <div class="help-section">
+          <h4>Controls</h4>
+          <div class="help-grid">
+            <div class="help-item">
+              <span class="hi-icon">🖐️</span>
+              <div><strong>1-Finger Drag:</strong> Orbit the 3D puzzle from any angle.</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">🤏</span>
+              <div><strong>Pinch / Scroll:</strong> Zoom in and out.</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">🪵</span>
+              <div><strong>Tap a Piece:</strong> Pick it up from the bottom tray.</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">🔄</span>
+              <div><strong>Turn / Flip / Roll:</strong> Orient the piece in 3D space.</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">↔️</span>
+              <div><strong>Prev / Next Spot:</strong> Move the blue preview across open spots (or tap dots / board).</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">✓</span>
+              <div><strong>Place (or Tap Ghost):</strong> Lock the piece onto the board.</div>
+            </div>
+            <div class="help-item">
+              <span class="hi-icon">↩️</span>
+              <div><strong>Tap Placed Piece:</strong> Lift it back up to reposition.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-section">
+          <h4>Strategy Tips</h4>
+          <ul id="help-tips-list">
+            <li><strong>Sphere Pyramid:</strong> Fill the 10-ball base layer first before building up.</li>
+            <li><strong>Classic 3×3×3 Cube:</strong> Place the complex 3D shapes first!</li>
+          </ul>
+        </div>
+
+        <div id="help-adfree-section" class="help-section help-adfree-section">
+          <h4>Burr Puzzles VIP</h4>
+          <p>Remove all transition ads and unlock unlimited instant hints.</p>
+          <button id="btn-help-go-adfree" class="ad-btn-gold" type="button">⭐ Go Ad-Free ($1.99)</button>
+        </div>
+
+        <div class="help-legal-notice">© 2026 Burr Puzzles • Handcrafted 3D Mechanical Puzzles</div>
+      </div>
+
+      <button id="btn-help-close" class="primary-btn sheet-footer-btn" type="button">Got It</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-overlay hidden">
+    <div class="studio-sheet settings-card">
+      <div class="sheet-header">
+        <div class="sheet-title">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <h3>Settings</h3>
+        </div>
+        <button id="btn-settings-x" class="sheet-close-btn" type="button" title="Close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="sheet-body settings-body">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label-group">
+              <span class="setting-label">Studio Theme</span>
+            </div>
+            <p class="setting-desc">Switch between Dark Walnut &amp; Cream Studio</p>
+          </div>
+          <button id="btn-setting-theme" class="setting-toggle-btn" type="button">
+            <span class="toggle-text">🌙 Dark</span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label-group">
+              <span class="setting-label">Sound Effects</span>
+            </div>
+            <p class="setting-desc">Tactile wood clicks &amp; lock resonance</p>
+          </div>
+          <button id="btn-setting-sound" class="setting-toggle-btn active" type="button">
+            <span class="toggle-text">ON</span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label-group">
+              <span class="setting-label">Haptic Feedback</span>
+            </div>
+            <p class="setting-desc">Subtle vibrations when rotating &amp; snapping</p>
+          </div>
+          <button id="btn-setting-haptics" class="setting-toggle-btn active" type="button">
+            <span class="toggle-text">ON</span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label-group">
+              <span class="setting-label">Auto-Snap When Aligned</span>
+            </div>
+            <p class="setting-desc">Automatically lock a piece when rotated into a match</p>
+          </div>
+          <button id="btn-setting-autosnap" class="setting-toggle-btn" type="button">
+            <span class="toggle-text">OFF</span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label-group">
+              <span class="setting-label">How to Play &amp; Controls</span>
+            </div>
+            <p class="setting-desc">View gestures, strategy tips &amp; guide</p>
+          </div>
+          <button id="btn-help" class="setting-action-btn secondary" type="button">Guide</button>
+        </div>
+
+        <div class="setting-vip-card">
+          <div class="setting-vip-header">
+            <div class="setting-label-group">
+              <span class="setting-label">⭐ Burr Puzzles VIP</span>
+            </div>
+            <span id="setting-vip-badge" class="setting-vip-badge">VIP Active</span>
+          </div>
+          <p id="setting-vip-desc" class="setting-desc">Ad-free puzzle solving with unlimited hints.</p>
+          <div class="setting-vip-actions">
+            <button id="btn-setting-vip" class="setting-action-btn" type="button">Manage VIP</button>
+            <button id="btn-setting-restore" class="setting-action-btn secondary" type="button">Restore</button>
+          </div>
+        </div>
+
+        <div class="settings-info-card">
+          <div class="settings-app-title">Burr Puzzles • v2.1</div>
+          <button id="btn-melinda-secret" class="melinda-footer-btn" type="button">
+            Crafted with ♥ for Melinda
+            <span id="melinda-egg-badge" class="melinda-egg-badge hidden">0/3</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-settings-close" class="primary-btn sheet-footer-btn" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- Grand Finale Modal (All 13 Curated Puzzles Completed) -->
+  <div id="grand-finale-modal" class="modal-overlay hidden">
+    <div class="studio-sheet welcome-card grand-finale-card">
+      <div class="welcome-icon">🏆</div>
+      <h2 class="welcome-title finale-title">All 13 Puzzles Solved!</h2>
+      <div class="finale-badge">Master Puzzler</div>
+      <p class="welcome-message finale-message">
+        Great Job and Stay tuned for more
+      </p>
+      <p class="welcome-submessage">
+        You have mastered every polyhedral, 3D cube, and interlocking burr puzzle in the collection!
+      </p>
+      <button id="btn-finale-close" class="primary-btn sheet-footer-btn" type="button">Continue Playing</button>
+    </div>
+  </div>
+
+  <!-- Rewarded Ad Prompt Modal (Triggered by Hint) -->
+  <div id="rewarded-ad-modal" class="modal-overlay hidden">
+    <div class="studio-sheet ad-modal-card">
+      <button id="btn-rewarded-ad-close" class="modal-close-x" type="button" title="Close">✕</button>
+      <div class="ad-modal-icon">💡</div>
+      <h3 class="ad-modal-title">Need a Helping Hand?</h3>
+      <p class="ad-modal-desc">
+        Watch a short sponsored message to reveal the exact position and orientation of your next piece.
+      </p>
+      <div class="ad-modal-buttons">
+        <button id="btn-watch-ad" class="primary-btn-glow ad-btn-primary" type="button">
+          Watch Short Ad (Free Hint)
+        </button>
+        <button id="btn-rewarded-ad-cancel" class="ad-btn-cancel" type="button">
+          No Thanks, I'll Keep Trying
+        </button>
+        <button id="btn-hint-go-adfree" class="ad-btn-gold" type="button">
+          ⭐ Unlock Unlimited Hints ($1.99)
+        </button>
+      </div>
+      <p class="ad-modal-subtext">Burr Puzzles VIP grants unlimited instant hints with zero ads.</p>
+    </div>
+  </div>
+
+  <!-- Fullscreen Video Ad Player Simulation -->
+  <div id="ad-player-overlay" class="ad-player-overlay hidden">
+    <div class="ad-player-content">
+      <div class="ad-player-header">
+        <span class="ad-sponsored-pill">SPONSORED</span>
+        <div id="ad-countdown" class="ad-countdown-pill">Reward in 5s</div>
+        <button id="btn-ad-claim" class="ad-claim-btn hidden" type="button">✓ Claim Hint</button>
+      </div>
+
+      <div class="ad-player-creative">
+        <div class="ad-creative-badge">Burr Puzzles Studio</div>
+        <h2 class="ad-creative-title">Handcrafted Wooden Puzzles</h2>
+        <p class="ad-creative-subtitle">Precision interlocking polyhedral challenges designed for true puzzle enthusiasts.</p>
+        <div class="ad-creative-perks">
+          <div class="ad-perk-item"><span>3D Spatial Rotation</span></div>
+          <div class="ad-perk-item"><span>Polyhedral Geometries</span></div>
+          <div class="ad-perk-item"><span>Authentic Wood Touch</span></div>
+        </div>
+        <button id="btn-ad-creative-action" class="ad-creative-cta" type="button">Learn More ➔</button>
+      </div>
+
+      <div class="ad-player-footer">
+        <div class="ad-progress-track">
+          <div id="ad-progress-bar" class="ad-progress-bar"></div>
+        </div>
+        <span class="ad-reward-label">Reward granted upon completion</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interstitial Ad Break (Puzzle Transitions) -->
+  <div id="interstitial-ad-overlay" class="modal-overlay hidden">
+    <div class="studio-sheet interstitial-card">
+      <div class="interstitial-header">
+        <span class="ad-sponsored-pill">AD BREAK</span>
+        <button id="btn-interstitial-skip" class="interstitial-skip-btn" type="button">Skip in 3s</button>
+      </div>
+      <div class="interstitial-body">
+        <h3 class="interstitial-title">Loading Next Puzzle...</h3>
+        <p class="interstitial-desc">Challenge your spatial reasoning with classic mechanical burrs &amp; endless 3D puzzles.</p>
+        <button id="btn-interstitial-go-adfree" class="interstitial-vip-pill" type="button">
+          ⭐ Skip All Ads Permanently ($1.99)
+        </button>
+      </div>
+      <div class="interstitial-progress-track">
+        <div id="interstitial-progress-bar" class="interstitial-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ad-Free VIP Store Modal -->
+  <div id="ad-free-modal" class="modal-overlay hidden">
+    <div class="studio-sheet ad-free-card">
+      <button id="btn-ad-free-modal-close" class="modal-close-x" type="button" title="Close">✕</button>
+      <div class="ad-free-badge">⭐ VIP</div>
+      <h2 class="ad-free-heading">Burr Puzzles Ad-Free</h2>
+      <p class="ad-free-subheading">Pure puzzle craftsmanship with zero interruptions</p>
+
+      <div class="ad-free-perk-list">
+        <div class="ad-free-perk">
+          <span class="perk-emoji">🚫</span>
+          <div class="perk-text">
+            <strong>No Interstitial Ads</strong>
+            <p>Switch between all puzzles instantly with no ad breaks.</p>
+          </div>
+        </div>
+        <div class="ad-free-perk">
+          <span class="perk-emoji">💡</span>
+          <div class="perk-text">
+            <strong>Unlimited Instant Hints</strong>
+            <p>Reveal working moves whenever you're stuck.</p>
+          </div>
+        </div>
+        <div class="ad-free-perk">
+          <span class="perk-emoji">🪵</span>
+          <div class="perk-text">
+            <strong>Lifetime Unlock</strong>
+            <p>One-time purchase applied to your Apple ID on all devices.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="ad-free-active-banner" class="ad-free-active-banner hidden">
+        ✓ Ad-Free VIP is Active! All ads are permanently removed.
+      </div>
+
+      <div class="ad-free-action-group">
+        <button id="btn-purchase-ad-free" class="primary-btn-glow purchase-adfree-btn" type="button">
+          Unlock Ad-Free • $1.99
+        </button>
+        <div class="ad-free-footer-links">
+          <button id="btn-restore-purchases" class="footer-link-btn" type="button">Restore Purchases</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categorized Puzzle Collection Modal (Houses Curated + Daily + Endless) -->
+  <div id="puzzle-collection-modal" class="modal-overlay hidden">
+    <div class="studio-sheet collection-modal-content">
+      <div class="sheet-header">
+        <div class="sheet-title">
+          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <h3>Puzzle Collection</h3>
+        </div>
+        <button id="btn-collection-x" class="sheet-close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="collection-status-bar">
+        <span id="collection-rank-badge" class="rank-pill">🪵 Apprentice</span>
+        <span id="collection-streak-badge" class="streak-pill">🔥 0-Day Streak</span>
+      </div>
+      <div id="collection-xp-wrap" class="xp-progress-wrap collection-xp-wrap">
+        <div class="xp-bar-track"><div id="collection-xp-fill" class="xp-bar-fill" style="width:0%"></div></div>
+        <span id="collection-xp-label" class="xp-bar-label">0 / 2 to Joiner</span>
+      </div>
+
+      <button id="btn-play-daily" class="daily-challenge-card" type="button">
+        <span class="daily-left">
+          <span class="daily-emoji">📅</span>
+          <span class="daily-text">
+            <strong id="daily-card-title">Daily Burr Challenge</strong>
+            <small id="daily-card-sub">Play today's shared 3D puzzle</small>
+            <div id="daily-week-grid" class="daily-week-grid"></div>
+          </span>
+        </span>
+        <span id="daily-card-badge" class="daily-badge">Play ➔</span>
+      </button>
+
+      <div id="puzzle-collection-list" class="collection-list"></div>
+
+      <button id="btn-collection-endless" class="endless-from-collection-btn" type="button">🎲 Open Endless 3D Generator</button>
+    </div>
+  </div>
+
+  <!-- Endless 3D Burr Generator Modal -->
+  <div id="endless-modal" class="modal-overlay hidden">
+    <div class="studio-sheet endless-card">
+      <button id="btn-endless-close" class="modal-close-x" type="button" title="Close">✕</button>
+      <div class="endless-badge">ENDLESS GENERATOR</div>
+      <h2 class="endless-heading">Craft a Fresh 3D Burr</h2>
+      <p class="endless-subheading">Pick a grid size to generate a new interlocking wooden puzzle</p>
+
+      <div id="endless-solved-pill" class="endless-solved-pill">🏆 Endless Solved: 0</div>
+
+      <div class="endless-tier-grid" role="radiogroup" aria-label="Puzzle Size Tier">
+        <button type="button" class="endless-tier-btn" data-tier="small">
+          <span class="tier-emoji">🔹</span>
+          <span class="tier-name">Small</span>
+          <span class="tier-meta">3×3 Grid • 4–5 Pieces</span>
+        </button>
+        <button type="button" class="endless-tier-btn active" data-tier="medium">
+          <span class="tier-emoji">🔶</span>
+          <span class="tier-name">Medium</span>
+          <span class="tier-meta">4×4 Grid • 6–7 Pieces</span>
+        </button>
+        <button type="button" class="endless-tier-btn" data-tier="large">
+          <span class="tier-emoji">🔺</span>
+          <span class="tier-name">Large</span>
+          <span class="tier-meta">5×5 Grid • 8–10 Pieces</span>
+        </button>
+        <button type="button" class="endless-tier-btn" data-tier="random">
+          <span class="tier-emoji">🎲</span>
+          <span class="tier-name">Random</span>
+          <span class="tier-meta">Surprise Size &amp; Shape</span>
+        </button>
+      </div>
+
+      <button id="btn-generate-endless" class="primary-btn-glow endless-generate-btn" type="button">
+        Generate New Puzzle
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="ad-toast" class="ad-toast hidden"></div>
+
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+  <script src="puzzles.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

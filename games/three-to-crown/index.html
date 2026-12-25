@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110f" />
+  <title>Three to Crown — Merge Chain Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar: De-crammed with ONLY Undo, Hint, and Menu (>=48px tap targets) -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">★</span>
+        <div class="brand-text">
+          <h1 class="brand-title">THREE TO CROWN</h1>
+          <p class="artifact-label" id="artifactLabel">Spark Kiln</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn action-btn" id="btnUndo" title="Undo Last Move" aria-label="Undo Last Move" disabled>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          <span class="action-label">Undo</span>
+          <span class="hint-ad-badge" id="undoAdBadge">AD</span>
+        </button>
+        <button class="icon-btn action-btn" id="btnHint" title="Show a Hint" aria-label="Show a Hint">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          <span class="action-label">Hint</span>
+          <span class="hint-ad-badge" id="hintAdBadge">AD</span>
+        </button>
+        <button class="icon-btn action-btn" id="btnMenu" title="Open Menu" aria-label="Open Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span class="action-label">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD Strip: Tier Ladder + Score + Moves -->
+    <section class="hud-strip" aria-label="Game status">
+      <div class="tier-ladder" id="tierLadder" aria-label="Merge ladder"></div>
+      <div class="hud-stat align-right">
+        <span class="hud-key">SCORE</span>
+        <span class="hud-val" id="scoreText">0</span>
+      </div>
+      <div class="hud-stat align-right">
+        <span class="hud-key">MOVES</span>
+        <div class="moves-row">
+          <span class="hud-val" id="movesText">0</span>
+          <span class="moves-par" id="movesPar"></span>
+        </div>
+        <span class="par-stars" id="parStars" aria-label="Projected stars"></span>
+      </div>
+    </section>
+
+    <!-- Center Board -->
+    <main class="stage">
+      <div class="board-frame" id="boardFrame">
+        <div class="board" id="board" role="grid" aria-label="Forge board"></div>
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+      </div>
+      <div class="stage-footer">
+        <p class="micro-hint" id="microHint">
+          Touch <strong>3+ matching gems</strong> to merge up. Forge a <strong id="targetLabel">★</strong> to win!
+        </p>
+        <button class="hammer-btn" id="btnHammer" type="button" title="Forge Hammer — fill via merges to smash 1 gem" aria-label="Forge Hammer">
+          <svg class="hammer-ring" viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="hammer-ring-bg" cx="24" cy="24" r="20" />
+            <circle class="hammer-ring-fill" id="hammerRingFill" cx="24" cy="24" r="20" />
+          </svg>
+          <span class="hammer-icon" aria-hidden="true">🔨</span>
+          <span class="hammer-count" id="hammerCount">0/8</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Piece Tray -->
+    <footer class="tray-dock" aria-label="Piece tray">
+      <div class="tray" id="tray">
+        <button class="hold-slot" id="holdSlot" type="button" title="Hold Anvil — stash or swap 1 piece per turn" aria-label="Hold Anvil">
+          <span class="hold-label">HOLD</span>
+          <div class="hold-content" id="holdContent"></div>
+        </button>
+        <div class="tray-divider" aria-hidden="true"></div>
+        <div class="tray-slot" data-slot="0"></div>
+        <div class="tray-slot" data-slot="1"></div>
+        <div class="tray-slot" data-slot="2"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Drag Ghost -->
+  <div class="drag-ghost" id="dragGhost" hidden aria-hidden="true"></div>
+
+  <!-- Main Menu Sheet -->
+  <dialog class="modal" id="menuDialog" aria-labelledby="menuTitle">
+    <div class="modal-card wide menu-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="menuTitle">Menu</h2>
+        <button class="icon-btn" id="btnCloseMenu" aria-label="Close Menu">✕</button>
+      </div>
+
+      <div class="menu-list">
+        <button class="menu-item" id="btnRestartForge" type="button">
+          <span class="menu-item-icon" aria-hidden="true">↺</span>
+          <span class="menu-item-copy">
+            <strong>Restart Forge</strong>
+            <span>Fresh attempt on this board</span>
+          </span>
+          <span class="menu-badge">RESET</span>
+        </button>
+
+        <button class="menu-item" id="btnDaily" type="button">
+          <span class="menu-item-icon" aria-hidden="true">📅</span>
+          <span class="menu-item-copy">
+            <strong>Daily Forge</strong>
+            <span>Today's seeded challenge</span>
+          </span>
+          <span class="menu-badge streak" id="menuStreakBadge">🔥 0</span>
+        </button>
+
+        <button class="menu-item" id="btnShelf" type="button">
+          <span class="menu-item-icon" aria-hidden="true">🏆</span>
+          <span class="menu-item-copy">
+            <strong>Levels &amp; Stats</strong>
+            <span>64 forges &amp; lifetime stats</span>
+          </span>
+          <span class="menu-badge" id="menuStarsBadge">★ 0</span>
+        </button>
+
+        <button class="menu-item" id="btnEndless" type="button">
+          <span class="menu-item-icon" aria-hidden="true">∞</span>
+          <span class="menu-item-copy">
+            <strong>Endless Mode</strong>
+            <span>Crown Rush — play for high score</span>
+          </span>
+          <span class="menu-badge" id="menuEndlessBadge">RUSH</span>
+        </button>
+
+        <button class="menu-item" id="btnLeaderboard" type="button">
+          <span class="menu-item-icon" aria-hidden="true">🥇</span>
+          <span class="menu-item-copy">
+            <strong>Leaderboard</strong>
+            <span>Game Center Crown Rush scores</span>
+          </span>
+          <span class="menu-badge">TOP</span>
+        </button>
+
+        <button class="menu-item" id="btnThemes" type="button">
+          <span class="menu-item-icon" aria-hidden="true">🎨</span>
+          <span class="menu-item-copy">
+            <strong>Themes</strong>
+            <span>Unlockable star palettes</span>
+          </span>
+          <span class="menu-badge" id="menuThemeBadge">Midnight</span>
+        </button>
+
+        <button class="menu-item" id="btnSettings" type="button">
+          <span class="menu-item-icon" aria-hidden="true">⚙️</span>
+          <span class="menu-item-copy">
+            <strong>Settings</strong>
+            <span>Sound, haptics, large print &amp; reminders</span>
+          </span>
+          <span class="menu-badge">OPEN</span>
+        </button>
+
+        <button class="menu-item" id="btnHelp" type="button">
+          <span class="menu-item-icon" aria-hidden="true">❓</span>
+          <span class="menu-item-copy">
+            <strong>Help</strong>
+            <span>How to play, Wild &amp; Mega merges</span>
+          </span>
+          <span class="menu-badge">GUIDE</span>
+        </button>
+
+        <button class="menu-item vip-item" id="btnVip" type="button">
+          <span class="menu-item-icon" aria-hidden="true">👑</span>
+          <span class="menu-item-copy">
+            <strong>Remove Ads VIP</strong>
+            <span>Ad-free + instant Hint &amp; Undo</span>
+          </span>
+          <span class="menu-badge" id="menuVipBadge">$1.99</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Settings Dialog -->
+  <dialog class="modal" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="modal-card wide menu-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settingsTitle">Settings</h2>
+        <button class="icon-btn" id="btnCloseSettings" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="menu-list">
+        <button class="menu-item" id="btnSound" type="button">
+          <span class="menu-item-icon" aria-hidden="true">
+            <svg id="iconSoundOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="iconSoundOff" hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          </span>
+          <span class="menu-item-copy">
+            <strong>Sound</strong>
+            <span>Audio effects &amp; chimes</span>
+          </span>
+          <span class="menu-badge" id="menuSoundBadge">ON</span>
+        </button>
+
+        <button class="menu-item" id="btnHaptics" type="button">
+          <span class="menu-item-icon" aria-hidden="true">📳</span>
+          <span class="menu-item-copy">
+            <strong>Haptics</strong>
+            <span>Tactile vibration feedback</span>
+          </span>
+          <span class="menu-badge" id="menuHapticsBadge">ON</span>
+        </button>
+
+        <button class="menu-item" id="btnLargePrint" type="button">
+          <span class="menu-item-icon" aria-hidden="true">Aa</span>
+          <span class="menu-item-copy">
+            <strong>High Contrast &amp; Large Print</strong>
+            <span>Extra-bold numbers &amp; brighter borders</span>
+          </span>
+          <span class="menu-badge" id="menuLargePrintBadge">OFF</span>
+        </button>
+
+        <button class="menu-item" id="btnDailyReminder" type="button">
+          <span class="menu-item-icon" aria-hidden="true">🔔</span>
+          <span class="menu-item-copy">
+            <strong>Daily Streak Reminder</strong>
+            <span>Optional 12:15 PM daily nudge</span>
+          </span>
+          <span class="menu-badge" id="menuReminderBadge">OFF</span>
+        </button>
+
+        <button class="menu-item" id="btnSettingsRestoreVip" type="button">
+          <span class="menu-item-icon" aria-hidden="true">↻</span>
+          <span class="menu-item-copy">
+            <strong>Restore Purchases</strong>
+            <span>Sync previous Ad-Free VIP purchase</span>
+          </span>
+          <span class="menu-badge" id="settingsRestoreBadge">VIP</span>
+        </button>
+
+        <button class="menu-item" id="btnPrivacy" type="button">
+          <span class="menu-item-icon" aria-hidden="true">🛡️</span>
+          <span class="menu-item-copy">
+            <strong>Privacy Policy</strong>
+            <span>Local saves, ads, Game Center &amp; StoreKit</span>
+          </span>
+          <span class="menu-badge">INFO</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Privacy Policy Dialog -->
+  <dialog class="modal" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 class="modal-title" id="privacyTitle">Privacy Policy</h2>
+        <button class="icon-btn" id="btnClosePrivacy" aria-label="Close Privacy Policy">✕</button>
+      </div>
+      <div class="guide-cards">
+        <div class="guide-card">
+          <div class="guide-copy">
+            <strong>Local-Only Save Data</strong>
+            <span>Progress, stars, themes, stats, and preferences are stored locally on your device. No account is required.</span>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-copy">
+            <strong>Ads, UMP &amp; ATT</strong>
+            <span>Free play uses Google AdMob with Google UMP consent and Apple App Tracking Transparency (ATT) permission prompts.</span>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-copy">
+            <strong>StoreKit, Game Center &amp; Reminders</strong>
+            <span>Ad-Free VIP purchases use Apple StoreKit, optional leaderboards use Apple Game Center, and Daily Forge reminders are opt-in local notifications.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnClosePrivacyCta">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hidden Easter Egg Dialog -->
+  <dialog class="modal" id="easterEggDialog" aria-label="Secret Note">
+    <div class="modal-card">
+      <div class="emblem-badge" aria-hidden="true">♥</div>
+      <p class="modal-desc easter-egg-msg">Since you’re always paying attention to the little details, I hid this just for you. I love you</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnCloseEasterEgg">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Round Complete Dialog -->
+  <dialog class="modal" id="winDialog" aria-labelledby="winTitle">
+    <div class="modal-card">
+      <div class="emblem-badge" id="winEmblem">★</div>
+      <p class="modal-eyebrow">FORGE COMPLETE</p>
+      <h2 class="modal-title" id="winTitle">Spark Kiln</h2>
+      <div class="stars-row" id="winStars" aria-label="Star rating">★★★</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">MOVES</span>
+          <span class="stat-value" id="winMoves">14</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="winTime">0:48</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="winScore">640</span>
+        </div>
+      </div>
+      <div class="modal-actions stacked">
+        <button class="btn btn-primary" id="btnNextArtifact">Next Forge →</button>
+        <button class="btn btn-secondary" id="btnKeepEndless">Keep Playing (Endless)</button>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="btnWinReplay">Replay</button>
+          <button class="btn btn-secondary" id="btnWinShare">Share</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Board Full Dialog -->
+  <dialog class="modal" id="loseDialog" aria-labelledby="loseTitle">
+    <div class="modal-card">
+      <div class="emblem-badge muted">◇</div>
+      <p class="modal-eyebrow">BOARD FULL</p>
+      <h2 class="modal-title" id="loseTitle">Kiln Overflowed</h2>
+      <p class="modal-desc" id="loseDesc">Highest gem forged: Tier 4</p>
+      <div class="modal-actions stacked">
+        <button class="btn btn-primary btn-revive" id="btnRevive" type="button">
+          <span>Revive — Clear 3 Gems</span>
+          <span class="revive-badge" id="reviveAdBadge">AD</span>
+        </button>
+        <button class="btn btn-secondary" id="btnTryAgain">Try Again</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Levels & Stats Dialog -->
+  <dialog class="modal" id="shelfDialog" aria-labelledby="shelfTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 class="modal-title" id="shelfTitle">Levels &amp; Stats</h2>
+        <button class="icon-btn" id="btnCloseShelf" aria-label="Close">✕</button>
+      </div>
+
+      <div class="lifetime-stats" id="lifetimeStats" aria-label="Lifetime stats">
+        <div class="stat-box">
+          <span class="stat-label">CROWNS</span>
+          <span class="stat-value" id="statCrowns">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">BEST CHAIN</span>
+          <span class="stat-value" id="statBestChain">0×</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">MERGES</span>
+          <span class="stat-value" id="statTotalMerges">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">STREAK</span>
+          <span class="stat-value" id="statStreak">🔥 0</span>
+        </div>
+      </div>
+
+      <div class="badges-section" id="badgesSection">
+        <div class="badges-head">
+          <span>MASTERY BADGES</span>
+          <span id="badgesCount">0/8</span>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+      <p class="modal-desc">Select any forge to play or replay for 3★ mastery.</p>
+      <div class="difficulty-tabs" id="difficultyTabs" role="tablist" aria-label="Difficulty tiers">
+        <button class="diff-tab active" type="button" role="tab" aria-selected="true" data-difficulty="easy">Easy</button>
+        <button class="diff-tab" type="button" role="tab" aria-selected="false" data-difficulty="medium">Medium</button>
+        <button class="diff-tab" type="button" role="tab" aria-selected="false" data-difficulty="hard">Hard</button>
+        <button class="diff-tab" type="button" role="tab" aria-selected="false" data-difficulty="extreme">Extreme</button>
+      </div>
+      <div class="shelf-grid" id="shelfGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- Themes Dialog -->
+  <dialog class="modal" id="themesDialog" aria-labelledby="themesTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 class="modal-title" id="themesTitle">Star Themes</h2>
+        <button class="icon-btn" id="btnCloseThemes" aria-label="Close Themes">✕</button>
+      </div>
+      <p class="modal-desc" id="themesStarDesc">Earn ★ stars in Forges to unlock new palettes. You have <strong>★ 0</strong>.</p>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- How to Play Dialog -->
+  <dialog class="modal" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2 class="modal-title" id="helpTitle">How to Play</h2>
+        <button class="icon-btn" id="btnCloseHelp" aria-label="Close">✕</button>
+      </div>
+      <div class="guide-cards">
+        <div class="guide-card">
+          <div class="guide-visual">
+            <span class="mini-gem tier-1">1</span>
+            <span class="mini-gem tier-1">1</span>
+            <span class="mini-gem tier-1 pulse">1</span>
+            <span class="guide-arrow">→</span>
+            <span class="mini-gem tier-2">2</span>
+          </div>
+          <div class="guide-copy">
+            <strong>1. Touch 3+ Matching Gems</strong>
+            <span>Drag (or tap) gems onto the board. 3+ matching gems merge into the next tier!</span>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-visual">
+            <span class="mini-gem tier-1">1</span>
+            <span class="guide-arrow">→</span>
+            <span class="mini-gem tier-2">2</span>
+            <span class="guide-arrow">→</span>
+            <span class="mini-gem tier-3">3</span>
+            <span class="guide-arrow">→</span>
+            <span class="mini-gem tier-4">4</span>
+            <span class="guide-arrow">→</span>
+            <span class="mini-gem tier-5">★</span>
+          </div>
+          <div class="guide-copy">
+            <strong>2. Chain Reactions &amp; Mega Merge</strong>
+            <span>Upgrades can chain! Merging <strong>4+ gems</strong> triggers a <strong>MEGA ×2!</strong> bonus and grants a <strong>free Undo</strong>.</span>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-visual">
+            <span class="mini-gem tier-wild">✦</span>
+            <span class="guide-arrow">+</span>
+            <span class="mini-gem locked-demo">🔒</span>
+            <span class="guide-arrow">+</span>
+            <span class="mini-gold">×2</span>
+          </div>
+          <div class="guide-copy">
+            <strong>3. Wilds, Locks &amp; ×2 Anvil Tiles</strong>
+            <span><strong>✦ Wild Gems</strong> bridge any tier. Merge next to <strong>Cracked Locks</strong> (1 hit) or <strong>Obsidian</strong> (2 hits) to shatter them. Merge on a <strong>×2 Anvil</strong> for double points &amp; double Hammer charge!</span>
+          </div>
+        </div>
+        <div class="guide-card">
+          <div class="guide-visual">
+            <span class="mini-gold">↻ Rotate</span>
+            <span class="mini-gold">HOLD</span>
+            <span class="mini-gold">🔨 Smash</span>
+          </div>
+          <div class="guide-copy">
+            <strong>4. Tools &amp; Endless Supernova</strong>
+            <span>Tap a selected domino to <strong>rotate 90°</strong>, stash 1 piece in <strong>HOLD</strong> per turn, and charge the <strong>🔨 Forge Hammer</strong> via merges to smash any gem. In Endless, 3+ Suns trigger a <strong>3×3 Supernova!</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnCloseHelpCta">Start Playing →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Remove Ads VIP Dialog -->
+  <dialog class="modal" id="vipDialog" aria-labelledby="vipTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="vipTitle">Ad-Free VIP</h2>
+        <button class="icon-btn" id="btnCloseVip" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-desc" id="vipStatusDesc">Go completely ad-free and keep more quick-play games coming!</p>
+      <ul class="vip-benefits">
+        <li>★ Remove all banner &amp; between-level ads</li>
+        <li>★ Unlock instant, unlimited Hints &amp; Undo</li>
+        <li>★ One-time purchase — yours forever</li>
+      </ul>
+      <div class="modal-actions stacked">
+        <button class="btn btn-primary" id="btnPurchaseVip">Remove Ads — $1.99</button>
+        <button class="btn btn-secondary" id="btnRestoreVip">Restore Purchases</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Banner -->
+  <div class="toast-banner" id="toastBanner" hidden role="status" aria-live="polite"></div>
+
+  <!-- Web Fallback Ad Overlay (used only if native ad is not yet cached) -->
+  <div class="ad-break-overlay" id="adBreakOverlay" hidden aria-live="polite">
+    <div class="ad-break-card">
+      <p class="modal-eyebrow" id="adBreakLabel">SPONSORED BREAK</p>
+      <h3 class="ad-break-title" id="adBreakTitle">Three to Crown</h3>
+      <p class="ad-break-timer" id="adBreakTimer">Continuing in 2s…</p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
