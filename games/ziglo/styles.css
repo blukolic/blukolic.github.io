@@ -133,18 +133,16 @@ html[data-theme="toypop"] .hub-bg-canvas {
 
 .brand-lockup { display: flex; align-items: center; gap: 12px; }
 
-.brand-icon {
+.brand-icon-img {
   width: 54px;
   height: 54px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #0ea5e9, #a855f7 60%, #ec4899);
-  position: relative;
-  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.45), 0 12px 28px rgba(14, 165, 233, 0.4);
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.4), 0 12px 26px rgba(14, 165, 233, 0.35);
   flex-shrink: 0;
-  transform: rotate(-4deg);
   transition: transform 0.2s ease;
 }
-.brand-icon:hover { transform: rotate(4deg) scale(1.06); }
+.brand-icon-img:hover { transform: scale(1.06) rotate(-3deg); }
 html[data-theme="toypop"] .brand-icon {
   background: linear-gradient(135deg, #f97316, #ec4899 60%, #facc15);
   box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16), 0 12px 26px rgba(236, 72, 153, 0.3);
