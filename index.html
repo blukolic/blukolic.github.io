@@ -307,7 +307,7 @@
     .game-dock {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
       margin-bottom: 36px;
       animation: hero-enter 0.95s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -345,6 +345,7 @@
     .dock-card.cyan { --card-spot: rgba(34, 211, 238, 0.2); }
     .dock-card.gold { --card-spot: rgba(255, 209, 102, 0.2); }
     .dock-card.wood { --card-spot: rgba(229, 169, 104, 0.2); }
+    .dock-card.violet { --card-spot: rgba(168, 85, 247, 0.24); }
     .dock-card.cyan:hover {
       border-color: rgba(34, 211, 238, 0.45);
       box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(34, 211, 238, 0.12);
@@ -356,6 +357,10 @@
     .dock-card.wood:hover {
       border-color: rgba(229, 169, 104, 0.48);
       box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(229, 169, 104, 0.12);
+    }
+    .dock-card.violet:hover {
+      border-color: rgba(168, 85, 247, 0.52);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(168, 85, 247, 0.16);
     }
     .dock-top {
       width: 100%;
@@ -387,6 +392,7 @@
     .dock-card.cyan .dock-badge { color: #67f8ff; border-color: rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08); }
     .dock-card.gold .dock-badge { color: #fde68a; border-color: rgba(255, 209, 102, 0.3); background: rgba(255, 209, 102, 0.08); }
     .dock-card.wood .dock-badge { color: #fed7aa; border-color: rgba(229, 169, 104, 0.3); background: rgba(229, 169, 104, 0.08); }
+    .dock-card.violet .dock-badge { color: #e9d5ff; border-color: rgba(168, 85, 247, 0.38); background: rgba(168, 85, 247, 0.12); }
     .dock-meta { width: 100%; }
     .dock-name {
       display: block;
@@ -870,6 +876,7 @@
       <a class="nav-pill" href="#asteroid-pop" data-nav="asteroid-pop">Asteroid Pop</a>
       <a class="nav-pill" href="#three-to-crown" data-nav="three-to-crown">Three to Crown</a>
       <a class="nav-pill" href="#burr-puzzles" data-nav="burr-puzzles">Burr Puzzles</a>
+      <a class="nav-pill" href="./games/ziglo/">Ziglo</a>
       <a class="nav-pill" href="#privacy" data-nav="privacy">Support</a>
     </nav>
   </header>
@@ -879,7 +886,7 @@
       <span class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span>Crafted for iPhone &amp; iPad • Free on the App Store</span>
       <h1 class="studio-title">Crafted to be <span class="shimmer">Played.</span></h1>
       <p class="studio-sub">
-        Three tactile indie iOS games built around satisfying physics, chain reactions, and real spatial logic. Step into each world and play live right here.
+        Four tactile indie games built around satisfying physics, chain reactions, and real spatial logic. Step into each world and play live right here.
       </p>
       <div class="game-dock">
         <a class="dock-card cyan tilt-card" href="#asteroid-pop">
@@ -921,6 +928,20 @@
           </div>
           <div class="dock-foot">
             <span>Play Full Game</span>
+            <span class="dock-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="dock-card violet tilt-card" href="./games/ziglo/">
+          <div class="dock-top">
+            <img class="dock-icon" src="games/ziglo/icons/icon-180.png" alt="Ziglo icon" width="62" height="62" />
+            <span class="dock-badge">7 Classes</span>
+          </div>
+          <div class="dock-meta">
+            <span class="dock-name">Ziglo</span>
+            <span class="dock-desc">7 falling-block Classes, 100 levels each &amp; Daily Ziglo</span>
+          </div>
+          <div class="dock-foot">
+            <span>Play Web App</span>
             <span class="dock-arrow" aria-hidden="true">→</span>
           </div>
         </a>
