@@ -1,5 +1,5 @@
 // Offline Service Worker for Ziglo (enables airplane-mode play on iOS Home Screen & blukolic.github.io)
-const CACHE_NAME = 'ziglo-v2-offline';
+const CACHE_NAME = 'ziglo-v3-offline';
 const ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,8 @@ const ASSETS = [
   './js/modes/delver.js',
   './js/modes/prismancer.js',
   './js/modes/chronomancer.js',
-  './js/modes/twinborn.js'
+  './js/modes/twinborn.js',
+  './js/modes/fusion.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -81,7 +81,8 @@ export function getMasterLevel(state) {
   return 1 + Math.floor(Math.sqrt(totalXp / 180));
 }
 
-export function isThemeUnlocked(state, themeId) {
+export function isThemeUnlocked(state, themeId, isVip = false) {
+  if (isVip) return true;
   const t = THEMES.find((x) => x.id === themeId);
   if (!t) return false;
   return getMasterLevel(state) >= t.unlockRank;

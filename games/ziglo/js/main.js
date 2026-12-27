@@ -17,6 +17,7 @@ import { createDelver } from './modes/delver.js';
 import { createPrismancer } from './modes/prismancer.js';
 import { createChronomancer } from './modes/chronomancer.js';
 import { createTwinborn } from './modes/twinborn.js';
+import { FUSION_COMBOS, createFusion } from './modes/fusion.js';
 
 const CLASSES = [
   { id: 'alchemist',    name: 'Alchemist',    icon: '🔥', style: 'Elemental Combos',   accent: '#f97316', desc: 'Fire melts Ice into flowing Water, Bombs blast 3×3 craters, Magnets pull tiles together.', create: createAlchemist },
@@ -36,7 +37,10 @@ const dailyCard = document.getElementById('dailyCard');
 const hubView = document.getElementById('hubView');
 const gameView = document.getElementById('gameView');
 const classGrid = document.getElementById('classGrid');
+const fusionGrid = document.getElementById('fusionGrid');
 const hubTotalRank = document.getElementById('hubTotalRank');
+const vipBtn = document.getElementById('vipBtn');
+const restoreBtn = document.getElementById('restoreBtn');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const hubMuteBtn = document.getElementById('hubMuteBtn');
 const gameMuteBtn = document.getElementById('gameMuteBtn');
@@ -100,6 +104,7 @@ let currentLevelNum = null; // null = Endless/Daily/Challenge, 1..100 = Level
 let currentSessionSeed = null;
 let currentDailyInfo = null; // { key, dayNumber, seed } if Daily Ziglo
 let currentBeatTarget = null; // numeric friend target score if Challenge link
+let currentFusionCombo = null; // fusion combo object if Fusion run
 let activeEngine = null;
 let paused = false;
 let toastTimer = null;
@@ -143,11 +148,17 @@ function syncMuteButtons() {
   gameMuteBtn.textContent = icon;
 }
 
+function syncVipButtons() {
+  const show = Platform.isNativeApp() && !Platform.isAdFree();
+  vipBtn.classList.toggle('hidden', !show);
+  restoreBtn.classList.toggle('hidden', !show);
+}
+
 function openThemeModal() {
   state = loadState();
-  const masterLv = getMasterLevel(state);
+  const vipBonus = Platform.isNativeApp() && Platform.isAdFree();
   themeGrid.innerHTML = THEMES.map((t) => {
-    const unlocked = isThemeUnlocked(state, t.id);
+    const unlocked = isThemeUnlocked(state, t.id, vipBonus);
     const active = state.theme === t.id;
     return `
       <button class="theme-option ${active ? 'active' : ''} ${!unlocked ? 'locked' : ''}" data-theme-id="${t.id}" ${!unlocked ? 'disabled' : ''}>
@@ -230,11 +241,32 @@ function renderDailyCard() {
   });
 }
 
+function renderFusionGrid() {
+  if (!fusionGrid) return;
+  fusionGrid.innerHTML = FUSION_COMBOS.map((combo) => `
+    <article class="fusion-card" style="--card-accent:${combo.accent}" data-fusion="${combo.id}">
+      <div class="fusion-top">
+        <span class="fusion-icon">${combo.icon}</span>
+        <span class="fusion-tag">⚡ FUSION</span>
+      </div>
+      <div class="fusion-name">${combo.shortName}</div>
+      <div class="fusion-desc">${combo.desc}</div>
+      <button class="play-cta" type="button" style="width:100%;">▶ Play ${combo.shortName}</button>
+    </article>
+  `).join('');
+
+  fusionGrid.querySelectorAll('[data-fusion]').forEach((card) => {
+    card.addEventListener('click', () => startFusionSession(card.dataset.fusion));
+  });
+}
+
 function renderHub() {
   state = loadState();
+  syncVipButtons();
   hubTotalRank.textContent = `Lv. ${getMasterLevel(state)}`;
   renderHero();
   renderDailyCard();
+  renderFusionGrid();
 
   classGrid.innerHTML = CLASSES.map((cls) => {
     const p = state.classes[cls.id];
@@ -303,7 +335,12 @@ function openLevelPicker(classId) {
 
 function openHelpModal() {
   if (!currentClass) return;
-  const help = CLASS_HELP[currentClass.id];
+  const help = CLASS_HELP[currentClass.id] || {
+    sections: [
+      { icon: '⚡', title: 'Dual-Class Fusion', text: 'Combines two Class powers at once! Use Q / E for Gravity Flips or Time Freeze & Rewind.' },
+      { icon: '🎮', title: 'Controls', text: 'Drag left/right, tap to rotate, swipe down to drop, or use the on-screen buttons.' }
+    ]
+  };
   helpModalTitle.textContent = `${currentClass.icon} ${currentClass.name} — Quick Guide`;
   helpSections.innerHTML = help.sections.map((s) => `
     <div class="help-row">
@@ -395,6 +432,10 @@ overlayCard.addEventListener('click', (e) => {
   if (!btn) return;
   if (btn.dataset.action === 'resume') { togglePause(false); return; }
   if (btn.dataset.action === 'restart') {
+    if (currentFusionCombo) {
+      startFusionSession(currentFusionCombo.id);
+      return;
+    }
     startSession(currentClass.id, currentLevelNum, {
       seed: currentDailyInfo ? currentDailyInfo.seed : currentSessionSeed,
       dailyInfo: currentDailyInfo,
@@ -544,7 +585,35 @@ const hostAPI = {
   }
 };
 
+function startFusionSession(comboId) {
+  const combo = FUSION_COMBOS.find((c) => c.id === comboId) || FUSION_COMBOS[0];
+  currentFusionCombo = combo;
+  currentClass = { id: 'alchemist', name: combo.shortName, icon: combo.icon };
+  currentLevelNum = null;
+  currentDailyInfo = null;
+  currentBeatTarget = null;
+  currentSessionSeed = Math.floor(100000 + Math.random() * 899999);
+  setSeed(currentSessionSeed);
+
+  paused = false;
+  pauseBtn.textContent = '⏸';
+  hideOverlay();
+  comboToast.classList.add('hidden');
+  coachBubble.classList.add('hidden');
+
+  activeClassIcon.textContent = combo.icon;
+  activeClassName.textContent = combo.shortName;
+  activeClassTag.textContent = `⚡ ${combo.name}`;
+
+  hubView.classList.add('hidden');
+  gameView.classList.remove('hidden');
+
+  activeEngine = createFusion(hostAPI, combo.id);
+  canvas.focus();
+}
+
 function startSession(classId, levelNum = null, opts = {}) {
+  currentFusionCombo = null;
   currentClass = CLASSES.find((c) => c.id === classId) || CLASSES[0];
   lastPlayedClassId = currentClass.id;
   currentLevelNum = levelNum;
@@ -664,6 +733,12 @@ canvas.addEventListener('touchend', (e) => {
 });
 
 // UI Button Listeners
+vipBtn.addEventListener('click', () => Platform.purchaseRemoveAds());
+restoreBtn.addEventListener('click', () => Platform.restorePurchases());
+window.addEventListener('ziglo:adfree-changed', () => {
+  syncVipButtons();
+  if (!themeModal.classList.contains('hidden')) openThemeModal();
+});
 themeToggleBtn.addEventListener('click', openThemeModal);
 closeThemeModal.addEventListener('click', () => themeModal.classList.add('hidden'));
 hubMuteBtn.addEventListener('click', () => { toggleSound(); syncMuteButtons(); });
