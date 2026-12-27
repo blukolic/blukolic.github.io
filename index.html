@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asteroid Pop, Three to Crown &amp; Burr Puzzles — Indie iOS Games</title>
+  <title>Asteroid Pop, Three to Crown, Burr Puzzles &amp; Ziglo — Indie Games</title>
   <meta name="description" content="Play Asteroid Pop (8-bit 360° gravity merge arcade), Three to Crown (merge-chain gem puzzle), and Burr Puzzles (3D wooden interlocking logic) free on iPhone and iPad." />
   <link rel="canonical" href="https://blukolic.github.io/" />
   <meta name="theme-color" content="#0c1015" />
@@ -679,6 +679,12 @@
     .section-asteroid .feature-card h3 { color: #cffafe; }
     .section-crown .feature-card h3 { color: #fef3c7; }
     .section-burr .feature-card h3 { color: #ffedd5; }
+    .section-ziglo .feature-card h3 { color: #f3e8ff; }
+    .pill-violet {
+      color: #e9d5ff;
+      border-color: rgba(168, 85, 247, 0.38);
+      background: rgba(168, 85, 247, 0.14);
+    }
     .feature-card p {
       margin: 0;
       font-size: 13.5px;
@@ -876,7 +882,7 @@
       <a class="nav-pill" href="#asteroid-pop" data-nav="asteroid-pop">Asteroid Pop</a>
       <a class="nav-pill" href="#three-to-crown" data-nav="three-to-crown">Three to Crown</a>
       <a class="nav-pill" href="#burr-puzzles" data-nav="burr-puzzles">Burr Puzzles</a>
-      <a class="nav-pill" href="./games/ziglo/">Ziglo</a>
+      <a class="nav-pill" href="#ziglo" data-nav="ziglo">Ziglo</a>
       <a class="nav-pill" href="#privacy" data-nav="privacy">Support</a>
     </nav>
   </header>
@@ -931,9 +937,9 @@
             <span class="dock-arrow" aria-hidden="true">→</span>
           </div>
         </a>
-        <a class="dock-card violet tilt-card" href="./games/ziglo/">
+        <a class="dock-card violet tilt-card" href="#ziglo">
           <div class="dock-top">
-            <img class="dock-icon" src="games/ziglo/icons/icon-180.png" alt="Ziglo icon" width="62" height="62" />
+            <img class="dock-icon" src="ziglo-icon.png" alt="Ziglo icon" width="62" height="62" />
             <span class="dock-badge">7 Classes</span>
           </div>
           <div class="dock-meta">
@@ -941,7 +947,7 @@
             <span class="dock-desc">7 falling-block Classes, 100 levels each &amp; Daily Ziglo</span>
           </div>
           <div class="dock-foot">
-            <span>Play Web App</span>
+            <span>Play Full Game</span>
             <span class="dock-arrow" aria-hidden="true">→</span>
           </div>
         </a>
@@ -1132,6 +1138,65 @@
       </div>
     </section>
 
+    <!-- ZIGLO -->
+    <section id="ziglo" class="game-section section-ziglo reveal spotlight-card" data-world="ziglo" aria-labelledby="heading-ziglo">
+      <div class="showcase-split">
+        <div class="game-info">
+          <div class="game-identity">
+            <img class="app-icon-hero" src="ziglo-icon.png" alt="Ziglo app icon" width="76" height="76" />
+            <div>
+              <span class="game-kicker">04 • 7-Class Block Arcade</span>
+              <h2 id="heading-ziglo" class="game-title">Ziglo</h2>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="pill pill-violet">🔥 7 Unique Classes</span>
+            <span class="pill pill-violet">🏆 100 Levels Each</span>
+            <span class="pill pill-violet">📅 Daily Ziglo &amp; Streaks</span>
+          </div>
+          <p class="subtitle">
+            Pick your Class and master seven completely different falling-block disciplines: melt Ice into flowing Water as the Alchemist, bridge pixel dunes as the Sandweaver, flip the whole arena 90° as the Gravimancer, or draft Super Powers as the Delver. Built for iPhone, iPad, Android, and desktop.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary" href="games/ziglo/index.html" target="_blank" rel="noopener noreferrer">
+              ▶ Play Fullscreen Now
+            </a>
+            <a class="btn-ghost" href="games/ziglo/index.html" target="_blank" rel="noopener noreferrer">⛶ Open in New Tab ↗</a>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <div class="stage-label">
+            <span class="live-dot">Full Game • 7 Classes + Daily</span>
+            <a class="fs-pill" href="games/ziglo/index.html" target="_blank" rel="noopener noreferrer">⛶ Fullscreen ↗</a>
+          </div>
+          <div id="ziglo-teaser" class="phone-frame">
+            <div class="phone-screen">
+              <iframe class="game-iframe" src="games/ziglo/index.html" title="Ziglo — Full Playable Web Version" loading="lazy" allow="autoplay"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-strip" aria-label="Ziglo Features">
+        <div class="feature-card">
+          <span class="feature-num">01 / CLASSES</span>
+          <h3>🔥 7 Distinct Playstyles</h3>
+          <p>Switch anytime between Alchemist, Sandweaver, Gravimancer, Delver, Prismancer, Chronomancer, and Twinborn—each with its own rules and twists.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">02 / CAMPAIGN</span>
+          <h3>🏆 100 Levels &amp; Daily Runs</h3>
+          <p>Climb 100 escalating levels per Class with Boss Stages every 10 levels, or compete in Daily Ziglo with seeded Friend Challenge links.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num">03 / THEMES</span>
+          <h3>🎨 Arcade-Neon &amp; Toy-Pop</h3>
+          <p>Switch instantly between Vibrant Arcade-Neon and kid-friendly Bright Toy-Pop, plus unlock Arcane Fantasy and Minimal Studio as you rank up.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="privacy" class="legal-card reveal" data-world="privacy">
       <h2>Privacy Policy &amp; Support</h2>
       <p>
@@ -1148,7 +1213,7 @@
       </div>
     </section>
 
-    <footer>© 2026 Asteroid Pop, Three to Crown &amp; Burr Puzzles</footer>
+    <footer>© 2026 Asteroid Pop, Three to Crown, Burr Puzzles &amp; Ziglo</footer>
   </main>
   <script>
     (function () {
