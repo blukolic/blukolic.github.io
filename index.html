@@ -3,1277 +3,890 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asteroid Pop, Three to Crown &amp; Burr Puzzles — Indie iOS Games</title>
-  <meta name="description" content="Play Asteroid Pop (8-bit 360° gravity merge arcade), Three to Crown (merge-chain gem puzzle), and Burr Puzzles (3D wooden interlocking logic) free on iPhone and iPad." />
+  <title>blukolic.github.io — Playable Games</title>
+  <meta name="description" content="Play full browser versions of Asteroid Pop, Three to Crown, and Burr Puzzles — or download free on the App Store." />
   <link rel="canonical" href="https://blukolic.github.io/" />
-  <meta name="theme-color" content="#0c1015" />
+  <meta name="theme-color" content="#050506" />
   <meta name="apple-itunes-app" content="app-id=6841042262" />
   <link rel="icon" href="threetocrown-icon.png" />
-  <meta property="og:site_name" content="Indie iOS Games" />
-  <meta property="og:title" content="Asteroid Pop, Three to Crown &amp; Burr Puzzles — Free iOS Games" />
-  <meta property="og:description" content="Fire numbered pixel orbs into 360° gravity in Asteroid Pop, spark merge chains in Three to Crown, or snap 3D wooden burrs. Free on iPhone &amp; iPad." />
+  <meta property="og:site_name" content="blukolic.github.io" />
+  <meta property="og:title" content="blukolic.github.io — Playable Games" />
+  <meta property="og:description" content="Play full versions of Asteroid Pop, Three to Crown, and Burr Puzzles right in your browser or free on the App Store." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blukolic.github.io/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Asteroid Pop, Three to Crown &amp; Burr Puzzles — Free iOS Games" />
-  <meta name="twitter:description" content="Try playable browser demos for Asteroid Pop, Three to Crown, and Burr Puzzles — free on iPhone &amp; iPad." />
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      "name": "Asteroid Pop",
-      "description": "8-bit 360° gravity merge arcade with Shared Orbit VS Robot battles, FEVER x2 magnetism, Meteor Showers, Pulse Wave, Wild Orbs, and Game Center leaderboards.",
-      "operatingSystem": "iOS",
-      "applicationCategory": "GameApplication",
-      "genre": "Arcade",
-      "url": "https://blukolic.github.io/#asteroid-pop",
-      "downloadUrl": "https://apps.apple.com/app/id6848921464",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      "name": "Three to Crown",
-      "description": "Tactile merge-chain gem puzzle with 64 handcrafted forges, Daily Forge streaks, Endless Crown Rush, Game Center leaderboards, and unlockable Star Themes.",
-      "operatingSystem": "iOS",
-      "applicationCategory": "GameApplication",
-      "genre": "Puzzle",
-      "url": "https://blukolic.github.io/#three-to-crown",
-      "downloadUrl": "https://apps.apple.com/app/id6841042262",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      "name": "Burr Puzzles",
-      "description": "Tactile 3D wooden interlocking burr puzzles with Daily Challenges, Endless 3D generator, and 3D Joinery Inspector.",
-      "operatingSystem": "iOS",
-      "applicationCategory": "GameApplication",
-      "genre": "Puzzle",
-      "url": "https://blukolic.github.io/#burr-puzzles",
-      "downloadUrl": "https://apps.apple.com/app/id6834480783",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-  ]
-  </script>
+  <meta name="twitter:title" content="blukolic.github.io — Playable Games" />
+  <meta name="twitter:description" content="Play full browser versions of Asteroid Pop, Three to Crown, and Burr Puzzles — free on the App Store." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #04060a;
-      --surface: rgba(13, 17, 26, 0.68);
-      --surface-elevated: rgba(22, 28, 40, 0.85);
-      --border: rgba(255, 255, 255, 0.085);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #8b9bb4;
-      --accent: #e5a968;
-      --accent-bright: #ffd166;
-      --cyan: #22d3ee;
-      --green: #34d399;
-      --world-glow: rgba(34, 211, 238, 0.16);
-      --world-glow-2: rgba(255, 209, 102, 0.1);
+      --bg: #050506;
+      --surface: #0a0b0d;
+      --surface-2: #111317;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.24);
+      --line-faint: rgba(255, 255, 255, 0.055);
+      --ink: #f4f3ef;
+      --ink-soft: #b6b8be;
+      --ink-dim: #737780;
+      --brass: #c9a46c;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: "Syne", "Archivo", sans-serif;
+      --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+
     * { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-    }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      padding: 0 24px 88px;
     }
 
-    /* Living Atmospheric Backdrop */
-    #studio-bg-canvas {
+    /* Subtle Architectural Hairline Grid */
+    .bg-grid {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      pointer-events: none;
       z-index: 0;
-      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 25% 100%, 100% 180px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 40%, transparent 100%);
     }
-    .ambient-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(900px 600px at 18% 12%, var(--world-glow), transparent 65%),
-        radial-gradient(820px 560px at 84% 78%, var(--world-glow-2), transparent 65%),
-        radial-gradient(circle at 50% 50%, transparent 45%, rgba(4, 6, 10, 0.72) 100%);
-      transition: background 0.9s ease;
-    }
-    .scroll-progress {
+
+    /* Full-Width Machined Header */
+    .topbar {
       position: fixed;
       top: 0;
       left: 0;
-      height: 2px;
-      width: 0%;
-      z-index: 60;
-      background: linear-gradient(90deg, #22d3ee, #ffd166, #e5a968);
-      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
-      pointer-events: none;
-    }
-
-    .topbar, .container {
-      position: relative;
-      z-index: 2;
-    }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    /* Floating Sleek Glass Topbar */
-    .topbar {
-      position: sticky;
-      top: 16px;
+      right: 0;
       z-index: 50;
-      max-width: 1120px;
-      margin: 16px auto 0;
-      padding: 9px 12px 9px 20px;
+      height: 62px;
+      padding: 0 clamp(20px, 4vw, 56px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: rgba(7, 10, 17, 0.62);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      gap: 20px;
+      background: rgba(5, 5, 6, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      color: var(--ink);
       text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.01em;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #22d3ee, #ffd166);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
-    }
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .studio-nav {
+    .brand-slash { color: var(--brass); }
+    .nav {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
+      gap: 28px;
     }
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-    .nav-pill:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .nav-pill.active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
-
-    /* Full-Viewport Cinematic Entrance */
-    .studio-hero {
-      min-height: calc(100vh - 96px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 44px 0 36px;
+    .nav a {
       position: relative;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
+      color: var(--ink-dim);
+      text-decoration: none;
+      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 7px 16px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-      backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .eyebrow-pulse {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22d3ee;
-      box-shadow: 0 0 10px #22d3ee;
-      animation: soft-pulse 2.2s infinite;
-    }
-    @keyframes soft-pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-    .studio-title {
-      margin: 0 auto 18px;
-      max-width: 820px;
-      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(42px, 6.8vw, 76px);
-      font-weight: 700;
-      line-height: 1.02;
-      letter-spacing: -0.04em;
-      color: #ffffff;
-      animation: hero-enter 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .studio-title .shimmer {
-      background: linear-gradient(110deg, #67f8ff 0%, #ffffff 38%, #ffd166 70%, #67f8ff 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: text-shimmer 7s linear infinite;
-    }
-    @keyframes text-shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
-    }
-    .studio-sub {
-      margin: 0 auto 40px;
-      max-width: 540px;
-      color: var(--muted);
-      font-size: clamp(15.5px, 1.8vw, 18px);
-      line-height: 1.65;
       font-weight: 500;
-      animation: hero-enter 0.9s 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 0;
+      transition: color 0.18s ease;
     }
-    @keyframes hero-enter {
-      from { opacity: 0; transform: translateY(20px); filter: blur(6px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
-    }
-
-    /* Sculptural 3D Tilt Showcase Pedestals */
-    .game-dock {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
-      animation: hero-enter 0.95s 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .dock-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 22px;
-      text-align: left;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(160deg, rgba(20, 26, 38, 0.72), rgba(9, 12, 20, 0.82));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 24px;
-      backdrop-filter: blur(18px);
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .dock-card::before {
+    .nav a::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 30%), var(--card-spot, rgba(255, 255, 255, 0.12)), transparent 65%);
-      opacity: 0;
-      transition: opacity 0.28s ease;
-      pointer-events: none;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .dock-card:hover::before { opacity: 1; }
-    .dock-card.cyan { --card-spot: rgba(34, 211, 238, 0.2); }
-    .dock-card.gold { --card-spot: rgba(255, 209, 102, 0.2); }
-    .dock-card.wood { --card-spot: rgba(229, 169, 104, 0.2); }
-    .dock-card.cyan:hover {
-      border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(34, 211, 238, 0.12);
+    .nav a:hover { color: var(--ink); }
+    .nav a:hover::after { transform: scaleX(1); }
+    .nav-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      white-space: nowrap;
     }
-    .dock-card.gold:hover {
-      border-color: rgba(255, 209, 102, 0.45);
-      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(255, 209, 102, 0.12);
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding-top: 62px;
     }
-    .dock-card.wood:hover {
-      border-color: rgba(229, 169, 104, 0.48);
-      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.58), 0 0 32px rgba(229, 169, 104, 0.12);
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
     }
-    .dock-top {
-      width: 100%;
+
+    /* Editorial Hero + Scalable Catalog */
+    .hero-band {
+      padding: clamp(48px, 7vh, 84px) clamp(20px, 4vw, 56px) clamp(48px, 6vh, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 18px;
+    }
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--brass);
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(42px, 6vw, 78px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .hero-title span {
+      display: block;
+      color: var(--ink-dim);
+      font-weight: 600;
+    }
+    .hero-right {
+      max-width: 420px;
+    }
+    .hero-copy {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* Catalog Grid (Adapts cleanly for 3, 6, 12, 30+ games) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .game-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .game-tile:hover {
+      background: var(--surface);
+    }
+    .game-tile.selected {
+      background: var(--surface-2);
+      box-shadow: inset 0 2px 0 var(--brass);
+    }
+    .tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tile-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .tile-meta {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .tile-meta strong {
+      display: block;
+      color: var(--brass);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .tile-body h3 {
+      margin: 0 0 6px;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .tile-body p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .tile-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-    .dock-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
-      object-fit: cover;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.16);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dock-card:hover .dock-icon { transform: scale(1.06) translateY(-2px); }
-    .dock-badge {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-soft);
     }
-    .dock-card.cyan .dock-badge { color: #67f8ff; border-color: rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.08); }
-    .dock-card.gold .dock-badge { color: #fde68a; border-color: rgba(255, 209, 102, 0.3); background: rgba(255, 209, 102, 0.08); }
-    .dock-card.wood .dock-badge { color: #fed7aa; border-color: rgba(229, 169, 104, 0.3); background: rgba(229, 169, 104, 0.08); }
-    .dock-meta { width: 100%; }
-    .dock-name {
-      display: block;
-      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
+    .tile-play {
+      color: var(--ink);
+      font-weight: 600;
+      transition: color 0.16s ease;
     }
-    .dock-desc {
-      display: block;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.45;
+    .game-tile.selected .tile-play,
+    .game-tile:hover .tile-play {
+      color: var(--brass);
     }
-    .dock-foot {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-    .dock-arrow {
-      display: inline-grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.07);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .dock-card:hover .dock-arrow {
-      transform: translateX(3px);
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+    .tile-fs {
+      color: var(--ink-dim);
       text-decoration: none;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.78;
-      transition: opacity 0.2s ease, color 0.2s ease;
+      transition: color 0.16s ease;
     }
-    .scroll-cue:hover { opacity: 1; color: var(--text); }
-    .scroll-line {
-      width: 1px;
-      height: 28px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
-      animation: cue-drop 2s ease-in-out infinite;
-    }
-    @keyframes cue-drop {
-      0%, 100% { transform: scaleY(0.65); opacity: 0.45; }
-      50% { transform: scaleY(1); opacity: 1; }
-    }
+    .tile-fs:hover { color: var(--ink); }
 
-    /* Cinematic Game Worlds (Scroll-Reveal + Cursor Spotlight) */
-    .game-section {
-      position: relative;
-      border-radius: 32px;
-      padding: 44px 40px 36px;
-      margin-bottom: 44px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      scroll-margin-top: 84px;
+    /* Live Play Theater (Single Active Game Stage — Scales to Unlimited Games) */
+    .theater-band {
+      padding: clamp(56px, 8vh, 96px) clamp(20px, 4vw, 56px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 62px;
     }
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px) scale(0.985);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-    .game-section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(560px circle at var(--mx, 78%) var(--my, 24%), var(--sec-spot, rgba(255, 255, 255, 0.08)), transparent 65%);
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .game-section::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--sec-rim, rgba(255, 255, 255, 0.38)), transparent);
-      pointer-events: none;
-    }
-    .game-section > * { position: relative; z-index: 1; }
-
-    .section-asteroid {
-      --sec-spot: rgba(34, 211, 238, 0.13);
-      --sec-rim: rgba(34, 211, 238, 0.65);
-      background: linear-gradient(155deg, rgba(11, 18, 38, 0.88) 0%, rgba(5, 8, 17, 0.94) 100%);
-      border-color: rgba(34, 211, 238, 0.22);
-    }
-    .section-crown {
-      --sec-spot: rgba(255, 209, 102, 0.13);
-      --sec-rim: rgba(255, 209, 102, 0.65);
-      background: linear-gradient(155deg, rgba(30, 21, 15, 0.88) 0%, rgba(12, 9, 8, 0.94) 100%);
-      border-color: rgba(244, 196, 82, 0.22);
-    }
-    .section-burr {
-      --sec-spot: rgba(229, 169, 104, 0.13);
-      --sec-rim: rgba(229, 169, 104, 0.65);
-      background: linear-gradient(155deg, rgba(17, 25, 35, 0.88) 0%, rgba(8, 12, 18, 0.94) 100%);
-      border-color: rgba(229, 169, 104, 0.22);
-    }
-
-    .showcase-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-      gap: 40px;
-      align-items: center;
-    }
-    .game-info { text-align: left; }
-    .game-identity {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-    .app-icon-hero {
-      width: 76px;
-      height: 76px;
-      border-radius: 20px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2);
-    }
-    .section-asteroid .app-icon-hero {
-      background: #05070e;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(34, 211, 238, 0.45), 0 0 28px rgba(34, 211, 238, 0.22);
-    }
-    .section-crown .app-icon-hero {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(244, 196, 82, 0.45), 0 0 28px rgba(244, 196, 82, 0.22);
-    }
-    .section-burr .app-icon-hero {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(229, 169, 104, 0.45), 0 0 28px rgba(229, 169, 104, 0.22);
-    }
-    .game-kicker {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-      color: var(--accent-bright);
-    }
-    .section-asteroid .game-kicker { color: #67f8ff; }
-    .game-title {
-      margin: 0;
-      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-      font-size: clamp(32px, 4vw, 44px);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-    }
-    .badge-row {
+    .theater-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .theater-bar strong { color: var(--brass); font-weight: 600; }
+    .theater-pager {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 18px;
     }
-    .pill {
-      font-size: 11.5px;
+    .pager-btn {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .pager-btn:hover { border-color: var(--brass); color: var(--brass); }
+
+    .theater-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: start;
+    }
+    .game-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .game-icon-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
+    .game-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(34px, 4.4vw, 54px);
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: var(--text-soft);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
     }
-    .pill-cyan {
-      background: rgba(34, 211, 238, 0.09);
-      border-color: rgba(34, 211, 238, 0.28);
-      color: #a5f3fc;
-    }
-    .subtitle {
-      margin: 0 0 26px;
-      color: var(--text-soft);
+    .game-lead {
+      margin: 0 0 32px;
+      max-width: 560px;
       font-size: 16px;
-      line-height: 1.68;
-      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink-soft);
     }
+
+    .spec-table {
+      width: 100%;
+      max-width: 580px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 34px;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-faint);
+      align-items: baseline;
+    }
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .spec-v {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Sharp Machined Buttons */
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-    .btn-primary {
+    .btn-solid {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 50px;
-      padding: 13px 24px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
-      color: #090d14;
-      font-weight: 800;
-      font-size: 14.5px;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
-      touch-action: manipulation;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px) scale(1.015);
-      filter: brightness(1.06);
-      box-shadow: 0 18px 36px rgba(217, 119, 6, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-    }
-    .btn-primary.btn-cyan {
-      background: linear-gradient(135deg, #a5f3fc 0%, #22d3ee 52%, #0284c7 100%);
-      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    .btn-primary.btn-cyan:hover {
-      box-shadow: 0 18px 36px rgba(14, 165, 233, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    }
-    .cta-note {
-      font-size: 12.5px;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      background: var(--ink);
+      color: #050506;
+      border: 1px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .apple-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      fill: currentColor;
+    .btn-solid:hover { background: var(--brass); border-color: var(--brass); }
+    .btn-wire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
     }
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 2px;
-    }
+    .btn-wire:hover { border-color: var(--brass); color: var(--brass); background: rgba(201, 164, 108, 0.06); }
+    .apple-svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
 
-    /* Editorial Numbered Feature Strip */
-    .feature-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 34px;
-      padding-top: 26px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    /* Anodized Hardware Stage */
+    .hardware-stage {
+      position: relative;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #07080a;
     }
-    .feature-card {
-      padding: 4px 2px;
+    .hardware-stage::before,
+    .hardware-stage::after {
+      content: "+";
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1;
+      color: var(--brass);
+      pointer-events: none;
     }
-    .feature-num {
-      display: inline-block;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .feature-card h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-    .section-asteroid .feature-card h3 { color: #cffafe; }
-    .section-crown .feature-card h3 { color: #fef3c7; }
-    .section-burr .feature-card h3 { color: #ffedd5; }
-    .feature-card p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-    }
-
-    /* Demo Stage Bezel */
-    .game-stage { width: 100%; }
-    .stage-label {
+    .hardware-stage::before { top: -8px; left: -5px; }
+    .hardware-stage::after { bottom: -8px; right: -5px; }
+    .stage-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding: 0 6px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--ink-dim);
     }
-    .live-dot {
+    .stage-live {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: #6ee7b7;
+      gap: 8px;
+      color: var(--ink-soft);
     }
-    .live-dot::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: soft-pulse 2s infinite;
+    .stage-live::before { content: ""; width: 6px; height: 6px; background: var(--brass); }
+    .stage-fs {
+      color: var(--brass);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.16s ease;
     }
+    .stage-fs:hover { border-color: var(--brass); }
 
-    /* Titanium iPhone Live Game Frame */
-    .phone-frame {
+    .device-bezel {
       width: 100%;
       max-width: 392px;
-      height: 700px;
+      height: 690px;
       margin: 0 auto;
-      padding: 11px;
-      border-radius: 44px;
-      background: linear-gradient(145deg, #2d3444 0%, #111520 48%, #222938 100%);
-      box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.14),
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 1px rgba(0, 0, 0, 0.6);
-      position: relative;
+      padding: 10px;
+      border-radius: 42px;
+      background: linear-gradient(155deg, #27292e 0%, #0d0e11 45%, #1c1e23 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
-    .section-asteroid .phone-frame {
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 38px rgba(34, 211, 238, 0.16), 0 0 0 1px rgba(34, 211, 238, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.28);
-    }
-    .section-crown .phone-frame {
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 38px rgba(255, 209, 102, 0.16), 0 0 0 1px rgba(255, 209, 102, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.28);
-    }
-    .section-burr .phone-frame {
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 0 0 38px rgba(229, 169, 104, 0.16), 0 0 0 1px rgba(229, 169, 104, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.28);
-    }
-    .phone-screen {
+    .device-screen {
       width: 100%;
       height: 100%;
-      border-radius: 34px;
+      border-radius: 32px;
       overflow: hidden;
-      background: #05070e;
-      border: 1px solid rgba(0, 0, 0, 0.85);
-      position: relative;
+      background: #000;
+      border: 1px solid #000;
     }
     .game-iframe {
       display: block;
       width: 100%;
       height: 100%;
       border: 0;
-      background: #05070e;
+      background: #000;
     }
-    .fs-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-soft);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-decoration: none;
+
+    /* Privacy & Footer */
+    .legal-band {
+      padding: 64px clamp(20px, 4vw, 56px) 56px;
+      background: var(--bg);
+      scroll-margin-top: 62px;
+    }
+    .legal-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .legal-inner h2 {
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      color: var(--brass);
     }
-    .fs-pill:hover {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.34);
-      background: rgba(255, 255, 255, 0.12);
+    .legal-inner p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-dim);
     }
-    .btn-ghost {
-      display: inline-flex;
+    .legal-inner strong { color: var(--ink-soft); font-weight: 600; }
+    .link-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      align-self: start;
+    }
+    .link-list a {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 50px;
-      padding: 12px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
+      justify-content: space-between;
+      padding: 13px 12px 13px 0;
+      border-bottom: 1px solid var(--line-faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
       text-decoration: none;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+      transition: color 0.16s ease;
     }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-2px);
-    }
-    @media (max-width: 600px) {
-      .phone-frame { height: 640px; padding: 8px; border-radius: 34px; }
-      .phone-screen { border-radius: 26px; }
+    .link-list a:hover { color: var(--brass); }
+    .foot-bottom {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
     }
 
-    /* Privacy & Support */
-    .legal-card {
-      background: rgba(13, 17, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 24px;
-      padding: 28px 32px;
-      font-size: 14px;
-      color: var(--muted);
-      backdrop-filter: blur(18px);
-      scroll-margin-top: 86px;
+    a:focus-visible, button:focus-visible {
+      outline: 1px solid var(--brass);
+      outline-offset: 3px;
     }
-    .legal-card h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      color: var(--text);
-      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
-    }
-    .legal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .legal-link {
-      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-soft); font-size: 12.5px; font-weight: 600; text-decoration: none;
-      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
-    }
-    .legal-link:hover { color: var(--accent-bright); border-color: rgba(255, 209, 102, 0.4); background: rgba(255, 209, 102, 0.07); }
-    footer { text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted); }
 
-    @media (max-width: 920px) {
-      .studio-hero { min-height: auto; padding: 36px 0 28px; }
-      .game-dock { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto 28px; }
-      .showcase-split { grid-template-columns: 1fr; gap: 28px; }
-      .game-info { text-align: center; }
-      .game-identity { justify-content: center; text-align: left; }
-      .badge-row, .cta-row { justify-content: center; }
-      .feature-strip { grid-template-columns: 1fr; gap: 16px; }
+    @media (max-width: 1024px) {
+      .theater-grid { grid-template-columns: 1fr; }
+      .hardware-stage { max-width: 440px; margin: 0 auto; width: 100%; }
+      .legal-inner { grid-template-columns: 1fr; gap: 32px; }
     }
-    @media (max-width: 600px) {
-      body { padding: 0 14px 56px; }
-      .topbar { border-radius: 22px; padding: 10px 12px; flex-direction: column; gap: 8px; }
-      .studio-nav { justify-content: center; }
-      .nav-pill { padding: 6px 10px; font-size: 12px; }
-      .game-section { padding: 26px 18px; border-radius: 24px; }
-      #teaser-canvas-wrap { height: 260px; }
-      .teaser-controls { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 720px) {
+      .nav-count { display: none; }
+      .nav { gap: 16px; }
+      .nav a { font-size: 10px; letter-spacing: 0.1em; }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+      .link-list { grid-template-columns: 1fr; }
+      .device-bezel { height: 630px; padding: 8px; border-radius: 34px; }
+      .device-screen { border-radius: 26px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .eyebrow, .studio-title, .studio-sub, .game-dock, .studio-title .shimmer, .eyebrow-pulse, .scroll-line, .live-dot::before,
-      .btn-primary, .t-btn, .t-btn.snap.ready, .cg-cell, .cg-cell.hint-slot, .nav-pill, .dock-card {
-        transition: none;
-        animation: none;
-      }
     }
   </style>
 </head>
 <body>
-  <canvas id="studio-bg-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-vignette" aria-hidden="true"></div>
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="topbar">
     <a class="brand" href="#">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>Indie iOS Games</span>
-      <span class="brand-tag">Studio</span>
+      <span class="brand-slash">//</span>
+      <span>blukolic.github.io</span>
     </a>
-    <nav class="studio-nav" aria-label="Games and Support">
-      <a class="nav-pill" href="#asteroid-pop" data-nav="asteroid-pop">Asteroid Pop</a>
-      <a class="nav-pill" href="#three-to-crown" data-nav="three-to-crown">Three to Crown</a>
-      <a class="nav-pill" href="#burr-puzzles" data-nav="burr-puzzles">Burr Puzzles</a>
-      <a class="nav-pill" href="#privacy" data-nav="privacy">Support</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#catalog">Games</a>
+      <a href="#stage">Play Live</a>
+      <a href="#privacy">Privacy</a>
     </nav>
+    <span id="nav-count" class="nav-count">03 GAMES</span>
   </header>
 
-  <main class="container">
-    <section class="studio-hero" aria-label="Studio Overview">
-      <span class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span>Crafted for iPhone &amp; iPad • Free on the App Store</span>
-      <h1 class="studio-title">Crafted to be <span class="shimmer">Played.</span></h1>
-      <p class="studio-sub">
-        Three tactile indie iOS games built around satisfying physics, chain reactions, and real spatial logic. Step into each world and play live right here.
-      </p>
-      <div class="game-dock">
-        <a class="dock-card cyan tilt-card" href="#asteroid-pop">
-          <div class="dock-top">
-            <img class="dock-icon" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop icon" width="62" height="62" />
-            <span class="dock-badge">Arcade</span>
+  <main>
+    <!-- HERO & SCALABLE GAME CATALOG -->
+    <section id="catalog" class="hero-band" aria-label="Game Catalog">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <span class="kicker">Playable Game Collection</span>
+            <h1 class="hero-title">
+              Play Live.
+              <span>Anywhere.</span>
+            </h1>
           </div>
-          <div class="dock-meta">
-            <span class="dock-name">Asteroid Pop</span>
-            <span class="dock-desc">360° orbital gravity merges &amp; VS Robot arena</span>
+          <div class="hero-right">
+            <p class="hero-copy" style="margin-bottom:0;">
+              Original games built to play right here in your browser or free on the App Store. Select any title below to launch it immediately.
+            </p>
           </div>
-          <div class="dock-foot">
-            <span>Play Full Game</span>
-            <span class="dock-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="dock-card gold tilt-card" href="#three-to-crown">
-          <div class="dock-top">
-            <img class="dock-icon" src="threetocrown-icon.png" alt="Three to Crown icon" width="62" height="62" />
-            <span class="dock-badge">Puzzle</span>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-name">Three to Crown</span>
-            <span class="dock-desc">Chain-merge gems all the way to the ★ Crown</span>
-          </div>
-          <div class="dock-foot">
-            <span>Play Full Game</span>
-            <span class="dock-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
-        <a class="dock-card wood tilt-card" href="#burr-puzzles">
-          <div class="dock-top">
-            <img class="dock-icon" src="app-icon.png" alt="Burr Puzzles icon" width="62" height="62" />
-            <span class="dock-badge">3D Logic</span>
-          </div>
-          <div class="dock-meta">
-            <span class="dock-name">Burr Puzzles</span>
-            <span class="dock-desc">Tactile 3D wooden interlocking polycubes</span>
-          </div>
-          <div class="dock-foot">
-            <span>Play Full Game</span>
-            <span class="dock-arrow" aria-hidden="true">→</span>
-          </div>
-        </a>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
       </div>
-      <a class="scroll-cue" href="#asteroid-pop">
-        <span>Scroll to Explore</span>
-        <span class="scroll-line" aria-hidden="true"></span>
-      </a>
     </section>
 
-    <!-- ASTEROID POP -->
-    <section id="asteroid-pop" class="game-section section-asteroid reveal spotlight-card" data-world="asteroid" aria-labelledby="heading-asteroid">
-      <div class="showcase-split">
-        <div class="game-info">
-          <div class="game-identity">
-            <img class="app-icon-hero" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Asteroid Pop app icon" width="76" height="76" />
-            <div>
-              <span class="game-kicker">01 • New on App Store</span>
-              <h2 id="heading-asteroid" class="game-title">Asteroid Pop</h2>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="pill pill-cyan">☄️ 360° Gravity Merge</span>
-            <span class="pill pill-cyan">🤖 Shared Orbit VS Robot</span>
-            <span class="pill pill-cyan">🏆 Game Center</span>
-          </div>
-          <p class="subtitle">
-            Fire numbered pixel orbs into 360° gravity, trigger chain-merge supernovas, and snipe rival orbs in 90-second Shared Orbit VS Robot battles. Charge FEVER ×2 magnetism, survive Meteor Showers, and climb global leaderboards.
-          </p>
-          <div class="cta-row">
-            <a class="btn-primary btn-cyan" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">
-              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-              Download Free on iOS
-            </a>
-            <a class="btn-ghost" href="games/asteroid-pop/index.html" target="_blank" rel="noopener noreferrer">⛶ Play Fullscreen</a>
+    <!-- ACTIVE GAME PLAY THEATER -->
+    <section id="stage" class="theater-band" aria-labelledby="active-title">
+      <div class="wrap">
+        <div class="theater-bar">
+          <span id="theater-index"><strong>01</strong> // ASTEROID POP</span>
+          <div class="theater-pager">
+            <button id="btn-prev" class="pager-btn" type="button">← Prev</button>
+            <button id="btn-next" class="pager-btn" type="button">Next →</button>
           </div>
         </div>
 
-        <div class="game-stage">
-          <div class="stage-label">
-            <span class="live-dot">Full Game • Playable Live</span>
-            <a class="fs-pill" href="games/asteroid-pop/index.html" target="_blank" rel="noopener noreferrer">⛶ Fullscreen ↗</a>
-          </div>
-          <div id="asteroid-demo" class="phone-frame">
-            <div class="phone-screen">
-              <iframe class="game-iframe" src="games/asteroid-pop/index.html" title="Asteroid Pop — Full Playable Web Version" allow="autoplay"></iframe>
+        <div class="theater-grid">
+          <div>
+            <div class="game-head">
+              <img id="active-icon" class="game-icon-lg" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png" alt="Active game icon" width="68" height="68" />
+              <h2 id="active-title" class="game-title">Asteroid Pop</h2>
+            </div>
+            <p id="active-lead" class="game-lead"></p>
+
+            <div id="active-specs" class="spec-table" role="list"></div>
+
+            <div class="cta-row">
+              <a id="active-store" class="btn-solid" href="#" target="_blank" rel="noopener noreferrer">
+                <svg class="apple-svg" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
+                Get on App Store
+              </a>
+              <a id="active-fs-btn" class="btn-wire" href="#" target="_blank" rel="noopener noreferrer">Play Fullscreen ↗</a>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="feature-strip" aria-label="Asteroid Pop Features">
-        <div class="feature-card">
-          <span class="feature-num">01 / PHYSICS</span>
-          <h3>☄️ 360° Gravity &amp; FEVER ×2</h3>
-          <p>Aim around a living gravity core, tap NEXT to swap orbs, and charge FEVER ×2 for supercharged magnetism and double points.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">02 / VERSUS</span>
-          <h3>🤖 Shared Orbit VS Robot</h3>
-          <p>Battle Rookie, Ace, or Hardcore bots in the same arena—snipe rival orbs for +150 EMP stuns and win the 90-second Tug-of-War.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">03 / POWERUPS</span>
-          <h3>⚡ Pulse Wave &amp; Wild Orbs</h3>
-          <p>Clear Meteor Showers with Pulse Wave, fuse any tier with Wild Orbs, and climb global Game Center leaderboards.</p>
+          <div class="hardware-stage">
+            <div class="stage-meta">
+              <span id="stage-status" class="stage-live">Playable Now // Full Game</span>
+              <a id="stage-fs-link" class="stage-fs" href="#" target="_blank" rel="noopener noreferrer">Fullscreen ↗</a>
+            </div>
+            <div class="device-bezel">
+              <div class="device-screen">
+                <iframe id="active-iframe" class="game-iframe" src="games/asteroid-pop/index.html" title="Playable Game" allow="autoplay"></iframe>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- THREE TO CROWN -->
-    <section id="three-to-crown" class="game-section section-crown reveal spotlight-card" data-world="crown" aria-labelledby="heading-crown">
-      <div class="showcase-split">
-        <div class="game-info">
-          <div class="game-identity">
-            <img class="app-icon-hero" src="threetocrown-icon.png" alt="Three to Crown app icon" width="76" height="76" />
-            <div>
-              <span class="game-kicker">02 • Chain-Merge Gem Puzzle</span>
-              <h2 id="heading-crown" class="game-title">Three to Crown</h2>
-            </div>
+    <!-- PRIVACY & FOOTER -->
+    <section id="privacy" class="legal-band">
+      <div class="wrap">
+        <div class="legal-inner">
+          <div>
+            <h2>Privacy &amp; Support</h2>
+            <p>
+              All games on <strong>blukolic.github.io</strong> store progress, high scores, streaks, unlocked themes, and accessibility preferences locally on your device. Free editions display ads via Google AdMob (with Google UMP consent and Apple ATT permissions) and offer optional one-time Ad-Free VIP upgrades through Apple In-App Purchase.
+            </p>
           </div>
-          <div class="badge-row">
-            <span class="pill">🔥 Daily Forge Streaks</span>
-            <span class="pill">♾️ Endless Crown Rush</span>
-            <span class="pill">📶 100% Offline</span>
-          </div>
-          <p class="subtitle">
-            Drop numbered gems, connect 3+ matching tiles, and spark dazzling chain merges all the way to the ★ Crown. Master 64 handcrafted forges, chase Game Center high scores in Endless Crown Rush, and unlock Star Themes.
-          </p>
-          <div class="cta-row">
-            <a class="btn-primary" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">
-              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-              Download Free on iOS
-            </a>
-            <a class="btn-ghost" href="games/three-to-crown/index.html" target="_blank" rel="noopener noreferrer">⛶ Play Fullscreen</a>
-          </div>
+
+          <div id="footer-links" class="link-list"></div>
         </div>
 
-        <div class="game-stage">
-          <div class="stage-label">
-            <span class="live-dot">Full Game • 64 Forges + Endless</span>
-            <a class="fs-pill" href="games/three-to-crown/index.html" target="_blank" rel="noopener noreferrer">⛶ Fullscreen ↗</a>
-          </div>
-          <div id="crown-teaser" class="phone-frame">
-            <div class="phone-screen">
-              <iframe class="game-iframe" src="games/three-to-crown/index.html" title="Three to Crown — Full Playable Web Version" loading="lazy" allow="autoplay"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-strip" aria-label="Three to Crown Features">
-        <div class="feature-card">
-          <span class="feature-num">01 / COMBOS</span>
-          <h3>⚡ 4+ Mega Merges</h3>
-          <p>Merge 4 or more matching gems at once for a MEGA ×2! score burst and a free Undo, plus rare Wild Gems (✦) that bridge any tier.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">02 / CAMPAIGN</span>
-          <h3>👑 64 Forges &amp; Endless Rush</h3>
-          <p>Progress through Easy, Medium, Hard, and Extreme boards with Locked Slots, then chase high scores on Game Center in Crown Rush.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">03 / CRAFT</span>
-          <h3>🎨 Star Themes &amp; Large Print</h3>
-          <p>Earn ★ stars to unlock Midnight Kiln, Jade Temple, Ocean Glass, and Rose Quartz, with High-Contrast Large Print and independent Haptics.</p>
-        </div>
+        <footer class="foot-bottom">
+          <span>© 2026 blukolic.github.io</span>
+          <span>All Games Playable Live</span>
+        </footer>
       </div>
     </section>
-
-    <!-- BURR PUZZLES -->
-    <section id="burr-puzzles" class="game-section section-burr reveal spotlight-card" data-world="burr" aria-labelledby="heading-burr">
-      <div class="showcase-split">
-        <div class="game-info">
-          <div class="game-identity">
-            <img class="app-icon-hero" src="app-icon.png" alt="Burr Puzzles app icon" width="76" height="76" />
-            <div>
-              <span class="game-kicker">03 • 3D Wooden Joinery</span>
-              <h2 id="heading-burr" class="game-title">Burr Puzzles</h2>
-            </div>
-          </div>
-          <div class="badge-row">
-            <span class="pill">🔥 Daily Burr Challenge</span>
-            <span class="pill">🎲 Infinite Endless 3D</span>
-            <span class="pill">🔍 3D Joinery Inspector</span>
-          </div>
-          <p class="subtitle">
-            Twist, align, and lock handcrafted 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless procedural puzzles. Built with tactile hardwood audio and 100% offline play.
-          </p>
-          <div class="cta-row">
-            <a class="btn-primary" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">
-              <svg class="apple-icon" viewBox="0 0 170 170" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.04-7.9-9.14-17.07-12.31-27.51-3.18-10.44-4.76-20.36-4.76-29.76 0-11.05 2.75-20.13 8.26-27.24 5.51-7.11 12.46-10.78 20.84-11.01 4.12 0 9.07 1.38 14.87 4.14 5.79 2.76 9.52 4.17 11.2 4.23 1.45 0 5.59-1.63 12.42-4.88 6.83-3.26 12.59-4.63 17.28-4.12 12.75 1.03 22.34 6.07 28.76 15.12-11.4 6.91-17.03 16.58-16.89 29.01.13 9.7 3.69 17.78 10.67 24.22 4.58 4.24 9.95 7.05 16.12 8.44-1.29 3.92-2.75 7.62-4.38 11.1zM119.22 31.01c0 7.57-2.77 14.66-8.3 21.24-6.67 7.81-14.75 12.33-23.51 11.61-.11-.91-.17-1.87-.17-2.89 0-7.27 3.16-15.05 9.48-21.98 3.04-3.49 6.9-6.39 11.58-8.7 4.68-2.31 9.11-3.59 13.28-3.83.23 1.54.34 3.06.34 4.55z"/></svg>
-              Download Free on iOS
-            </a>
-            <a class="btn-ghost" href="games/burr-puzzles/index.html" target="_blank" rel="noopener noreferrer">⛶ Play Fullscreen</a>
-          </div>
-        </div>
-
-        <div id="playable-teaser" class="game-stage">
-          <div class="stage-label">
-            <span class="live-dot">Full 3D Game • Daily &amp; Endless</span>
-            <a class="fs-pill" href="games/burr-puzzles/index.html" target="_blank" rel="noopener noreferrer">⛶ Fullscreen ↗</a>
-          </div>
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <iframe class="game-iframe" src="games/burr-puzzles/index.html" title="Burr Puzzles — Full Playable 3D Web Version" loading="lazy" allow="autoplay"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-strip" aria-label="Burr Puzzles Features">
-        <div class="feature-card">
-          <span class="feature-num">01 / DAILY</span>
-          <h3>🔥 Daily Burr &amp; Streaks</h3>
-          <p>Every day brings a shared procedural 3D burr puzzle. Solve with 0 hints to earn ⭐⭐⭐ and build your Craftsman Rank.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">02 / ENDLESS</span>
-          <h3>🎲 Endless 3D Generator</h3>
-          <p>Never run out of puzzles. Generate fresh Small, Medium, or Large interlocking 3D polycube sculptures on demand.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-num">03 / INSPECT</span>
-          <h3>🔍 3D Joinery Inspector</h3>
-          <p>Solved a burr? Explode the wooden pieces apart in 3D to admire how every notch interlocks.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy" class="legal-card reveal" data-world="privacy">
-      <h2>Privacy Policy &amp; Support</h2>
-      <p>
-        <strong>Asteroid Pop</strong>, <strong>Three to Crown</strong>, and <strong>Burr Puzzles</strong> store your puzzle progress, high scores, streaks, star ratings, unlocked themes, and audio/haptic/accessibility preferences locally on your device.
-        The free versions display ads via Google AdMob (with Google UMP consent and Apple ATT permissions) and offer optional one-time Ad-Free VIP upgrades through Apple In-App Purchase.
-        Asteroid Pop and Three to Crown also support optional Apple Game Center leaderboards, and Three to Crown offers strictly opt-in local daily streak notifications.
-      </p>
-      <div class="legal-links">
-        <a class="legal-link" href="https://apps.apple.com/app/id6848921464" target="_blank" rel="noopener noreferrer">☄️ Asteroid Pop (App Store)</a>
-        <a class="legal-link" href="https://apps.apple.com/app/id6841042262" target="_blank" rel="noopener noreferrer">★ Three to Crown (App Store)</a>
-        <a class="legal-link" href="https://apps.apple.com/app/id6834480783" target="_blank" rel="noopener noreferrer">🪵 Burr Puzzles (App Store)</a>
-        <a class="legal-link" href="/threetocrown-privacy.html">🔒 Privacy Policy &amp; Legal Terms</a>
-        <a class="legal-link" href="/app-ads.txt">app-ads.txt</a>
-      </div>
-    </section>
-
-    <footer>© 2026 Asteroid Pop, Three to Crown &amp; Burr Puzzles</footer>
   </main>
+
   <script>
     (function () {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Add new games to this array — the catalog grid, genre filters, play theater, and footer links adapt automatically.
+      const GAMES = [
+        {
+          id: 'asteroid-pop',
+          title: 'Asteroid Pop',
+          category: 'Arcade',
+          tagline: '360° gravity merge arcade with 90-second Shared Orbit VS Robot battles.',
+          lead: 'Fire numbered pixel orbs into 360-degree gravity, trigger massive chain-merge supernovas, and snipe rival orbs in 90-second Shared Orbit VS Robot duels.',
+          icon: 'https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/35/79/5735790b-e86c-ce1a-c6a4-1d9272ea1776/Placeholder.mill/512x512bb.png',
+          gameUrl: 'games/asteroid-pop/index.html',
+          appStoreUrl: 'https://apps.apple.com/app/id6848921464',
+          stageTag: 'Playable Now // 360° Gravity',
+          specs: [
+            ['Gameplay', '360° radial gravity, escalating orbital spin & Solar Shifts'],
+            ['VS Robot', '90-second Tug-of-War against Rookie, Ace & Nova bots + EMP snipes'],
+            ['Power-Ups', 'FEVER ×2 magnetism, Pulse Wave, Wild Orbs & Meteor Showers'],
+            ['Availability', 'Free on iPhone & iPad with Game Center leaderboards'],
+          ],
+        },
+        {
+          id: 'three-to-crown',
+          title: 'Three to Crown',
+          category: 'Puzzle',
+          tagline: 'Chain-merge numbered gems across 64 handcrafted forges and Endless Crown Rush.',
+          lead: 'Drop gem clusters, connect three or more matching tiles, and spark dazzling chain merges all the way to the Crown across 64 handcrafted forges and Endless Crown Rush.',
+          icon: 'threetocrown-icon.png',
+          gameUrl: 'games/three-to-crown/index.html',
+          appStoreUrl: 'https://apps.apple.com/app/id6841042262',
+          stageTag: 'Playable Now // 64 Forges',
+          specs: [
+            ['64 Forges', 'Handcrafted boards across Easy, Medium, Hard & Extreme'],
+            ['Chain Combos', '4+ Mega Merges (×2 + Free Undo), Wild Gems, Forge Hammer & Hold Anvil'],
+            ['Modes & Themes', 'Daily Forge Streaks, Endless Crown Rush & 4 unlockable Star Themes'],
+            ['Play Anywhere', '100% offline play, High-Contrast Large Print & Haptics'],
+          ],
+        },
+        {
+          id: 'burr-puzzles',
+          title: 'Burr Puzzles',
+          category: '3D',
+          tagline: 'Tactile 3D wooden interlocking burrs with Daily Challenges and Endless generator.',
+          lead: 'Twist, align, and snap 3D wooden polycubes into classic interlocking burrs, sculpted hearts, and endless fresh puzzles with rich hardwood sound effects.',
+          icon: 'app-icon.png',
+          gameUrl: 'games/burr-puzzles/index.html',
+          appStoreUrl: 'https://apps.apple.com/app/id6834480783',
+          stageTag: 'Playable Now // Full 3D',
+          specs: [
+            ['Collection', '16+ classic wooden burrs & sculpted 3D polycube puzzles'],
+            ['Daily & Endless', 'Shared Daily Burr Challenge + Infinite Endless 3D Generator'],
+            ['3D Inspector', 'Explode solved burrs apart in 3D to admire how every piece locks'],
+            ['Availability', 'Free on iPhone & iPad • 100% offline play'],
+          ],
+        },
+      ];
 
-      // 1. Living Atmospheric Particle Backdrop
-      const bg = document.getElementById('studio-bg-canvas');
-      if (bg && !reduced) {
-        const ctx = bg.getContext('2d');
-        let w = 0, h = 0, mx = 0.5, my = 0.5;
-        const pts = [];
-        const COUNT = 54;
+      const navCount = document.getElementById('nav-count');
+      const catalogGrid = document.getElementById('catalog-grid');
+      const footerLinks = document.getElementById('footer-links');
 
-        function resizeBg() {
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          w = window.innerWidth;
-          h = window.innerHeight;
-          bg.width = Math.floor(w * dpr);
-          bg.height = Math.floor(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resizeBg();
-        window.addEventListener('resize', resizeBg);
+      const theaterIndex = document.getElementById('theater-index');
+      const activeIcon = document.getElementById('active-icon');
+      const activeTitle = document.getElementById('active-title');
+      const activeLead = document.getElementById('active-lead');
+      const activeSpecs = document.getElementById('active-specs');
+      const activeStore = document.getElementById('active-store');
+      const activeFsBtn = document.getElementById('active-fs-btn');
+      const stageStatus = document.getElementById('stage-status');
+      const stageFsLink = document.getElementById('stage-fs-link');
+      const activeIframe = document.getElementById('active-iframe');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
 
-        for (let i = 0; i < COUNT; i++) {
-          pts.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: (Math.random() - 0.5) * 0.22,
-            r: 0.8 + Math.random() * 1.6,
-            hue: i % 3 === 0 ? 'rgba(34,211,238,' : i % 3 === 1 ? 'rgba(255,209,102,' : 'rgba(226,232,240,',
-            phase: Math.random() * Math.PI * 2,
+      let activeIndex = 0;
+
+      navCount.textContent = String(GAMES.length).padStart(2, '0') + ' GAMES';
+
+      // Build scalable catalog grid
+      function renderCatalog() {
+        catalogGrid.innerHTML = '';
+        GAMES.forEach((g, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const tile = document.createElement('article');
+          tile.className = 'game-tile' + (idx === activeIndex ? ' selected' : '');
+          tile.tabIndex = 0;
+          tile.setAttribute('role', 'button');
+          tile.setAttribute('aria-label', 'Play ' + g.title);
+          tile.innerHTML =
+            '<div class="tile-top">' +
+              '<img class="tile-icon" src="' + g.icon + '" alt="' + g.title + ' icon" width="56" height="56" />' +
+              '<div class="tile-meta"><strong>' + num + '</strong></div>' +
+            '</div>' +
+            '<div class="tile-body">' +
+              '<h3>' + g.title + '</h3>' +
+              '<p>' + g.tagline + '</p>' +
+            '</div>' +
+            '<div class="tile-foot">' +
+              '<span class="tile-play">' + (idx === activeIndex ? 'NOW PLAYING ↓' : 'PLAY GAME →') + '</span>' +
+              '<a class="tile-fs" href="' + g.gameUrl + '" target="_blank" rel="noopener noreferrer">FULLSCREEN ↗</a>' +
+            '</div>';
+
+          tile.addEventListener('click', (e) => {
+            if (e.target.closest('.tile-fs')) return;
+            selectGame(idx, true);
           });
-        }
-
-        window.addEventListener('pointermove', (e) => {
-          mx = e.clientX / (w || 1);
-          my = e.clientY / (h || 1);
-        }, { passive: true });
-
-        function drawBg(t) {
-          ctx.clearRect(0, 0, w, h);
-          const ox = (mx - 0.5) * 18;
-          const oy = (my - 0.5) * 18;
-          for (let i = 0; i < pts.length; i++) {
-            const p = pts[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < -10) p.x = w + 10;
-            if (p.x > w + 10) p.x = -10;
-            if (p.y < -10) p.y = h + 10;
-            if (p.y > h + 10) p.y = -10;
-            const alpha = 0.16 + 0.34 * (0.5 + 0.5 * Math.sin(t * 0.0012 + p.phase));
-            ctx.fillStyle = p.hue + alpha.toFixed(2) + ')';
-            ctx.beginPath();
-            ctx.arc(p.x + ox * (p.r * 0.5), p.y + oy * (p.r * 0.5), p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          requestAnimationFrame(drawBg);
-        }
-        requestAnimationFrame(drawBg);
-      }
-
-      // 2. 3D Tilt Pedestals & Cursor Spotlight Tracking
-      if (!reduced) {
-        document.querySelectorAll('.tilt-card').forEach((card) => {
-          card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width;
-            const py = (e.clientY - rect.top) / rect.height;
-            card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-            card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-            const rx = (0.5 - py) * 7;
-            const ry = (px - 0.5) * 7;
-            card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
-          });
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = '';
-          });
-        });
-
-        document.querySelectorAll('.spotlight-card').forEach((sec) => {
-          sec.addEventListener('pointermove', (e) => {
-            const rect = sec.getBoundingClientRect();
-            sec.style.setProperty('--mx', ((e.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
-            sec.style.setProperty('--my', ((e.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
-          });
-        });
-      }
-
-      // 3. Scroll Reveal, Progress Bar, Dynamic World Atmosphere & Active Nav
-      const progressEl = document.getElementById('scroll-progress');
-      const navLinks = Array.from(document.querySelectorAll('.nav-pill[data-nav]'));
-      const reveals = Array.from(document.querySelectorAll('.reveal'));
-      const WORLD_GLOWS = {
-        hero: ['rgba(34, 211, 238, 0.16)', 'rgba(255, 209, 102, 0.10)'],
-        asteroid: ['rgba(34, 211, 238, 0.18)', 'rgba(99, 102, 241, 0.12)'],
-        crown: ['rgba(245, 158, 11, 0.17)', 'rgba(225, 29, 72, 0.10)'],
-        burr: ['rgba(229, 169, 104, 0.16)', 'rgba(20, 184, 166, 0.10)'],
-        privacy: ['rgba(148, 163, 184, 0.10)', 'rgba(34, 211, 238, 0.08)'],
-      };
-
-      function setWorld(key) {
-        const pair = WORLD_GLOWS[key] || WORLD_GLOWS.hero;
-        document.documentElement.style.setProperty('--world-glow', pair[0]);
-        document.documentElement.style.setProperty('--world-glow-2', pair[1]);
-      }
-
-      if ('IntersectionObserver' in window) {
-        const revObs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-              revObs.unobserve(entry.target);
+          tile.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectGame(idx, true);
             }
           });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        reveals.forEach((el) => revObs.observe(el));
-
-        const worldObs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = entry.target.id;
-              const world = entry.target.getAttribute('data-world');
-              if (world) setWorld(world);
-              navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === id));
-            }
-          });
-        }, { threshold: 0.35 });
-        document.querySelectorAll('section[data-world]').forEach((s) => worldObs.observe(s));
-      } else {
-        reveals.forEach((el) => el.classList.add('in-view'));
+          catalogGrid.appendChild(tile);
+        });
       }
 
-      function onScroll() {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        if (progressEl) progressEl.style.width = pct.toFixed(2) + '%';
-        if (window.scrollY < 260) {
-          setWorld('hero');
-          navLinks.forEach((a) => a.classList.remove('active'));
+      // Load active game into the single Play Theater
+      function selectGame(idx, scrollToStage) {
+        activeIndex = (idx + GAMES.length) % GAMES.length;
+        const g = GAMES[activeIndex];
+        const num = String(activeIndex + 1).padStart(2, '0');
+
+        theaterIndex.innerHTML = '<strong>' + num + '</strong> // ' + g.title.toUpperCase();
+        activeIcon.src = g.icon;
+        activeIcon.alt = g.title + ' app icon';
+        activeTitle.textContent = g.title;
+        activeLead.textContent = g.lead;
+        activeStore.href = g.appStoreUrl;
+        activeFsBtn.href = g.gameUrl;
+        stageStatus.textContent = g.stageTag;
+        stageFsLink.href = g.gameUrl;
+
+        activeSpecs.innerHTML = g.specs.map(([k, v]) =>
+          '<div class="spec-row" role="listitem"><span class="spec-k">' + k + '</span><span class="spec-v">' + v + '</span></div>'
+        ).join('');
+
+        if (activeIframe.getAttribute('src') !== g.gameUrl) {
+          activeIframe.src = g.gameUrl;
+          activeIframe.title = g.title + ' — Full Playable Web Version';
+        }
+
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + g.id);
+        }
+        renderCatalog();
+        if (scrollToStage) {
+          document.getElementById('stage').scrollIntoView({ behavior: 'smooth' });
         }
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+
+      // Dynamic footer links (scales with GAMES array)
+      function renderFooterLinks() {
+        const items = GAMES.map((g) =>
+          '<a href="' + g.appStoreUrl + '" target="_blank" rel="noopener noreferrer"><span>' + g.title + '</span><span>↗</span></a>'
+        );
+        items.push('<a href="/threetocrown-privacy.html"><span>Privacy &amp; Terms</span><span>→</span></a>');
+        items.push('<a href="/app-ads.txt"><span>app-ads.txt</span><span>→</span></a>');
+        items.push('<a href="#"><span>Back to Top</span><span>↑</span></a>');
+        footerLinks.innerHTML = items.join('');
+      }
+
+      btnPrev.addEventListener('click', () => selectGame(activeIndex - 1, false));
+      btnNext.addEventListener('click', () => selectGame(activeIndex + 1, false));
+
+      // Support deep-link hashes like #three-to-crown or #burr-puzzles
+      const hashId = (location.hash || '').replace('#', '');
+      const initialIdx = GAMES.findIndex((g) => g.id === hashId);
+
+      renderFooterLinks();
+      selectGame(initialIdx >= 0 ? initialIdx : 0, false);
     })();
   </script>
 </body>
